@@ -7,9 +7,10 @@ By Mohammad Adnan
 | Setup | Status |
 |---|---|
 | Windows 11, Python 3.11 | Tested, including a clean install from `requirements.txt` |
-| Docker | Files are ready. The compose file is valid, but **the image has not been built or run** |
-| GitHub Actions | Workflow is ready. **It has not been run** |
-| Linux, public server, HTTPS proxy | Not tested |
+| Docker | The image built and started on GitHub on 12 December 2026. The app has not been used for real work in it |
+| GitHub Actions | First run on 12 December 2026: 475 tests passed, 3 expected failures and 1 failure. On phones, the Playground page was 5 pixels too wide with Linux fonts. A fix followed; see the Actions tab for the latest result |
+| Linux | The automatic tests run on it. Not tested as a server |
+| Public server, HTTPS proxy | Not tested |
 | Password reset emails | Tested with a local mail server, including encrypted connections. **Not tested with a real email provider** |
 
 ## Run on one machine

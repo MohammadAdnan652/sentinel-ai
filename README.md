@@ -92,7 +92,7 @@ Argon2 password hashing, hashed session, reset and API tokens, CSRF protection, 
 - Harmful advice, bias and toxicity are not detected by the offline checks. Dangerous advice can score 1.00 if the source agrees with it. See [the investigation](FAILED_EXAMPLE_INVESTIGATION.md).
 - The offline safety checks do not reliably detect harmful medical advice. High-stakes outputs require independent human or qualified specialist review. The app marks these topics and holds the answer, but it can miss a topic. Measured results are in the [release report](RELEASE_READINESS_REPORT.md).
 - Agent tests check a recorded trace. SENTINEL AI does not run agents.
-- The Docker image has not been built and tested yet.
+- The Docker image builds and starts in GitHub's automatic checks, but has not been used for real work.
 
 ## Documentation
 
