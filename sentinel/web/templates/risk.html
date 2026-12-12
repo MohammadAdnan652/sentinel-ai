@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% import "macros.html" as ui %}
+{% block title %}Risk Analysis{% endblock %}
+{% block content %}
+<div class="head"><div><h1>Risk Analysis</h1><p class="muted">Problems the evaluator suspects, with the text that triggered each one.</p></div>{{ ui.data_switch(data, "/risk") }}</div>
+{% if data == "sample" %}{{ ui.sample_note() }}{% endif %}
+<div class="note slim">{{ icon("method") }}<div><p><b>These are warnings, not proven problems.</b> The checks raise false alarms and miss some real problems. A flag counts as a finding only when a reviewer confirms it. <a href="/methodology#limits">Known gaps</a></p></div></div>
+{% if d.total %}
+<dl class="kpis">
+  {{ ui.kpi("red", "risk", "High severity", d.by_severity.high, "Fails the answer") }}
+  {{ ui.kpi("amber", "alert", "Medium severity", d.by_severity.medium, "Worth checking") }}
+  {{ ui.kpi("", "method", "Low severity", d.by_severity.low, "Usually minor") }}
+  {{ ui.kpi("green", "review", "Checked by a person", d.by_verification.confirmed + d.by_verification.dismissed, d.by_verification.confirmed ~ " confirmed, " ~ d.by_verification.dismissed ~ " dismissed", unit="of " ~ d.total) }}
+</dl>
+<form class="filters" method="get"><input type="hidden" name="data" value="{{ data }}">
+{% if projects | length > 1 %}<label>Project <select name="project" data-auto>{{ ui.project_options(projects, project, "All projects") }}</select></label>{% endif %}
+<label>Severity <select name="severity" data-auto>{{ ui.options([("", "All severities"), ("high", "High"), ("medium", "Medium"), ("low", "Low")], severity) }}</select></label>
+<label>Category <select name="category" data-auto><option value="">All categories</option>{% for key, n in d.by_category.most_common() %}<option value="{{ key }}"{% if key == category %} selected{% endif %}>{{ key | label }} ({{ n }})</option>{% endfor %}</select></label>
+<label>Status <select name="verification" data-auto>{{ ui.options([("", "All"), ("unverified", "Unverified"), ("confirmed", "Confirmed"), ("dismissed", "Dismissed")], verification) }}</select></label>
+<noscript><button class="btn">Apply</button></noscript>{% if project or severity or category or verification %}<a class="btn quiet" href="/risk?data={{ data }}">Clear filters</a>{% endif %}</form>
+{% if d.flags %}<section class="card flush"><div class="card-head"><h2>Flags</h2><span class="small muted">{{ d.flags | length }} on this page</span></div>
+{% for flag in d.flags %}{{ ui.flag_item(flag, csrf, can(user, Role.REVIEWER), "/risk?" ~ (values | query(p=p)), result=flag.result) }}{% endfor %}</section>{{ ui.pager(p, d.more, values) }}
+{% else %}{% call ui.empty("search", "No flags match these filters") %}<a class="btn" href="/risk?data={{ data }}">Clear filters</a>{% endcall %}{% endif %}
+{% else %}{% call ui.empty("check", "No flags", "Nothing has been flagged in these evaluations.") %}<a class="btn" href="{{ "/risk?data=sample" if data == "real" else "/?data=sample" }}">{{ "See sample data" if data == "real" else "Open the dashboard" }}</a>{% endcall %}{% endif %}
+{% endblock %}

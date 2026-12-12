@@ -1,0 +1,12 @@
+{# The brand panel beside every page that people see before signing in. #}
+{% extends "layout.html" %}
+{% import "macros.html" as ui %}
+{% block body %}
+<main class="login">
+  <div class="login-about">
+    <div class="login-brand">{{ logo }}<b>SENTINEL AI</b><span>AI Reliability Platform</span><em>Test AI answers, find the risks, and review with confidence.</em></div>
+    <ul><li>{{ icon("lab") }}<b>Test AI answers</b><span>Score each answer against your own sources</span></li><li>{{ icon("risk") }}<b>Find the risks</b><span>See invented claims, contradictions and leaked data</span></li><li>{{ icon("review") }}<b>Review with confidence</b><span>Approve or reject with the evidence beside you, then share a report</span></li></ul>
+  </div>
+  <div class="login-form">{% block form %}{% endblock %}</div>
+</main>
+{% endblock %}

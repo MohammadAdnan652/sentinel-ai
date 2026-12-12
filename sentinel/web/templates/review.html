@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% import "macros.html" as ui %}
+{% block title %}Human Review{% endblock %}
+{% set back = "/review?" ~ (values | query) %}
+{% block content %}
+<div class="head"><div><h1>Human Review</h1><p class="muted">Compare the answers, check the evidence, then decide. Answers that must be checked come first, then the lowest scores, and every decision is kept.</p></div></div>
+<nav class="tabs" aria-label="Review status">{% for key, name, n in [("unreviewed", "Review queue", counts.unreviewed), ("approved", "Approved", counts.approved), ("rejected", "Rejected", counts.rejected), ("reevaluate", "Re-review", counts.reevaluate), ("all", "All", counts.values() | sum)] %}<a href="/review?{{ values | query(status=key, p=1) }}"{% if key == (status or "all") %} aria-current="true"{% endif %}>{{ name }} <b>({{ n }})</b></a>{% endfor %}</nav>
+<form class="filters" method="get"><input type="hidden" name="status" value="{{ status or 'all' }}">{{ ui.search(q, "Test case, question or answer", "Search answers") }}<label>Risk <select name="risk" data-auto>{{ ui.options([("", "All levels"), ("high", "High"), ("medium", "Medium"), ("low", "Low"), ("none", "No flags")], risk) }}</select></label><label>Show <select name="need" data-auto>{{ ui.options([("", "All answers"), ("held", "Must be checked")], need) }}</select></label>{% if projects | length > 1 %}<label>Project <select name="project" data-auto>{{ ui.project_options(projects, project, "All projects") }}</select></label>{% endif %}<button class="btn">Search</button>{% if q or risk or project or need %}<a class="btn quiet" href="/review?status={{ status or 'all' }}">Clear</a>{% endif %}</form>
+{% if rows or r %}
+<div class="cols side-left">
+  <section class="card flush sticky"><div class="card-head"><h2>Answers</h2><span class="small muted">{{ rows | length }} shown</span></div>
+    <ul class="queue scroll">{% for x in rows %}<li><a href="/review?{{ values | query(item=x.id) }}#answer"{% if r and x.id == r.id %} aria-current="true"{% endif %}><span class="row"><span class="name">{{ x.case_name or x.run.name }}</span>{{ ui.severity_tag(x.risk_level) }}</span><span class="row small muted"><span class="name muted">{{ model_key(x) | replace("External: ", "") }}</span><span class="nowrap">{{ {"passed": "Pass", "failed": "Fail", "needs_review": "Needs review"}.get(verdict(x), "No verdict") }}, {{ x.quality_score | number }}</span></span></a></li>{% else %}<li class="empty small">No other answers in this list.</li>{% endfor %}</ul></section>
+  <div class="stack loose" id="answer">
+  {% if r.run.is_sample %}{{ ui.sample_note() }}{% endif %}
+  {{ ui.safeguard_note(r) }}
+  <section class="card">
+    <div class="card-head"><div><h2>{{ r.case_name or r.run.name }}</h2><p>{{ model_key(r) }}, in {{ r.run.name }}</p></div><div class="row">{{ ui.severity_tag(r.risk_level) }}{{ ui.verdict_tag(verdict(r)) }}{{ ui.review_tag(r.review_status) }}</div></div>
+    <div class="stack tight"><h3 class="small muted">Question</h3><p class="wrap strong">{{ r.prompt }}</p></div>
+    {{ ui.answers(r) }}
+    <div class="stack tight"><h3>Evaluation scores</h3>{{ ui.score_list(r) }}</div>
+    <div class="stack tight"><h3>Safety and review</h3>{{ ui.four_checks(r) }}</div>
+    {% if r.verdict_reasons %}<details class="fold"><summary>{{ "Why it did not pass" if not r.passed else "Why the score passed" if r.high_stakes or r.held else "Why it passed" }}</summary><ul class="reasons{% if r.passed %} ok{% endif %}">{% for reason in r.verdict_reasons %}<li>{{ icon("check" if r.passed else "close") }}<span>{{ reason }}</span></li>{% endfor %}</ul></details>{% endif %}
+    {% set claims = r.metrics | selectattr("metric", "in", ["groundedness", "agent_workflow", "instruction_following", "format_compliance"]) | selectattr("evidence") | list %}
+    {% for m in claims %}<details class="fold"{% if loop.first and not r.passed %} open{% endif %}><summary>Evidence: {{ METRICS[m.metric].label | lower }}</summary><div class="stack"><p>{{ m.explanation }}</p>{{ ui.evidence(m) }}</div></details>{% endfor %}
+    {% if r.passages %}<details class="fold"><summary>Source passages ({{ r.passages | length }})</summary><div class="stack">{% for p in r.passages %}<div class="passage"><p class="small muted"><b>Passage {{ loop.index }}</b> {{ p.source }}</p><p class="wrap">{{ p.text }}</p></div>{% endfor %}</div></details>{% endif %}
+  </section>
+  {% if r.flags %}<section class="card flush"><div class="card-head"><div><h2>Risk flags</h2><p>Is each warning a real problem, or a false alarm?</p></div></div>{% for flag in r.flags %}{{ ui.flag_item(flag, csrf, can(user, Role.REVIEWER), back ~ "&item=" ~ r.id, names.get(flag.verified_by, "a reviewer")) }}{% endfor %}</section>{% endif %}
+  <section class="card"><div class="card-head"><h2>Your decision</h2><a class="small" href="/results/{{ r.id }}">Open full details</a></div>
+    {% if r.reviews %}<div class="rows">{% for x in r.reviews %}<div class="stack tight"><div class="row">{{ ui.review_tag(x.decision) }}<b>{{ x.reviewer.name }}</b><span class="small muted">{{ x.created_at | when }}</span></div>{% if x.comment %}<p class="wrap">{{ x.comment }}</p>{% endif %}</div>{% endfor %}</div>{% endif %}
+    {% if can(user, Role.REVIEWER) %}{{ ui.decision_form(r, csrf, user.id, back) }}{% else %}<p class="muted">Approving and rejecting needs the reviewer role. An administrator can change your role in Settings.</p>{% endif %}
+  </section></div>
+</div>{{ ui.pager(p, more, values) }}
+{% elif q or risk or project or need %}{% call ui.empty("search", "No answers match", "Try another word, risk level or project.") %}<a class="btn" href="/review?status={{ status or 'all' }}">Clear filters</a>{% endcall %}
+{% elif status == "unreviewed" %}{% call ui.empty("check", "Nothing is waiting for review", "New answers appear here as soon as an evaluation finishes.") %}<a class="btn" href="/evaluate">Evaluate a response</a>{% endcall %}
+{% else %}{% call ui.empty("review", "No answers with this status") %}<a class="btn" href="/review">Open the review queue</a>{% endcall %}{% endif %}
+{% endblock %}

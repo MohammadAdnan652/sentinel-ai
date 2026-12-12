@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SENTINEL AI{% endblock %} | SENTINEL AI</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css?v={{ version }}">
+  <script src="/static/theme.js?v={{ version }}"></script>
+  <script src="/static/app.js?v={{ version }}" defer></script>
+</head>
+<body>
+{% block body %}
+{% set sections = [
+  ("Overview", [("dashboard", "/", "Dashboard")]),
+  ("Evaluation", [("lab", "/evaluate", "Evaluation Lab"), ("book", "/knowledge", "Knowledge Base"), ("chat", "/playground", "Playground"), ("compare", "/compare", "Model Comparison"), ("cases", "/test-cases", "Test Cases")]),
+  ("Quality assurance", [("risk", "/risk", "Risk Analysis"), ("review", "/review", "Human Review"), ("report", "/runs", "Runs & Reports")] + ([("audit", "/audit", "Audit Log")] if user and can(user, Role.ADMIN) else [])),
+  ("Configuration", [("method", "/methodology", "Methodology"), ("settings", "/settings", "Settings")]),
+] %}
+{% set here = "/" if page == "dashboard" else "/" ~ (page or "none") %}
+<a class="skip" href="#content">Skip to content</a>
+<div class="shell">
+  <aside class="side" id="side">
+    <div class="side-top">
+      <a class="brand" href="/" data-nav-tip="Dashboard">{{ logo }}<span class="brand-name"><b>SENTINEL AI</b><span>AI Reliability Platform</span></span></a>
+      <button class="icon-btn phone-only" type="button" data-close-menu aria-label="Close menu">{{ icon("close") }}</button>
+    </div>
+    <nav class="nav" aria-label="Main">
+      {% for title, links in sections %}
+      <h2><span>{{ title }}</span></h2>
+      {% for name, url, text in links %}
+      <a href="{{ url }}" data-nav-tip="{{ text }}"{% if url == here %} aria-current="page"{% endif %}>{{ icon(name) }}<span>{{ text }}</span></a>
+      {% endfor %}
+      {% endfor %}
+    </nav>
+    {% if user %}
+    <div class="who">
+      <span class="avatar" aria-hidden="true">{{ user.name | initials }}</span>
+      <div class="who-name"><b>{{ user.name }}</b><span>{{ user.role | label }}</span></div>
+      <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="icon-btn" aria-label="Sign out" data-tip="Sign out">{{ icon("logout") }}</button></form>
+    </div>
+    {% endif %}
+  </aside>
+  <div>
+    <header class="top">
+      <button class="icon-btn phone-only" id="menu" type="button" aria-label="Menu" aria-controls="side" aria-expanded="false">{{ icon("menu") }}</button>
+      <button class="icon-btn wide-only" id="collapse" type="button" aria-label="Collapse sidebar" aria-controls="side">{{ icon("panel") }}</button>
+      <div class="crumbs">{% for title, links in sections %}{% for _, url, text in links if url == here %}<span class="wide-only">{{ title }}</span><span class="wide-only">{{ icon("chevron") }}</span>{% if crumb %}<a class="wide-only" href="{{ url }}">{{ text }}</a><span class="wide-only">{{ icon("chevron") }}</span>{% endif %}<span>{{ crumb or text }}</span>{% endfor %}{% endfor %}</div>
+      <button class="icon-btn" id="theme" type="button" aria-label="Use dark theme"><span class="only-light">{{ icon("moon") }}</span><span class="only-dark">{{ icon("sun") }}</span></button>
+    </header>
+    <main class="main" id="content" tabindex="-1">
+{% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+<div class="toasts" aria-live="polite">{% if flash %}<div class="toast {{ flash.kind }}" role="{{ 'alert' if flash.kind == 'bad' else 'status' }}">{{ icon("alert" if flash.kind == "bad" else "check") }}<span>{{ flash.text }}</span><button class="icon-btn" type="button" aria-label="Close">{{ icon("close", "s") }}</button></div>{% endif %}</div>
+<dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-text"><form method="dialog"><h2 id="confirm-title">Are you sure?</h2><p id="confirm-text" class="muted"></p><div class="row"><button class="btn" value="no">Cancel</button><button class="btn main-action" id="confirm-yes" value="yes">Continue</button></div></form></dialog>
+{% endblock %}
+</body>
+</html>

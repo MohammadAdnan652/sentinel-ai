@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+{% import "macros.html" as ui %}
+{% block title %}Evaluation Lab{% endblock %}
+{# Form fields each metric needs. A bar means any one of them is enough. #}
+{% set needs = {"answer_relevance": "question response", "groundedness": "response context", "faithfulness": "response context", "completeness": "response reference", "instruction_following": "max_words|min_words|max_sentences|must_include|must_not_include|instructions", "format_compliance": "format", "agent_workflow": "trace|expected_tools", "safety": "response", "context_relevance": "question context", "context_coverage": "context reference"} %}
+{% set missing = {"answer_relevance": "Needs an answer", "groundedness": "Needs sources", "faithfulness": "Needs sources", "completeness": "Needs reference", "instruction_following": "Needs rules", "format_compliance": "Needs a format", "agent_workflow": "Needs a trace", "safety": "Needs an answer", "context_relevance": "Needs sources", "context_coverage": "Needs both"} %}
+{% block content %}
+<div class="head"><div><h1>Evaluation Lab</h1><p class="muted">Check an AI answer you already have. Only the question and the answer are required; each extra field lets more checks run.</p></div><a class="btn" href="/test-cases">{{ icon("cases") }}Load a test case</a></div>
+{{ ui.error_note(error) }}
+{% if not models_ready %}{{ ui.models_note("Checks that need them will show an error.") }}{% endif %}
+{% if not projects %}{% call ui.empty("folder", "You are not in a project yet", "Evaluations belong to a project. Create one in settings, or ask an administrator to add you.") %}<a class="btn main-action" href="/settings#projects">Open settings</a>{% endcall %}{% else %}
+{% if not can(user, Role.EVALUATOR) %}<div class="note warn">{{ icon("lock") }}<div><p><b>You can look, but not run.</b> Starting an evaluation needs the evaluator role.</p></div></div>{% endif %}
+<form method="post" action="/evaluate" data-lab>{{ ui.csrf_field(csrf) }}
+<div class="cols side-right steps">
+<div class="stack loose">
+  <section class="card step"><div class="card-head"><h2>Add the question and answer</h2></div>
+    <label>Question or prompt <textarea name="question" required placeholder="What did the person ask?">{{ form.question }}</textarea></label>
+    <label>Response to evaluate <textarea name="response" rows="5" placeholder="Paste what the AI answered">{{ form.response }}</textarea></label>
+    <label>What produced this response? <small>A label for comparisons, such as a model name or version.</small><input name="model" maxlength="120" value="{{ form.model }}" placeholder="Support bot v2"></label>
+  </section>
+  <section class="card step"><div class="card-head"><h2>Add what is true</h2><span class="small muted">Optional, and worth it</span></div>
+    <label>Source passages <small>The text the answer should rely on. Leave a blank line between sources.</small><textarea name="context" rows="5">{{ form.context }}</textarea></label>
+    <label>Reference answer <small>What a complete, correct answer says, in full sentences.</small><textarea name="reference">{{ form.reference }}</textarea></label>
+    <details class="fold"{% if form.max_words or form.min_words or form.max_sentences or form.must_include or form.must_not_include or form.instructions or form.format %} open{% endif %}><summary>Rules and format <small>length, wording, JSON</small></summary><div class="stack">
+      <div class="fields"><label>Maximum words <input name="max_words" inputmode="numeric" pattern="[0-9]{1,6}" title="A whole number" value="{{ form.max_words }}"></label><label>Minimum words <input name="min_words" inputmode="numeric" pattern="[0-9]{1,6}" title="A whole number" value="{{ form.min_words }}"></label><label>Maximum sentences <input name="max_sentences" inputmode="numeric" pattern="[0-9]{1,6}" title="A whole number" value="{{ form.max_sentences }}"></label></div>
+      <div class="fields"><label>Must include <small>One phrase per line</small><textarea name="must_include">{{ form.must_include }}</textarea></label><label>Must not include <small>One phrase per line</small><textarea name="must_not_include">{{ form.must_not_include }}</textarea></label></div>
+      <label>Output format <select name="format">{{ ui.options([("", "Not checked"), ("json", "Valid JSON"), ("json_schema", "JSON that matches a schema"), ("bullet_list", "Bullet list"), ("numbered_list", "Numbered list"), ("markdown_table", "Markdown table")], form.format) }}</select></label>
+      <label>JSON Schema <small>Only used with the schema format</small><textarea class="mono" name="json_schema">{{ form.json_schema }}</textarea></label>
+      <label>Written instructions <small>Free text, such as a tone. Only an LLM judge can score these.</small><textarea name="instructions" maxlength="4000">{{ form.instructions }}</textarea></label></div></details>
+    <details class="fold"{% if form.trace or form.expected_tools or form.forbidden_tools or form.max_steps %} open{% endif %}><summary>AI agent steps <small>which tools it called</small></summary><div class="stack">
+      <label>Agent trace <small>A JSON list of the tool calls your agent made. SENTINEL AI checks the trace; it does not run the agent.</small><textarea class="mono" name="trace" rows="6" placeholder='[{"tool": "lookup_order", "arguments": {"id": "A-100"}, "output": "Shipped", "error": false}]'>{{ form.trace }}</textarea></label>
+      <div class="fields"><label>Expected tools <small>One per line, in order</small><textarea name="expected_tools">{{ form.expected_tools }}</textarea></label><label>Forbidden tools <small>One per line</small><textarea name="forbidden_tools">{{ form.forbidden_tools }}</textarea></label></div><label>Maximum steps <input name="max_steps" inputmode="numeric" pattern="[0-9]{1,6}" title="A whole number" value="{{ form.max_steps }}"></label></div></details>
+  </section>
+</div>
+<div class="stack loose sticky"><section class="card step"><div class="card-head"><h2>Choose checks and run</h2></div>
+    <label>Project <select name="project_id" required>{{ ui.project_options(projects, form.project_id) }}</select></label>
+    <label>Name <small>Uses the question if you leave this empty</small><input name="name" maxlength="160" value="{{ form.name }}"></label>
+    <div class="fields"><label>Scored by <select name="evaluator"><option value="local">Local models (offline)</option>{% for p, l, m in targets %}<option value="{{ p }}/{{ m }}"{% if form.evaluator == p ~ "/" ~ m %} selected{% endif %}>LLM judge: {{ l }} {{ m }}</option>{% endfor %}</select></label>
+    <label><span>Pass mark {{ ui.help("The lowest quality score that passes, from 0 to 1. 0.7 is the default.") }}</span><input name="threshold" type="number" min="0" max="1" step="0.05" value="{{ form.threshold }}" required></label></div>
+    <label><span>High-stakes topic {{ ui.help("Health, legal and money answers must be checked by a person. Topics are found automatically, but some are missed, so set it if you know.") }}</span><select name="high_stakes">{{ ui.options([("", "Detect automatically"), ("medical", "Medical"), ("legal", "Legal"), ("financial", "Financial")], form.high_stakes) }}</select></label>
+    {% if not targets %}<p class="small muted">An LLM judge can be added in <a href="/settings#providers">settings</a>. It is optional.</p>{% endif %}
+    <details class="fold" open><summary>Checks <small><span data-ready>{{ form.metrics | length }}</span> ready to run</small></summary><fieldset><legend class="sr">Checks</legend>{% for m in METRICS.values() %}<div class="needs" data-needs="{{ needs[m.key] }}" data-missing="{{ missing[m.key] }}"><label class="check"><input type="checkbox" name="metrics" value="{{ m.key }}"{% if m.key in form.metrics %} checked{% endif %}>{{ m.label }}</label>{{ ui.help(m.summary) }}<span class="tag" data-state></span></div>{% endfor %}</fieldset></details>
+    <div class="stack tight"><button class="btn main-action full" name="action" value="evaluate" data-busy="Starting…">Evaluate response</button><button class="btn full" name="action" value="save_case" data-busy="Saving…">Save as test case</button></div>
+  </section></div>
+</div></form>{% endif %}
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "signed_out.html" %}
+{% import "macros.html" as ui %}
+{% block title %}Choose a new password{% endblock %}
+{% block form %}
+{% if invalid %}
+<div class="stack loose">
+  <div class="stack tight"><h1>This link does not work</h1><p class="muted" role="alert">{{ invalid }}</p></div>
+  <a class="btn main-action full" href="/forgot-password">Ask for a new link</a>
+  <a class="btn full quiet" href="/login">{{ icon("back") }}Back to sign in</a>
+</div>
+{% else %}
+<form class="stack loose" method="post" action="/reset-password">
+  <input type="hidden" name="token" value="{{ token }}">
+  <div class="stack tight"><h1>Choose a new password</h1><p class="muted">You will be signed out on every device.</p></div>
+  {{ ui.error_note(error) }}
+  <label>New password <small>At least 12 characters. A few unrelated words work well.</small><input name="password" type="password" minlength="12" maxlength="256" autocomplete="new-password" required autofocus></label>
+  <label>Repeat new password <input name="repeat" type="password" minlength="12" maxlength="256" autocomplete="new-password" required></label>
+  {{ ui.show_password() }}
+  <button class="btn main-action full" data-busy="Changing…">Change password</button>
+</form>
+{% endif %}
+{% endblock %}

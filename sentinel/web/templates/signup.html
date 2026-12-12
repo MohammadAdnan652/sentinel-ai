@@ -1,0 +1,36 @@
+{% extends "signed_out.html" %}
+{% import "macros.html" as ui %}
+{% block title %}Create account{% endblock %}
+{% block form %}
+{% if state == "sent" %}
+<div class="stack loose">
+  <div class="stack tight"><h1>Request sent</h1><p class="muted">An administrator needs to approve your account.</p></div>
+  <div class="note good" role="status">{{ icon("clock") }}<div><p>Once it is approved, sign in with the email and password you just entered.</p><p>Already had an account with this email? Nothing has changed, so use your old password.</p></div></div>
+  <a class="btn full" href="/login">{{ icon("back") }}Back to sign in</a>
+</div>
+{% elif state in ("closed", "server") %}
+<div class="stack loose">
+  {{ ui.account_tabs("signup") }}
+  {% if state == "server" %}
+  <div class="stack tight"><h1>Set up on the server</h1><p class="muted">For safety, the first administrator can only be created on the computer that runs SENTINEL AI.</p></div>
+  <div class="note">{{ icon("key") }}<div><p>Run this there:</p><p><code>python -m sentinel create-admin</code></p></div></div>
+  {% else %}
+  <div class="stack tight"><h1>Ask for an account</h1><p class="muted">On this server, accounts are created by an administrator. Ask yours to add you.</p></div>
+  {% endif %}
+  <a class="btn full" href="/login">{{ icon("back") }}Back to sign in</a>
+</div>
+{% else %}
+<form class="stack loose" method="post" action="/signup">
+  {{ ui.account_tabs("signup") }}
+  <div class="stack tight"><h1>Create your account</h1><p class="muted">{{ "You are the first person here, so you will be the administrator." if state == "first" else "An administrator approves new accounts before they can sign in." }}</p></div>
+  {{ ui.error_note(error) }}
+  <label>Full name <input name="name" maxlength="120" autocomplete="name" value="{{ name or '' }}" required autofocus></label>
+  <label>Email <input name="email" type="email" maxlength="254" autocomplete="username" value="{{ email or '' }}" required></label>
+  <label>Password <input name="password" type="password" minlength="12" maxlength="256" autocomplete="new-password" aria-describedby="length" required></label>
+  <p class="hint" id="length" data-length="12" aria-live="polite">At least 12 characters. A few unrelated words work well.</p>
+  <label>Repeat password <input name="repeat" type="password" minlength="12" maxlength="256" autocomplete="new-password" required></label>
+  {{ ui.show_password() }}
+  <button class="btn main-action full" data-busy="Creating…">Create account</button>
+</form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "signed_out.html" %}
+{% import "macros.html" as ui %}
+{% block title %}Forgot password{% endblock %}
+{% block form %}
+{% if not available %}
+<div class="stack loose">
+  <div class="stack tight"><h1>Password reset is unavailable</h1><p class="muted">This server is not set up to send email, so no reset link can be sent.</p></div>
+  <div class="note warn">{{ icon("alert") }}<div><p><b>What you can do</b></p><p>Ask your administrator to set a new password for you. Administrators can run this on the server:</p><p><code>python -m sentinel reset-password</code></p></div></div>
+  <a class="btn full" href="/login">{{ icon("back") }}Back to sign in</a>
+</div>
+{% elif sent %}
+<div class="stack loose">
+  <div class="stack tight"><h1>Check your email</h1><p class="muted">If that address belongs to an active account, we are sending it a reset link.</p></div>
+  <div class="note good" role="status">{{ icon("clock") }}<div><p>The link works once, for {{ minutes }} minutes.</p><p>Nothing after a few minutes? Check your spam folder and the address you typed, or ask your administrator.</p></div></div>
+  <a class="btn full" href="/login">{{ icon("back") }}Back to sign in</a>
+</div>
+{% else %}
+<form class="stack loose" method="post" action="/forgot-password">
+  <div class="stack tight"><h1>Forgot your password?</h1><p class="muted">Enter your account email and we will send a link to choose a new password.</p></div>
+  {{ ui.error_note(error) }}
+  <label>Email <input name="email" type="email" maxlength="254" autocomplete="username" value="{{ email or '' }}" required autofocus></label>
+  <button class="btn main-action full" data-busy="Sending…">Send reset link</button>
+  <a class="btn full quiet" href="/login">{{ icon("back") }}Back to sign in</a>
+</form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+{% import "macros.html" as ui %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="head"><div><h1>Dashboard</h1><p class="muted">Welcome, {{ user.name }}. See how good your AI's answers are, where the risks are, and what needs a person to check.</p></div>
+<div class="row"><button class="btn quiet guide-open" type="button" data-guide="show">{{ icon("help") }}How it works</button>{{ ui.data_switch(f.data, "/") }}{% if can(user, Role.EVALUATOR) %}<a class="btn main-action" href="/evaluate">{{ icon("plus") }}New evaluation</a>{% endif %}</div></div>
+{% if waiting %}<div class="note">{{ icon("people") }}<div><p><b>{{ waiting }} {{ "person is" if waiting == 1 else "people are" }} waiting for an account.</b> <a href="/settings#people">Review requests</a></p></div></div>{% endif %}
+{% if f.data == "sample" %}{{ ui.sample_note() }}{% endif %}
+<section class="card guide-card" aria-label="How it works"><div class="card-head"><h2>Check an AI answer in four steps</h2><button class="btn quiet small" type="button" data-guide="hide">Hide</button></div>
+<div class="guide"><a href="/evaluate">{{ icon("lab") }}<b>1. Evaluate</b><span>Paste an answer and its sources</span></a><a href="/risk?data={{ f.data }}">{{ icon("risk") }}<b>2. Find problems</b><span>See wrong or unsafe claims</span></a><a href="/review">{{ icon("review") }}<b>3. Review</b><span>Approve or reject each answer</span></a><a href="/runs?data={{ f.data }}">{{ icon("report") }}<b>4. Report</b><span>Download a PDF or CSV</span></a></div></section>
+{% if not d.model_names and not filtered %}
+{% call ui.empty("lab", "No evaluations yet", "Score a response you already have, or ask a question over your own documents. Nothing is shown here until something real has been evaluated.") %}{% if can(user, Role.EVALUATOR) %}<a class="btn main-action" href="/evaluate">Evaluate a response</a>{% endif %}{% if has_sample %}<a class="btn" href="/?data={{ 'real' if f.data == 'sample' else 'sample' }}">{{ "See your data" if f.data == "sample" else "See sample data" }}</a>{% elif can(user, Role.ADMIN) %}<form method="post" action="/sample">{{ ui.csrf_field(csrf) }}<button class="btn" data-busy="Adding…">Add sample data</button></form>{% endif %}{% endcall %}
+{% else %}
+<form class="filters" method="get" aria-label="Filters">
+  <input type="hidden" name="data" value="{{ f.data }}">
+  <label>Project <select name="project" data-auto>{{ ui.project_options(projects, f.project_id, "All projects") }}</select></label>
+  <label>Response set <select name="model" data-auto><option value="">All response sets</option>{% for m in d.model_names %}<option{% if m == f.model %} selected{% endif %}>{{ m }}</option>{% endfor %}</select></label>
+  <label>Outcome <select name="status" data-auto>{{ ui.options([("", "All outcomes"), ("passed", "Pass"), ("needs_review", "Needs review"), ("failed", "Fail"), ("no_verdict", "No verdict"), ("error", "Error")], f.status) }}</select></label>
+  <label>From <input type="date" name="start" value="{{ f.start or '' }}"></label>
+  <label>To <input type="date" name="end" value="{{ f.end or '' }}"></label>
+  <button class="btn">Apply dates</button>
+  <nav class="seg" aria-label="Period">{% for name, start in periods %}<a href="/?{{ values | query(start=start) }}"{% if start == (f.start or "") | string and not f.end %} aria-current="true"{% endif %}>{{ name }}</a>{% endfor %}</nav>
+  {% if filtered %}<a class="btn quiet" href="/?data={{ f.data }}">Clear filters</a>{% endif %}
+</form>
+{% if not d.results %}{% call ui.empty("search", "Nothing matches these filters", "Try a longer period or another project.") %}<a class="btn" href="/?data={{ f.data }}">Clear filters</a>{% endcall %}{% else %}
+<dl class="kpis">
+  {{ ui.kpi("", "compare", "Evaluation runs", d.runs, d.results ~ (" response evaluated" if d.results == 1 else " responses evaluated")) }}
+  {{ ui.kpi("green", "check", "Pass rate", d.pass_rate | percent, d.verdicts.passed ~ " passed, " ~ d.verdicts.failed ~ " failed" ~ (", " ~ d.verdicts.needs_review ~ " need review" if d.verdicts.needs_review else "") ~ (", " ~ d.verdicts.no_verdict ~ " no verdict" if d.verdicts.no_verdict else "") ~ (", " ~ d.verdicts.error ~ " errors" if d.verdicts.error else "")) }}
+  {{ ui.kpi("violet", "target", "Average quality", d.quality | number, "0 is worst, 1 is best") }}
+  {{ ui.kpi("amber", "review", "Pending reviews", d.awaiting_review, d.held ~ " must be checked" if d.held else "Open the review queue", "/review?need=held&status=all" if d.held else "/review") }}
+</dl>
+<div class="cols wide-left">
+  <section class="card"><div class="card-head"><h2>Quality score trend</h2><span class="small muted">Average for each {{ d.trend_unit }}</span></div>
+    {% if d.trend %}{{ charts.trend(d.trend, d.trend_unit) }}{% if d.trend | length == 1 %}<p class="small muted">A trend line appears once there is more than one run.</p>{% endif %}{% else %}<p class="muted">No quality scores in this selection.</p>{% endif %}
+  </section>
+  <section class="card"><div class="card-head"><h2>Risk distribution {{ ui.help("Each answer is counted once, under its most severe flag. Flags are warnings until a reviewer confirms them.") }}</h2><a class="small" href="/risk?data={{ f.data }}">All flags</a></div>
+    {% if d.answered %}<div class="donut-row">{{ charts.donut(d.risk, "Highest risk for each response") }}
+    <ul class="legend">{% for key, name in charts.LEVELS %}<li><svg viewBox="0 0 10 10" aria-hidden="true"><rect class="part-{{ key }}" width="10" height="10" rx="2"/></svg><span>{{ name }}</span><span class="num">{{ d.risk[key] }}</span><span class="num">{{ (d.risk[key] / d.answered) | percent }}</span></li>{% endfor %}</ul></div>
+    {% else %}<p class="muted">No response was evaluated in this selection.</p>{% endif %}
+  </section>
+</div>
+<div class="cols start">
+  <section class="card"><div class="card-head"><h2>Average score by metric</h2><a class="small" href="/methodology">How these are scored</a></div>{{ ui.metric_groups(d.metrics) }}</section>
+  <section class="card flush"><div class="card-head"><h2>Recent runs</h2><a class="small" href="/runs?data={{ f.data }}">View all</a></div>
+    <div class="table"><table class="stacked"><thead><tr><th>Run</th><th>Status</th><th class="num">Passed</th></tr></thead><tbody>
+    {% for run in d.recent %}{% set s = summaries(run) %}<tr><td class="lead"><a class="name" href="/runs/{{ run.id }}">{{ run.name }}</a><br><span class="small muted">{{ run.created_at | when }}</span></td><td data-label="Status">{{ ui.run_tag(run.status) }}</td><td class="num nowrap" data-label="Passed">{{ s.passed }} of {{ s.judged }}</td></tr>{% endfor %}
+    </tbody></table></div>
+  </section>
+</div>
+<section class="card flush"><div class="card-head"><div><h2>Response sets compared</h2><p>n/a means it was not measured. Nothing is estimated.</p></div><a class="small" href="/compare?data={{ f.data }}">Open comparison</a></div>{{ ui.model_table(d.models) }}</section>
+{% endif %}{% endif %}
+{% endblock %}

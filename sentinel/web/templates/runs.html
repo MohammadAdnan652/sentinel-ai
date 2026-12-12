@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% import "macros.html" as ui %}
+{% block title %}Runs &amp; Reports{% endblock %}
+{% block content %}
+<div class="head"><div><h1>Runs &amp; Reports</h1><p class="muted">Every evaluation is saved as a run. Open one to see its answers, or download a report to share.</p></div><div class="row">{{ ui.data_switch(data, "/runs") }}{% if can(user, Role.EVALUATOR) %}<a class="btn main-action" href="/evaluate">{{ icon("plus") }}New evaluation</a>{% endif %}</div></div>
+{% if data == "sample" %}{{ ui.sample_note() }}{% endif %}
+{% if d.results %}<dl class="kpis">
+  {{ ui.kpi("", "report", "Runs with results", d.runs, "In this project" if project else "In all projects") }}
+  {{ ui.kpi("green", "check", "Pass rate", d.pass_rate | percent, d.verdicts.passed ~ " of " ~ d.judged ~ " answers passed") }}
+  {{ ui.kpi("violet", "target", "Average quality", d.quality | number, "0 is worst, 1 is best") }}
+  {{ ui.kpi("", "chat", "Responses", d.results, d.verdicts.error ~ " with errors") }}
+</dl>{% endif %}
+<nav class="tabs" aria-label="Run status">{% for key, name in [("", "All runs"), ("completed", "Completed"), ("active", "In progress"), ("failed", "Failed")] %}<a href="/runs?{{ values | query(status=key) }}"{% if key == status %} aria-current="true"{% endif %}>{{ name }}</a>{% endfor %}</nav>
+<form class="filters" method="get"><input type="hidden" name="data" value="{{ data }}"><input type="hidden" name="status" value="{{ status }}">{{ ui.search(q, "Run, test case or model", "Search runs") }}{% if projects | length > 1 %}<label>Project <select name="project" data-auto>{{ ui.project_options(projects, project, "All projects") }}</select></label>{% endif %}<button class="btn">Search</button>{% if q or project %}<a class="btn quiet" href="/runs?{{ {'data': data, 'status': status} | query }}">Clear</a>{% endif %}</form>
+{% if rows %}
+<section class="card flush"><div class="table"><table class="stacked wide">
+<thead><tr><th>Run</th><th>Status</th><th class="num">Responses</th><th>Pass rate</th><th>Quality score</th><th>Report</th></tr></thead><tbody>
+{% for run, s in rows %}<tr><td class="lead"><a class="name" href="/runs/{{ run.id }}">{{ run.name }}</a><br><span class="small muted">{{ run.project.name }}, {{ run.kind | label }}, {{ run.created_at | when }}</span></td><td data-label="Status">{{ ui.run_tag(run.status) }}</td><td class="num" data-label="Responses">{{ s.total }}</td><td data-label="Pass rate">{{ ui.rate_cell(s.passed / s.judged if s.judged else none) }}</td><td data-label="Quality score">{{ ui.score_cell(s.quality) }}</td><td class="nowrap" data-label="Report">{% if run.status in ("completed", "failed") %}<div class="row"><a class="btn small" href="/runs/{{ run.id }}/report.pdf" aria-label="Download PDF of {{ run.name }}">{{ icon("download") }}PDF</a><a class="btn small" href="/runs/{{ run.id }}/report.csv" aria-label="Download CSV of {{ run.name }}">{{ icon("download") }}CSV</a></div>{% else %}<span class="muted">Ready when the run ends</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div></section>
+{{ ui.pager(p, more, values) }}
+{% elif q or status or project %}{% call ui.empty("search", "No runs match", "Try another word, status or project.") %}<a class="btn" href="/runs?data={{ data }}">Show all runs</a>{% endcall %}
+{% else %}{% call ui.empty("report", "No runs here yet", "Each evaluation you start is saved as a run.") %}{% if can(user, Role.EVALUATOR) %}<a class="btn main-action" href="/evaluate">Evaluate a response</a>{% endif %}<a class="btn" href="{{ "/runs?data=sample" if data == "real" else "/?data=sample" }}">{{ "See sample data" if data == "real" else "Open the dashboard" }}</a>{% endcall %}{% endif %}
+{% endblock %}

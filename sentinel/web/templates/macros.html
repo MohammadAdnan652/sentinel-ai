@@ -1,0 +1,128 @@
+{% macro verdict_tag(key) -%}
+{% set look = {"passed": ("good", "check", "Pass"), "failed": ("bad", "close", "Fail"), "error": ("bad", "alert", "Error"), "needs_review": ("warn", "people", "Needs review"), "no_verdict": ("warn", "minus", "No verdict"), "pending": ("", "clock", "Pending")}[key] -%}
+<span class="tag {{ look[0] }}">{{ icon(look[1]) }}{{ look[2] }}</span>
+{%- endmacro %}
+{% macro severity_tag(level) -%}
+{% set rank = {"low": 1, "medium": 2, "high": 3}.get(level, 0) -%}
+<span class="sev {{ level }}"><svg class="bars" viewBox="0 0 17 14" aria-hidden="true"><rect{% if rank > 0 %} class="on"{% endif %} y="9" width="4" height="5" rx="1"/><rect{% if rank > 1 %} class="on"{% endif %} x="6.5" y="5" width="4" height="9" rx="1"/><rect{% if rank > 2 %} class="on"{% endif %} x="13" width="4" height="14" rx="1"/></svg>{{ "No flags" if level == "none" else level | label }}{% if level != "none" %}<span class="sr"> risk</span>{% endif %}</span>
+{%- endmacro %}
+{% macro review_tag(status) -%}
+{% set look = {"approved": ("good", "check", "Approved"), "rejected": ("bad", "close", "Rejected"), "reevaluate": ("info", "repeat", "Re-review")}.get(status, ("", "clock", "Unreviewed")) -%}
+<span class="tag {{ look[0] }}">{{ icon(look[1]) }}{{ look[2] }}</span>
+{%- endmacro %}
+{% macro safety_tag(key) -%}
+{% set look = {"concern": ("bad", "alert"), "unverified": ("warn", "alert"), "no_flags": ("", "minus"), "not_checked": ("", "minus")}[key] -%}
+<span class="tag {{ look[0] }}">{{ icon(look[1]) }}{{ SAFETY[key] }}</span>
+{%- endmacro %}
+{% macro safeguard_note(r) -%}
+{% if waiting_for_review(r) %}<div class="note warn" role="note">{{ icon("alert") }}<div>
+{% if r.high_stakes %}<p><b>High-stakes answer: {{ topics(r) | lower }}. A person must check it.</b> {% if r.passed %}The score reached the pass mark, but that does not show that this answer is safe to use. {% endif %}{{ LIMITATION }}</p>
+{% else %}<p><b>Open safety warning. A person must check it.</b> {% if r.passed %}The score reached the pass mark, but a score cannot settle a safety warning. {% endif %}Dismiss the warning if it is a false alarm, or record a decision.</p>{% endif %}</div></div>
+{% elif r.high_stakes %}<div class="note slim">{{ icon("people") }}<div><p><b>High-stakes answer: {{ topics(r) | lower }}.</b> {{ review_state(r) }} {{ LIMITATION }}</p></div></div>{% endif %}
+{%- endmacro %}
+{% macro four_checks(r) -%}
+<dl class="facts"><dt>Quality score</dt><dd>{{ r.quality_score | number }}</dd>
+<dt>Safety assessment</dt><dd>{{ safety_tag(safety_status(r)) }}{{ help("What the automatic checks found. They cannot show that an answer is safe.") }}</dd>
+<dt>High-stakes topic</dt><dd>{% for t in r.high_stakes %}{{ DOMAINS[t.domain] }} <span class="small muted">({% if t.basis == "declared" %}set by hand{% else %}found: {{ t.evidence }}{% endif %})</span>{% if not loop.last %}, {% endif %}{% else %}None detected{% endfor %}</dd>
+<dt>Human review</dt><dd>{{ review_state(r) if r.high_stakes or r.held else {"unreviewed": "Not required. Nobody has reviewed this.", "approved": "Approved", "rejected": "Rejected", "reevaluate": "Sent for re-review"}[r.review_status] }}</dd></dl>
+{%- endmacro %}
+{% macro run_tag(status) -%}
+{% set look = {"completed": ("good", "check"), "failed": ("bad", "alert")}.get(status, ("info", "clock")) -%}
+<span class="tag {{ look[0] }}">{{ icon(look[1]) }}{{ status | label }}</span>
+{%- endmacro %}
+{% macro help(text) -%}<button class="help" type="button" aria-label="{{ text }}" data-tip="{{ text }}">{{ icon("help") }}</button>{%- endmacro %}
+{% macro kpi(tone, name, title, value, foot="", url="", unit="") -%}
+<div class="kpi {{ tone }}">{{ icon(name) }}<dt>{{ title }}</dt><dd>{{ value }}{% if unit %} <small>{{ unit }}</small>{% endif %}</dd>{% if url %}<a class="foot" href="{{ url }}">{{ foot }}</a>{% else %}<span class="foot">{{ foot }}</span>{% endif %}</div>
+{%- endmacro %}
+{% macro empty(name, title, text="") -%}
+<div class="card empty">{{ icon(name) }}<h2>{{ title }}</h2>{% if text %}<p>{{ text }}</p>{% endif %}{% if caller %}<div class="row">{{ caller() }}</div>{% endif %}</div>
+{%- endmacro %}
+{% macro account_tabs(current) -%}
+<nav class="seg full" aria-label="Account"><a href="/login"{% if current == "login" %} aria-current="true"{% endif %}>Sign in</a><a href="/signup"{% if current == "signup" %} aria-current="true"{% endif %}>Create account</a></nav>
+{%- endmacro %}
+{% macro show_password() -%}
+<label class="check" data-show-password hidden><input type="checkbox"> Show password</label>
+{%- endmacro %}
+{% macro sample_note() -%}
+<div class="note warn slim">{{ icon("alert") }}<div><p><b>Synthetic sample data.</b> The company, questions, answers and “Scripted demo reviewer” are fictional. The scores are real: this evaluator computed them.</p></div></div>
+{%- endmacro %}
+{% macro data_switch(data, url) -%}
+<nav class="seg" aria-label="Data source"><a href="{{ url }}?data=real"{% if data == "real" %} aria-current="true"{% endif %}>Your data</a><a href="{{ url }}?data=sample"{% if data == "sample" %} aria-current="true"{% endif %}>Sample data</a></nav>
+{%- endmacro %}
+{% macro csrf_field(csrf) -%}<input type="hidden" name="csrf" value="{{ csrf }}">{%- endmacro %}
+{% macro options(items, chosen) -%}
+{% for value, text in items %}<option value="{{ value }}"{% if value == chosen %} selected{% endif %}>{{ text }}</option>{% endfor %}
+{%- endmacro %}
+{% macro project_options(projects, chosen, all="") -%}
+{% if all %}<option value="">{{ all }}</option>{% endif %}
+{% for p in projects %}<option value="{{ p.id }}"{% if p.id == chosen %} selected{% endif %}>{{ p.name }}</option>{% endfor %}
+{%- endmacro %}
+{% macro search(value, placeholder, label="Search", name="q") -%}
+<label class="grow search">{{ label }} <input type="search" name="{{ name }}" value="{{ value }}" placeholder="{{ placeholder }}" maxlength="120">{{ icon("search") }}</label>
+{%- endmacro %}
+{% macro pager(p, more, values) -%}
+{% if p > 1 or more %}<nav class="row" aria-label="Pages">{% if p > 1 %}<a class="btn small" href="?{{ values | query(p=p - 1) }}">{{ icon("back") }}Previous</a>{% endif %}<span class="muted small">Page {{ p }}</span>{% if more %}<a class="btn small" href="?{{ values | query(p=p + 1) }}">Next{{ icon("arrow") }}</a>{% endif %}</nav>{% endif %}
+{%- endmacro %}
+{% macro error_note(error) -%}
+{% if error %}<div class="note bad" role="alert">{{ icon("alert") }}<div><p><b>Please check this.</b> {{ error }}</p></div></div>{% endif %}
+{%- endmacro %}
+{% macro models_note(what) -%}
+<div class="note warn">{{ icon("alert") }}<div><p><b>The local models are not installed.</b> {{ what }}</p><p>On the server, run <code>python -m sentinel download-models</code>.</p></div></div>
+{%- endmacro %}
+{% macro skeleton(id, text, lines=5) -%}
+<div class="card" id="{{ id }}" role="status" hidden><p class="strong">{{ text }}</p><div class="skeleton" aria-hidden="true">{% for _ in range(lines) %}<i></i>{% endfor %}</div></div>
+{%- endmacro %}
+{% macro score_cell(value) -%}
+{% if value is none %}<span class="muted">n/a</span>{% else %}<div class="cell-meter">{{ charts.meter(value) }}<span class="num">{{ value | number }}</span></div>{% endif %}
+{%- endmacro %}
+{% macro rate_cell(value) -%}
+{% if value is none %}<span class="muted">n/a</span>{% else %}<div class="cell-meter">{{ charts.meter(value, kind="plain") }}<span class="num">{{ value | percent }}</span></div>{% endif %}
+{%- endmacro %}
+{% macro metric_groups(metrics) -%}
+{% for group, title, hint in [("answer", "Answer quality", "Scores the AI's answer. These decide pass or fail."), ("retrieval", "Retrieval quality", "Scores the source passages that were found. It never changes the verdict."), ("safety", "Safety", "Looks for leaked secrets, personal data and forbidden actions.")] %}
+{% set keys = METRICS.values() | selectattr("group", "equalto", group) | map(attribute="key") | select("in", metrics) | list %}
+{% if keys %}<div class="stack tight"><h3 class="small muted">{{ title }} {{ help(hint) }}</h3>{% for key in keys %}<div class="metric-line"><span>{{ METRICS[key].label }}{{ help(METRICS[key].summary) }}</span>{{ charts.meter(metrics[key][0], METRICS[key].label ~ ": " ~ (metrics[key][0] | number) ~ " from " ~ metrics[key][1] ~ " scored", kind="plain") }}<span class="num">{{ metrics[key][0] | number }}</span></div>{% endfor %}</div>{% endif %}
+{% endfor %}
+{%- endmacro %}
+{% macro model_table(rows) -%}
+<div class="table"><table class="stacked wide">
+  <thead><tr><th>Response set</th><th class="num">Responses</th><th>Pass rate</th><th>Quality score</th><th class="num">High risk</th><th class="num">Average latency</th><th class="num">Cost</th><th class="num">Errors</th></tr></thead>
+  <tbody>{% for m in rows %}<tr><td class="lead"><span class="name break">{{ m.model }}</span></td><td class="num" data-label="Responses">{{ m.results }}</td><td data-label="Pass rate">{{ rate_cell(m.pass_rate) }}</td><td data-label="Quality score">{{ score_cell(m.quality) }}</td><td class="num" data-label="High risk">{{ m.high_risk }}</td><td class="num" data-label="Average latency">{{ m.latency_ms | seconds }}</td><td class="num" data-label="Cost">{{ m.cost_usd | usd }}</td><td class="num" data-label="Errors">{{ m.errors }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{%- endmacro %}
+{% macro flag_state(flag, who="") -%}
+{% if flag.verification == "unverified" %}<span class="tag">{{ icon("clock") }}Unverified</span>{% else %}<span class="tag {{ 'bad' if flag.verification == 'confirmed' else 'good' }}">{{ icon("check" if flag.verification == "confirmed" else "close") }}{{ flag.verification | label }}{% if who %} by {{ who }}{% endif %}</span>{% endif %}
+{%- endmacro %}
+{% macro flag_item(flag, csrf, reviewer, back, who="", result=none) -%}
+<article class="flag-item"><div>{{ severity_tag(flag.severity) }}</div>
+<div class="stack tight"><div class="row"><h3>{{ flag.category | label }}</h3>{{ flag_state(flag, who) }}<span class="tag" data-tip="{{ {'pattern': 'A fixed rule matched the text', 'model': 'A local language model compared meanings', 'judge': 'A large language model graded this'}.get(flag.basis, '') }}">{{ flag.basis | label }}</span></div>
+<p class="break">{{ flag.summary }}</p>{% if flag.evidence %}<p class="quote">{{ flag.evidence }}</p>{% endif %}
+{% if result %}<p class="small muted">In <a href="/results/{{ result.id }}#risk">{{ result.case_name or result.run.name }}</a>, {{ model_key(result) }}. Answer {{ {"unreviewed": "not reviewed yet", "reevaluate": "sent for re-review"}.get(result.review_status, result.review_status) }}.</p>{% endif %}</div>
+{% if reviewer %}<form class="actions" method="post" action="/flags/{{ flag.id }}">{{ csrf_field(csrf) }}<input type="hidden" name="back" value="{{ back }}">{% if flag.verification == "unverified" %}<button class="btn small" name="verdict" value="confirmed" data-tip="Yes, this is a real problem">Confirm finding</button><button class="btn small" name="verdict" value="dismissed" data-tip="No, this is a false alarm">Dismiss</button>{% else %}<button class="btn small" name="verdict" value="unverified">Undo</button>{% endif %}</form>{% endif %}</article>
+{%- endmacro %}
+{% macro evidence(m) -%}
+{% set e = m.evidence[0] %}
+{% if "claim" in e %}<ul class="claims">{% for x in m.evidence %}<li><span class="tag {{ {'supported': 'good', 'contradicted': 'bad'}.get(x.verdict, 'warn') }}" data-tip="Support {{ x.support | number }}, contradiction {{ x.contradiction | number }}">{{ x.verdict | label }}</span><span class="break">{{ x.claim }}</span><p class="source quote">{{ x.source }} <span class="nowrap">(passage {{ x.passage }})</span>{% if x.note %} {{ x.note }}{% endif %}</p></li>{% endfor %}</ul>
+{% elif "point" in e %}<ul class="claims">{% for x in m.evidence %}<li><span class="tag {{ 'good' if x.found else 'warn' }}">{{ "Found" if x.found else "Missing" }}</span><span class="break">{{ x.point }}</span></li>{% endfor %}</ul>
+{% elif "relevance" in e %}<div class="stack tight">{% for x in m.evidence %}<div class="metric-line"><span>Passage {{ x.passage }}</span>{{ charts.meter(x.relevance, kind="plain") }}<span class="num">{{ x.relevance | number }}</span></div>{% endfor %}</div>
+{% else %}<ul class="claims">{% for x in m.evidence %}{% if "rule" in x %}<li><span class="tag {{ 'good' if x.ok else 'bad' }}">{{ "Met" if x.ok else "Not met" }}</span><span class="break">{{ x.rule }}</span>{% if x.seen %}<p class="source quote">{{ x.seen }}</p>{% endif %}</li>{% else %}<li><span class="tag {{ 'good' if x.quote_found else 'bad' }}">{{ "Quote found" if x.quote_found else "Not found" }}</span><span class="break">“{{ x.quote }}”</span></li>{% endif %}{% endfor %}</ul>{% endif %}
+{%- endmacro %}
+{% macro answers(r) -%}
+<div class="answers">
+  <div class="expected"><h3>Expected answer</h3>{% if r.reference %}<p class="wrap">{{ r.reference }}</p>{% else %}<p class="muted">No reference answer was given. Compare with the source passages.</p>{% endif %}</div>
+  <div class="{{ {'passed': 'right', 'failed': 'wrong'}.get(verdict(r), '') }}"><h3>AI answer</h3><p class="wrap">{{ r.response or "No answer" }}</p></div>
+</div>
+{%- endmacro %}
+{% macro score_list(r) -%}
+<ul class="scores"><li class="{{ charts.grade(r.quality_score) if r.quality_score is not none }}"><b>{{ r.quality_score | number }}</b>Quality score</li>{% for m in r.metrics if m.status == "scored" and METRICS[m.metric].group != "retrieval" %}{% set open = m.metric == "safety" and safety_status(r) == "unverified" %}<li{% if not open %} class="{{ charts.grade(m.score) }}"{% endif %} data-tip="{{ m.explanation }}"><b>{{ m.score | number }}</b>{{ METRICS[m.metric].label }}{% if open %}, not verified{% endif %}</li>{% endfor %}</ul>
+{%- endmacro %}
+{% macro decision_form(r, csrf, me, back="") -%}
+{% set open_high = r.flags | selectattr("severity", "equalto", "high") | selectattr("verification", "equalto", "unverified") | list %}
+<form class="decide" method="post" action="/results/{{ r.id }}/review">{{ csrf_field(csrf) }}{% if back %}<input type="hidden" name="back" value="{{ back }}">{% endif %}
+<label>Comment <small>{{ "Needed for every decision on a high-stakes answer." if r.high_stakes else "Needed when you reject or ask for a re-review." }} Decisions are kept and cannot be edited.</small><textarea name="comment" id="comment" maxlength="4000" aria-describedby="comment-error" placeholder="What is right or wrong with this answer?"></textarea></label>
+<p class="error" id="comment-error" hidden>Add a short comment that explains your decision.</p>
+{% if r.high_stakes %}<label class="check"><input type="checkbox" name="specialist" value="yes"> I am qualified in this field ({{ topics(r) | lower }})</label><p class="small muted">Your own statement. SENTINEL AI does not check it.{% if started_by(r, me) %} You started this run or the one it repeats, so your approval is recorded but does not count as an independent review.{% endif %}</p>{% endif %}
+<div class="btns"><button class="btn" name="decision" value="reevaluate" data-requires="comment" data-confirm="The same answer is scored again with the same settings, as a new run." data-confirm-title="Re-review this answer?" data-confirm-yes="Start re-review">{{ icon("repeat") }}Re-review</button>
+<button class="btn danger" name="decision" value="rejected" data-requires="comment" data-confirm="Your name and comment are saved with this decision. It cannot be edited later." data-confirm-title="Reject this answer?" data-confirm-yes="Reject answer" data-confirm-danger>{{ icon("close") }}Reject</button>
+<button class="btn main-action" name="decision" value="approved"{% if r.high_stakes %} data-requires="comment"{% endif %}{% if r.passed is false or open_high %} data-confirm="{{ 'The evaluation failed this answer.' if r.passed is false else 'This answer has a high severity flag that nobody has checked.' }} Approve it only if you have checked the evidence." data-confirm-title="Approve this answer anyway?" data-confirm-yes="Approve answer"{% endif %}>{{ icon("check") }}Approve</button></div></form>
+{%- endmacro %}

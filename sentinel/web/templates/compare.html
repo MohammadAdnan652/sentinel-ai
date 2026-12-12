@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+{% import "macros.html" as ui %}
+{% block title %}Model Comparison{% endblock %}
+{% block content %}
+<div class="head"><div><h1>Model Comparison</h1><p class="muted">Compare models, or versions of your assistant, on the same questions and the same scoring.</p></div><div class="row">{{ ui.data_switch(data, "/compare") }}<a class="btn main-action" href="#new">{{ icon("plus") }}New comparison</a></div></div>
+{{ ui.error_note(error) }}
+{% if data == "sample" %}{{ ui.sample_note() }}{% endif %}
+{% if projects | length > 1 %}<form class="filters" method="get"><input type="hidden" name="data" value="{{ data }}"><label>Project <select name="project" data-auto>{{ ui.project_options(projects, project, "All projects") }}</select></label></form>{% endif %}
+{% if models %}
+{% set rates = models | map(attribute="pass_rate") | reject("none") | list %}{% set scores = models | map(attribute="quality") | reject("none") | list %}
+<dl class="kpis">
+  {{ ui.kpi("", "compare", "Response sets", models | length, models | sum(attribute="results") ~ " in total") }}
+  {{ ui.kpi("green", "check", "Best pass rate", (rates | max if rates else none) | percent, (models | selectattr("pass_rate", "equalto", rates | max) | map(attribute="model") | join(", ") | replace("External: ", "")) if rates else "No verdicts yet") }}
+  {{ ui.kpi("violet", "trend", "Quality gap", ((scores | max) - (scores | min) if scores | length > 1 else none) | number, "Highest minus lowest average") }}
+  {{ ui.kpi("red" if models | sum(attribute="high_risk") else "", "risk", "High risk answers", models | sum(attribute="high_risk"), "Across every response set") }}
+</dl>
+<div class="cols">
+  <section class="card"><div class="card-head"><h2>Quality by response set</h2><span class="small muted">Average, 0 to 1</span></div>{{ charts.columns(columns, "Average quality score by response set") }}<div class="card-head"><h2>Pass rate by response set</h2><span class="small muted">Share of answers that passed</span></div>{{ charts.columns(passing, "Pass rate by response set", percent=True) }}{% if models | length > 4 %}<p class="small muted">The charts show the four sets with the most responses. The table lists all {{ models | length }}.</p>{% endif %}</section>
+  <section class="card"><div class="card-head"><h2>Score by metric</h2><a class="small" href="/methodology">What they mean</a></div>
+  <ul class="keys">{% for m in charted %}<li><svg viewBox="0 0 10 10" aria-hidden="true"><rect class="set-{{ loop.index }}" width="10" height="10" rx="2"/></svg>{{ m.model | replace("External: ", "") }}</li>{% endfor %}</ul>
+  <div class="stack">{% for spec in METRICS.values() if spec.key in metrics %}<div class="compare-line"><span>{{ spec.label }}</span><div>{% for m in charted %}{% set n = loop.index %}{% set cell = metrics[spec.key].get(m.model) %}{% if cell %}{{ charts.meter(cell[0], m.model ~ ": " ~ (cell[0] | number) ~ " from " ~ cell[1] ~ " scored", kind="set-" ~ n) }}<span class="num">{{ cell[0] | number }}</span>{% else %}<span class="small muted">Not scored</span><span class="num muted">n/a</span>{% endif %}{% endfor %}</div></div>{% endfor %}</div></section>
+</div>
+<section class="card flush"><div class="card-head"><div><h2>Details</h2><p>n/a means it was not measured. Latency and cost appear only for models that SENTINEL AI called.</p></div></div>{{ ui.model_table(models) }}</section>
+{% else %}{% call ui.empty("compare", "No results to compare yet", "Evaluate answers from two sources, and give each its own label, to see them side by side.") %}{% if can(user, Role.EVALUATOR) %}<a class="btn main-action" href="/evaluate">Evaluate a response</a>{% endif %}<a class="btn" href="{{ "/compare?data=sample" if data == "real" else "/?data=sample" }}">{{ "See sample data" if data == "real" else "Open the dashboard" }}</a>{% endcall %}{% endif %}
+<section class="card" id="new"><div class="card-head"><div><h2>Run a new comparison</h2><p>Sends the same test cases to each model you choose, then scores every answer.</p></div></div>
+{% if not targets %}<div class="note">{{ icon("plug") }}<div><p class="strong">No model provider is set up</p><p>A comparison calls real models, so it needs an API key or a local model server. You can still compare answers from any source: paste each one into the Evaluation Lab with its own label.</p><div class="row"><a class="btn small" href="/settings#providers">See how to set one up</a><a class="btn small" href="/evaluate">Open the Evaluation Lab</a></div></div></div>
+{% elif not can(user, Role.EVALUATOR) %}<p class="muted">Starting a comparison needs the evaluator role.</p>
+{% elif not rows %}<div class="note">{{ icon("cases") }}<div><p class="strong">No test cases to send</p><p>Save at least one in the <a href="/evaluate">Evaluation Lab</a>. Sample cases are not sent to providers.</p></div></div>
+{% else %}<form method="post" action="/compare#new" class="stack loose">{{ ui.csrf_field(csrf) }}
+<div class="cols"><fieldset><legend>Models</legend>{% for p, l, m in targets %}<label class="check"><input type="checkbox" name="targets" value="{{ p }}/{{ m }}"{% if p ~ "/" ~ m in form.get("targets", []) %} checked{% endif %}><span>{{ l }} <span class="mono">{{ m }}</span></span></label>{% endfor %}</fieldset>
+<div class="stack"><label>Run name <input name="name" maxlength="160" value="{{ form.get('name', '') }}" placeholder="Model comparison"></label><label>Scored by <select name="evaluator"><option value="local">Local models and rules</option>{% for p, l, m in targets %}<option value="{{ p }}/{{ m }}"{% if form.get("evaluator") == p ~ "/" ~ m %} selected{% endif %}>LLM judge: {{ l }} {{ m }}</option>{% endfor %}</select><small>A judge can favour answers from its own model family.</small></label><label>Pass mark <small>From 0 to 1</small><input name="threshold" type="number" min="0" max="1" step="0.05" value="{{ form.get('threshold', '0.7') }}"></label></div></div>
+<fieldset><legend>Test cases from one project</legend>{% for p, cases in rows %}<label class="check"><input type="checkbox" data-toggle-all="{{ p.id }}"><b>{{ p.name }}</b></label>{% for c in cases %}<label class="check"><input type="checkbox" name="cases" value="{{ c.id }}" data-group="{{ p.id }}"{% if c.id in form.get("cases", []) %} checked{% endif %}><span>{{ c.name }}</span></label>{% endfor %}{% endfor %}</fieldset>
+<p class="small muted">Each model is called once for each test case. Your provider may charge for these calls.</p><div><button class="btn main-action" data-busy="Starting…">Run comparison</button></div></form>{% endif %}</section>
+{% endblock %}

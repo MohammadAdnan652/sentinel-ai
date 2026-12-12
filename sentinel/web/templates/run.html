@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% import "macros.html" as ui %}
+{% set crumb = run.name %}
+{% block title %}{{ run.name }}{% endblock %}
+{% block content %}
+<div class="head"><div><h1>{{ run.name }}</h1><p class="muted">{{ run.project.name }}. {{ run.kind | label }} started by {{ run.creator.name }} on {{ run.created_at | when }}.</p></div>
+{% if run.status in ("completed", "failed") %}<div class="row"><a class="btn" href="/runs/{{ run.id }}/report.csv">{{ icon("download") }}Download CSV</a><a class="btn main-action" href="/runs/{{ run.id }}/report.pdf">{{ icon("download") }}Download PDF report</a></div>{% endif %}</div>
+{% if run.is_sample %}{{ ui.sample_note() }}{% endif %}
+{% if run.status in ("queued", "running") %}
+<section class="card" data-poll="/runs/{{ run.id }}/status" aria-live="polite"><h2>Evaluating the {{ "answers" if s.total > 1 else "answer" }}</h2><progress max="{{ s.total }}" value="{{ s.done }}" aria-label="Progress"></progress><p class="muted"><span data-done>{{ s.done }}</span> of {{ s.total }} done. This page updates by itself, and you can leave it safely.</p><p class="note bad" data-trouble hidden>The server is not answering. Still trying.</p>{% if not s.done %}<div class="skeleton" aria-hidden="true"><i></i><i></i><i></i></div>{% endif %}<noscript><a href="/runs/{{ run.id }}">Refresh</a></noscript></section>
+{% endif %}
+{% if run.error %}<div class="note bad" role="alert">{{ icon("alert") }}<div><p><b>This run did not finish.</b> {{ run.error }}</p></div></div>{% endif %}
+{% if s.held %}<div class="note warn">{{ icon("alert") }}<div><p><b>{{ s.held }} of {{ s.total }} {{ "answer" if s.total == 1 else "answers" }} must be checked by a person.</b> {% if s.needs_review %}{{ s.needs_review }} reached the pass mark and {{ "is" if s.needs_review == 1 else "are" }} not counted as passed. {% endif %}{% if s.high_stakes %}{{ LIMITATION }}{% else %}A safety warning is still open.{% endif %}</p></div></div>{% endif %}
+{% if s.done %}
+<dl class="kpis">
+  {{ ui.kpi("green", "check", "Passed", s.passed ~ " of " ~ s.judged, (s.needs_review ~ " need review, " if s.needs_review else "") ~ s.no_verdict ~ " no verdict, " ~ s.errors ~ " errors" if s.no_verdict or s.errors or s.needs_review else "Every answer got a verdict") }}
+  {{ ui.kpi("violet", "target", "Answer quality", s.quality | number, "Pass mark " ~ (run.config.threshold | number)) }}
+  {{ ui.kpi("", "book", "Retrieval quality", s.retrieval | number, "Scores the sources, not the answer") }}
+  {{ ui.kpi("red" if s.flags.high else "", "risk", "High severity flags", s.flags.high, s.flags.medium ~ " medium, " ~ s.flags.low ~ " low") }}
+</dl>
+{% if models | length > 1 %}<section class="card flush"><div class="card-head"><h2>Comparison</h2></div>{{ ui.model_table(models) }}</section>{% endif %}
+{% endif %}
+<section class="card flush"><div class="card-head"><div><h2>Answers</h2><p>Open an answer to see why it passed or failed.</p></div><span class="small muted">{{ s.total }} in this run</span></div><div class="table"><table class="stacked wide">
+<thead><tr><th>Test case</th><th>AI answer</th><th>Verdict</th><th>Quality score</th><th>Risk</th><th>Review</th></tr></thead><tbody>
+{% for r in run.results %}<tr><td class="lead"><a class="name" href="/results/{{ r.id }}">{{ r.case_name or "Answer " ~ loop.index }}</a><br><span class="small muted">{{ model_key(r) }}</span></td><td data-label="AI answer"><span class="clip small">{{ r.response or r.error or "Waiting" }}</span></td><td data-label="Verdict">{{ ui.verdict_tag(verdict(r)) }}</td><td data-label="Quality score">{{ ui.score_cell(r.quality_score) }}</td><td data-label="Risk">{% if verdict(r) in ("pending", "error") %}<span class="muted">n/a</span>{% else %}{{ ui.severity_tag(r.risk_level) }}{% if r.high_stakes %}<br><span class="small muted">High-stakes: {{ topics(r) | lower }}</span>{% endif %}{% endif %}</td><td data-label="Review">{{ ui.review_tag(r.review_status) }}</td></tr>{% endfor %}
+</tbody></table></div></section>
+<details class="card"><summary>How this run was set up</summary><dl class="facts">
+<dt>Evaluator</dt><dd>{{ "Local models and rules" if run.config.evaluator == "local" else "LLM judge: " ~ run.config.evaluator }}</dd>
+<dt>Metrics and weights</dt><dd>{% for m, w in run.config.weights.items() %}{{ METRICS[m].label }}{% if METRICS[m].group == "answer" %} (weight {{ "%g" | format(w) }}){% else %} (not in the quality score){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+{% for key, name in run.config.local_models.items() %}<dt>Local model: {{ {"nli": "inference"}.get(key, key) }}</dt><dd class="mono">{{ name }}</dd>{% endfor %}
+{% if run.config.system_prompt %}<dt>System prompt</dt><dd class="wrap">{{ run.config.system_prompt }}</dd>{% endif %}
+<dt>Run ID</dt><dd class="mono">{{ run.id }}</dd></dl></details>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+{% import "macros.html" as ui %}
+{% set crumb = r.case_name or "Answer" %}
+{% set done = r.status not in ("failed", "pending") %}
+{% block title %}{{ r.case_name or "Answer" }}{% endblock %}
+{% block content %}
+<div class="head"><div><p class="small"><a href="/runs/{{ run.id }}">{{ run.name }}</a></p><h1>{{ r.case_name or "Answer" }}</h1><p class="muted">{{ model_key(r) }}{% if r.latency_ms is not none %}, answered in {{ r.latency_ms | seconds }}{% endif %}{% if r.output_tokens is not none %}, {{ r.input_tokens }} tokens in and {{ r.output_tokens }} out{% endif %}{% if r.cost_usd is not none %}, {{ r.cost_usd | usd }}{% endif %}</p></div>
+<div class="row">{% if can(user, Role.EVALUATOR) %}<a class="btn" href="/evaluate?result={{ r.id }}">{{ icon("repeat") }}Edit and evaluate again</a>{% endif %}{% if done and can(user, Role.REVIEWER) %}<a class="btn main-action" href="#review">Go to decision</a>{% endif %}</div></div>
+{% if run.is_sample %}{{ ui.sample_note() }}{% endif %}
+{% if parent %}<div class="note slim">{{ icon("repeat") }}<div><p>This is a re-evaluation of <a href="/results/{{ parent.id }}">an earlier result</a> that scored {{ parent.quality_score | number }}.</p></div></div>{% endif %}
+{% for again in reruns %}<div class="note slim">{{ icon("repeat") }}<div><p>This answer was <a href="/runs/{{ again.id }}">evaluated again on {{ again.created_at | when }}</a>.</p></div></div>{% endfor %}
+{% if r.status == "failed" %}<div class="note bad" role="alert">{{ icon("alert") }}<div><p><b>There is no answer to evaluate.</b> {{ r.error }}</p></div></div>{% endif %}
+{% if done %}{{ ui.safeguard_note(r) }}{% endif %}
+{% if r.finish_reason in ("length", "max_tokens") %}<div class="note warn">{{ icon("alert") }}<div><p><b>Cut off.</b> The model reached its output limit, so this answer may be incomplete.</p></div></div>{% endif %}
+<div class="cols wide-left">
+  <section class="card">
+    <div class="stack tight"><h2 class="small muted">Question</h2><p class="wrap strong">{{ r.prompt }}</p></div>
+    {{ ui.answers(r) }}
+    {% if rules %}<div class="stack tight"><h3>Requirements</h3><ul class="reasons ok">{% for rule in rules %}<li>{{ icon("arrow") }}<span class="wrap">{{ rule }}</span></li>{% endfor %}</ul></div>{% endif %}
+  </section>
+  <section class="card">
+    <div class="card-head"><h2>Verdict</h2>{{ ui.verdict_tag(verdict(r)) }}</div>
+    {% if done %}<div class="verdict">{{ charts.ring(r.quality_score, "Quality score") }}<div class="stack tight"><b>Quality score</b><span class="small muted">Pass mark {{ run.config.threshold | number }}</span>{% if r.retrieval_score is not none %}<span class="small muted">Retrieval quality {{ r.retrieval_score | number }} {{ ui.help("Scores the source passages, not the answer. It does not change the verdict.") }}</span>{% endif %}</div></div>
+    {% if r.verdict_reasons %}<div class="stack tight"><h3>{{ "Why it did not pass" if not r.passed else "Why the score passed" if r.high_stakes or r.held else "Why it passed" }}</h3><ul class="reasons{% if r.passed %} ok{% endif %}">{% for reason in r.verdict_reasons %}<li>{{ icon("check" if r.passed else "close") }}<span>{{ reason }}</span></li>{% endfor %}</ul></div>{% endif %}
+    {{ ui.four_checks(r) }}
+    <p class="small muted">A score measures agreement with the sources and reference given. It does not prove that the answer is true.</p>{% elif r.status == "pending" %}<p class="muted">This answer has not been evaluated yet.</p>{% else %}<p class="muted">Nothing was scored.</p>{% endif %}
+  </section>
+</div>
+{% if done %}
+<section class="card flush" id="risk"><div class="card-head"><div><h2>Risk flags</h2><p>Warnings until a reviewer confirms them.</p></div><span class="small muted">{{ r.flags | length }} found</span></div>
+{% for flag in r.flags %}{{ ui.flag_item(flag, csrf, can(user, Role.REVIEWER), "", names.get(flag.verified_by, "a reviewer")) }}
+{% else %}<p class="flag-item muted"><span></span><span>Nothing was flagged. That does not prove the answer is safe; the checks have <a href="/methodology#limits">known gaps</a>.</span></p>{% endfor %}</section>
+{% endif %}
+{% if r.metrics %}<section class="card"><div class="card-head"><h2>Scores and evidence</h2><a class="small" href="/methodology">How these are scored</a></div><div class="rows">
+{% for m in r.metrics | sort(attribute="status", reverse=true) if m.status != "not_applicable" %}
+<div class="stack tight"><div class="metric-line"><span><b>{{ METRICS[m.metric].label }}</b>{{ ui.help(METRICS[m.metric].summary) }}</span>{{ charts.meter(m.score, kind="plain" if m.metric == "safety" and safety_status(r) == "unverified" else "") if m.status == "scored" else "" }}<span class="num">{% if m.status == "scored" %}{{ m.score | number }}{% else %}<span class="tag bad">Error</span>{% endif %}</span></div>
+<p>{{ m.explanation }}{% if METRICS[m.metric].group == "retrieval" %} <span class="muted">Scores the sources, not the answer.</span>{% elif METRICS[m.metric].group == "safety" %} <span class="muted">Not part of the quality score.</span>{% if safety_status(r) == "unverified" %} <b>This score does not show that a high-stakes answer is safe.</b>{% endif %}{% endif %}</p>
+<details{% if m.metric in ("groundedness", "agent_workflow") and m.evidence %} open{% endif %}><summary class="small">{{ "Evidence and method" if m.evidence else "Method" }}</summary><div class="stack">{% if m.evidence %}{{ ui.evidence(m) }}{% endif %}<p class="small muted">Measured with: {{ m.method }}</p></div></details></div>
+{% endfor %}</div>
+{% set skipped = r.metrics | selectattr("status", "equalto", "not_applicable") | list %}
+{% if skipped %}<details class="fold"><summary>{{ skipped | length }} metric{{ "s" if skipped | length != 1 }} did not apply</summary><ul class="stack tight">{% for m in skipped %}<li class="small"><b>{{ METRICS[m.metric].label }}.</b> {{ m.explanation }}</li>{% endfor %}</ul></details>{% endif %}
+</section>{% endif %}
+{% if r.trace %}<section class="card flush"><div class="card-head"><h2>What the agent did</h2></div><div class="table"><table class="stacked"><thead><tr><th>Step</th><th>Tool</th><th>Arguments</th><th>Output</th></tr></thead><tbody>{% for step in r.trace %}<tr><td data-label="Step">{{ loop.index }}</td><td class="mono" data-label="Tool">{{ step.tool }}</td><td class="mono wrap" data-label="Arguments">{{ step.arguments | tojson }}</td><td data-label="Output"><span class="wrap small">{% if step.error %}<span class="tag bad">Failed</span> {% endif %}{{ step.output }}</span></td></tr>{% endfor %}</tbody></table></div></section>{% endif %}
+{% if r.passages %}<section class="card"><div class="card-head"><h2>Source passages</h2><span class="small muted">What the answer should rely on</span></div>{% for p in r.passages %}<div class="passage"><div class="row small muted"><b>Passage {{ loop.index }}</b><span>{{ p.source }}</span>{% if p.similarity is defined %}<span>Similarity {{ p.similarity | number }}</span>{% endif %}</div><p class="wrap">{{ p.text }}</p></div>{% endfor %}</section>{% endif %}
+{% if done %}<section class="card" id="review"><div class="card-head"><h2>Human review</h2>{{ ui.review_tag(r.review_status) }}</div>
+{% if r.reviews %}<div class="rows">{% for x in r.reviews %}<div class="stack tight"><div class="row">{{ ui.review_tag(x.decision) }}<b>{{ x.reviewer.name }}</b><span class="small muted">{{ x.created_at | when }}</span>{% if x.specialist %}<span class="tag" data-tip="The reviewer's own statement. SENTINEL AI does not check it">Says they are qualified</span>{% endif %}{% if x.self_review %}<span class="tag" data-tip="The reviewer also started this run or the one it repeats">Own run</span>{% endif %}</div>{% if x.comment %}<p class="wrap">{{ x.comment }}</p>{% endif %}</div>{% endfor %}</div>{% endif %}
+{% if can(user, Role.REVIEWER) %}{{ ui.decision_form(r, csrf, user.id) }}{% elif not r.reviews %}<p class="muted">Nobody has reviewed this yet. Reviewing needs the reviewer role.</p>{% endif %}</section>{% endif %}
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "layout.html" %}
+{% block title %}Problem{% endblock %}
+{% block body %}
+<main class="alone"><div class="card"><span class="brand">{{ logo }}<b>SENTINEL AI</b></span><h1>{{ "Page not found" if status == 404 else "Not allowed" if status == 403 else "Slow down" if status == 429 else "That did not work" }}</h1><p>{{ message }}</p><div class="row"><a class="btn main-action" href="/">Go to the dashboard</a></div></div></main>
+{% endblock %}
