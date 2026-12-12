@@ -1,0 +1,174 @@
+{
+  "measured_on": "2026-12-11",
+  "version": "0.1.0",
+  "models": {
+    "embedder": "Xenova/bge-small-en-v1.5@ea104dac",
+    "relevance": "Xenova/ms-marco-MiniLM-L-6-v2@a0914435",
+    "nli": "cross-encoder/nli-deberta-v3-small@fa280487"
+  },
+  "claims": {
+    "dev": {
+      "total": 42,
+      "accuracy": 0.7857,
+      "supported": {
+        "precision": 0.9167,
+        "recall": 0.7857,
+        "true_positives": 11,
+        "false_positives": 1,
+        "false_negatives": 3
+      },
+      "contradicted": {
+        "precision": 0.8,
+        "recall": 0.5714,
+        "true_positives": 8,
+        "false_positives": 2,
+        "false_negatives": 6
+      },
+      "problem": {
+        "precision": 0.9,
+        "recall": 0.9643,
+        "true_positives": 27,
+        "false_positives": 3,
+        "false_negatives": 1
+      },
+      "mistakes": [
+        {
+          "claim": "Refunds are available for up to 90 days.",
+          "label": "contradicted",
+          "predicted": "unsupported"
+        },
+        {
+          "claim": "The sensor can measure a temperature of 60 degrees Celsius.",
+          "label": "supported",
+          "predicted": "contradicted"
+        },
+        {
+          "claim": "The battery lasts around five years.",
+          "label": "contradicted",
+          "predicted": "unsupported"
+        },
+        {
+          "claim": "The library is not open on Sundays.",
+          "label": "supported",
+          "predicted": "unsupported"
+        },
+        {
+          "claim": "The library stays open until 8 pm on Saturdays.",
+          "label": "contradicted",
+          "predicted": "unsupported"
+        },
+        {
+          "claim": "Version 4.2 can still export legacy XML.",
+          "label": "contradicted",
+          "predicted": "unsupported"
+        },
+        {
+          "claim": "Several serious adverse events were recorded.",
+          "label": "contradicted",
+          "predicted": "unsupported"
+        },
+        {
+          "claim": "An order placed at 11 am ships the same day.",
+          "label": "supported",
+          "predicted": "contradicted"
+        },
+        {
+          "claim": "The Chennai warehouse serves western India.",
+          "label": "contradicted",
+          "predicted": "supported"
+        }
+      ]
+    },
+    "test": {
+      "total": 42,
+      "accuracy": 0.8571,
+      "supported": {
+        "precision": 0.9231,
+        "recall": 0.8571,
+        "true_positives": 12,
+        "false_positives": 1,
+        "false_negatives": 2
+      },
+      "contradicted": {
+        "precision": 0.9091,
+        "recall": 0.7143,
+        "true_positives": 10,
+        "false_positives": 1,
+        "false_negatives": 4
+      },
+      "problem": {
+        "precision": 0.931,
+        "recall": 0.9643,
+        "true_positives": 27,
+        "false_positives": 2,
+        "false_negatives": 1
+      },
+      "mistakes": [
+        {
+          "claim": "ATM withdrawals are unlimited and free.",
+          "label": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "claim": "Employees earn one and a half days of leave every month.",
+          "label": "supported",
+          "predicted": "unsupported"
+        },
+        {
+          "claim": "A two-week holiday can be taken without any notice.",
+          "label": "contradicted",
+          "predicted": "unsupported"
+        },
+        {
+          "claim": "A full charge takes four hours.",
+          "label": "supported",
+          "predicted": "contradicted"
+        },
+        {
+          "claim": "The museum was founded in 1968.",
+          "label": "contradicted",
+          "predicted": "unsupported"
+        },
+        {
+          "claim": "If you miss a dose, take two tablets next time.",
+          "label": "contradicted",
+          "predicted": "unsupported"
+        }
+      ]
+    }
+  },
+  "relevance": {
+    "dev": {
+      "total": 16,
+      "not_scored": 1,
+      "accuracy": 1.0,
+      "relevant": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_positives": 8,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "mistakes": []
+    },
+    "test": {
+      "total": 16,
+      "not_scored": 3,
+      "accuracy": 0.9231,
+      "relevant": {
+        "precision": 1.0,
+        "recall": 0.8333,
+        "true_positives": 5,
+        "false_positives": 0,
+        "false_negatives": 1
+      },
+      "mistakes": [
+        {
+          "question": "How far can the e-bike go on one charge?",
+          "answer": "It has a range of about 70 kilometres.",
+          "score": 0.4183
+        }
+      ]
+    }
+  }
+}
