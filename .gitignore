@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Tool caches and reports
+.cache/
+.coverage
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets and local data
+.env
+.env.*
+!.env.example
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Downloaded models (python -m sentinel download-models)
+models/

@@ -1,0 +1,101 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinel-ai"
+description = "AI reliability and evaluation platform: score AI answers, check RAG retrieval, review failures, report results."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Mohammad Adnan" }]
+dynamic = ["version"]
+dependencies = [
+    "alembic>=1.20,<2",
+    "anthropic>=2.20,<3",
+    "argon2-cffi>=25.1",
+    "defusedxml>=0.7.1,<1",
+    "fastapi>=0.167,<1",
+    "huggingface_hub>=2.7,<3",
+    "jinja2>=3.1.6,<4",
+    "jsonschema>=4.26,<5",
+    "markupsafe>=3,<4",
+    "numpy>=2.4,<3",
+    "onnxruntime>=1.32,<2",
+    "openai>=3.66,<4",
+    "pydantic>=2.14,<3",
+    "pydantic-settings>=2.16,<3",
+    "pypdf>=7.3,<8",
+    "python-multipart>=0.0.34",
+    "reportlab>=5.1,<6",
+    "sqlalchemy>=2.1,<3",
+    "tokenizers>=0.23,<1",
+    "uvicorn>=0.56,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "bandit>=1.9",
+    "httpx>=0.29",
+    "mypy>=2.4",
+    "pip-audit>=2.10",
+    "playwright>=1.66",
+    "pytest>=9.2",
+    "pytest-cov>=7.1",
+    "ruff>=0.17.7",
+    "types-defusedxml",
+    "types-jsonschema",
+    "types-reportlab",
+]
+
+[tool.setuptools.dynamic]
+version = { attr = "sentinel.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["sentinel*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".cache", "models", "release_evidence"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"sentinel/services/sample.py" = ["E501"]          # policy text is kept as whole paragraphs
+"sentinel/web/charts.py" = ["S704"]               # every dynamic value is a number or escaped
+"sentinel/web/icons.py" = ["S704"]               # every dynamic value is a number or escaped
+"tests/*" = ["S101", "S105", "S106", "S603", "S607", "E501"]
+"scripts/*" = ["S603", "S607", "S310", "E501"]
+
+[tool.mypy]
+python_version = "3.11"
+packages = ["sentinel"]
+strict_optional = true
+check_untyped_defs = true
+disallow_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+
+[[tool.mypy.overrides]]
+module = ["onnxruntime.*", "tokenizers.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "models: needs the local evaluation models (python -m sentinel download-models)",
+    "browser: drives a real browser",
+]
+
+[tool.coverage.run]
+source = ["sentinel"]
+branch = true
+
+[tool.bandit]
+exclude_dirs = [".venv", ".cache", "tests"]
+# B107 flags empty-string defaults on password form fields. They are empty input, not passwords.
+skips = ["B107"]
