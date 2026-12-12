@@ -1,0 +1,9 @@
+Restart check, Sat Dec 12 12:24:42 IST 2026
+readyz: {"ready":true,"local_models":true,"database":true}
+sentinel-backup-phase3.db {'version': '0004', 'users': 1, 'projects': 1, 'results': 0, 'audit events': 6, 'integrity': 'ok'}
+sentinel-backup-before-0004.db {'version': '0003', 'users': 1, 'projects': 1, 'results': 0, 'audit events': 6, 'integrity': 'ok'}
+/healthz: 200
+/login: 200
+/signup: 200
+Live database, checked again Sat Dec 12 12:25:37 IST 2026:
+sentinel.db {'version': '0004', 'users': 1, 'projects': 1, 'results': 0, 'audit events': 6, 'integrity': 'ok'}

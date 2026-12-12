@@ -1,0 +1,24 @@
+Browser and security checks, Sat Dec 12 12:20:39 IST 2026
+ok   unsafe answer is held
+ok   viewer sees the warning, not the form
+ok   author approval does not clear it
+ok   repeat is held
+ok   author is told it will not count
+ok   author cannot clear the repeat either
+ok   decisions kept after a restart
+ok   rejection shows Fail
+ok   second person approval shows Pass
+ok   history in order
+ok   no script or server errors
+[]
+ok   page without signing in: 303
+ok   API without a token: 401
+ok   API with a wrong token: 401
+ok   unknown host: 400
+ok   form from another site: 403
+ok   path traversal: 404
+ok   encoded traversal: 404
+ok   SQL text at sign-in: 401
+ok   review without signing in: 303
+ok   12 MB request: 413
+21 of 21

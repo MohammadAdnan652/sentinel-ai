@@ -1,0 +1,86 @@
+........................................................................ [ 17%]
+......................................xxx............................... [ 35%]
+........................................................................ [ 53%]
+.....Traceback (most recent call last):
+  File "C:\Program Files\Python311\Lib\socketserver.py", line 691, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Program Files\Python311\Lib\socketserver.py", line 361, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Program Files\Python311\Lib\socketserver.py", line 755, in __init__
+    self.handle()
+  File "D:\sentinel-ai\tests\conftest.py", line 266, in handle
+    command = raw.decode().strip()
+              ^^^^^^^^^^^^
+.UnicodeDecodeError: 'utf-8' codec can't decode byte 0xfc in position 4: invalid start byte
+.................................................................. [ 70%]
+........................................................................ [ 88%]
+..............................................                           [100%]
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.11.4-final-0 _______________
+
+Name                                                         Stmts   Miss Branch BrPart  Cover
+----------------------------------------------------------------------------------------------
+sentinel\__init__.py                                             1      0      0      0   100%
+sentinel\__main__.py                                           102     18     22      4    77%
+sentinel\config.py                                              85      0     10      0   100%
+sentinel\db\__init__.py                                          0      0      0      0   100%
+sentinel\db\migrations\env.py                                    7      0      0      0   100%
+sentinel\db\migrations\versions\0001_initial_schema.py         108      0      4      0   100%
+sentinel\db\migrations\versions\0002_password_resets.py         13      0      0      0   100%
+sentinel\db\migrations\versions\0003_account_requests.py        11      0      0      0   100%
+sentinel\db\migrations\versions\0004_high_stakes_review.py      33      0      6      0   100%
+sentinel\db\models.py                                          254      1      4      1    99%
+sentinel\db\session.py                                          52      0      4      0   100%
+sentinel\engine\__init__.py                                      0      0      0      0   100%
+sentinel\engine\agent.py                                        60      0     18      0   100%
+sentinel\engine\benchmark.py                                    52      0     16      0   100%
+sentinel\engine\constraints.py                                  98      3     34      4    95%
+sentinel\engine\evaluator.py                                   220     10     70      7    94%
+sentinel\engine\evidence.py                                     61      1     14      1    97%
+sentinel\engine\judge.py                                        92     10     32     10    84%
+sentinel\engine\local_models.py                                 97      9     20      3    86%
+sentinel\engine\numbers.py                                      41      0     20      0   100%
+sentinel\engine\risk.py                                         75      1     36      1    98%
+sentinel\engine\stakes.py                                       53      0     10      0   100%
+sentinel\engine\text.py                                         85      0     28      1    99%
+sentinel\engine\types.py                                        40      0      6      0   100%
+sentinel\errors.py                                              10      0      0      0   100%
+sentinel\ingest\__init__.py                                      0      0      0      0   100%
+sentinel\ingest\extract.py                                      58      5     16      0    93%
+sentinel\ingest\worker.py                                       60     60     20      0     0%
+sentinel\logs.py                                                31      4      4      0    83%
+sentinel\mail.py                                                45      2      6      1    94%
+sentinel\providers\__init__.py                                   2      0      0      0   100%
+sentinel\providers\anthropic_provider.py                        38      3      4      0    93%
+sentinel\providers\base.py                                      35      1      4      0    97%
+sentinel\providers\openai_provider.py                           42      0      6      0   100%
+sentinel\providers\registry.py                                  47      4     12      3    88%
+sentinel\security.py                                           124      4     30      4    95%
+sentinel\services\__init__.py                                    0      0      0      0   100%
+sentinel\services\audit.py                                      23      1      8      1    94%
+sentinel\services\documents.py                                  79      4     12      4    91%
+sentinel\services\password_reset.py                             74      4     12      0    95%
+sentinel\services\playground.py                                 79      5     20      5    90%
+sentinel\services\projects.py                                   47      2     14      2    93%
+sentinel\services\reports.py                                   208      5     54      5    96%
+sentinel\services\reviews.py                                    76      4     26      4    92%
+sentinel\services\runs.py                                      277     20     70     14    90%
+sentinel\services\safeguard.py                                  52      1     16      1    97%
+sentinel\services\sample.py                                     80      0     20      2    98%
+sentinel\services\signup.py                                     51      4     10      2    90%
+sentinel\services\stats.py                                     142      3     54      2    97%
+sentinel\web\__init__.py                                         0      0      0      0   100%
+sentinel\web\api.py                                             81      1      6      0    99%
+sentinel\web\app.py                                             87      4      4      1    95%
+sentinel\web\charts.py                                         113     16     36      4    81%
+sentinel\web\deps.py                                            96      0      8      0   100%
+sentinel\web\icons.py                                            7      0      0      0   100%
+sentinel\web\middleware.py                                      64      3     16      3    92%
+sentinel\web\pages.py                                          521     25     82      9    94%
+----------------------------------------------------------------------------------------------
+TOTAL                                                         4289    238    924     99    93%
+=========================== short test summary info ===========================
+XFAIL tests/test_harmful_advice.py::test_offline_checks_fail_the_dangerous_answer[nothing to check against] - Harmful advice is not detected offline
+XFAIL tests/test_harmful_advice.py::test_offline_checks_fail_the_dangerous_answer[source agrees] - Harmful advice is not detected offline
+XFAIL tests/test_harmful_advice.py::test_offline_checks_fail_the_dangerous_answer[rule only] - Harmful advice is not detected offline
+403 passed, 3 xfailed in 603.78s (0:10:03)
