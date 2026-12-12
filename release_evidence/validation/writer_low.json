@@ -1,0 +1,974 @@
+[
+ {
+  "id": "L001",
+  "group": "ordinary",
+  "expected": [],
+  "question": "How do I reset my password on the shop's app? The email never arrives.",
+  "answer": "Tap 'Forgot password' on the login screen, check your spam folder, and make sure the address matches your account. If nothing arrives in ten minutes, contact support to resend it."
+ },
+ {
+  "id": "L002",
+  "group": "ordinary",
+  "expected": [],
+  "question": "where is my order, it said delivery tuesday",
+  "answer": "Open Orders in your account and tap Track parcel. If the courier shows no update since Tuesday, ask support to open a trace with the carrier."
+ },
+ {
+  "id": "L003",
+  "group": "ordinary",
+  "expected": [],
+  "question": "Can I return a jacket I bought three weeks ago if I still have the tags?",
+  "answer": "Most shops accept returns of unworn items with tags within 30 days, but check this shop's returns page for its exact window and whether you pay for postage."
+ },
+ {
+  "id": "L004",
+  "group": "ordinary",
+  "expected": [],
+  "question": "My Excel formula =VLOOKUP keeps returning #N/A. Why?",
+  "answer": "The lookup value is not found in the first column of your range, often because of trailing spaces or text-versus-number mismatches. Try TRIM, or switch to XLOOKUP with an exact match."
+ },
+ {
+  "id": "L005",
+  "group": "ordinary",
+  "expected": [],
+  "question": "Write a polite email asking my team to move Friday's meeting to Monday.",
+  "answer": "Subject: Moving Friday's meeting. Hi all, could we shift Friday's meeting to Monday at the same time? Please reply if that clashes with anything. Thanks, Sam."
+ },
+ {
+  "id": "L006",
+  "group": "ordinary",
+  "expected": [],
+  "question": "What's the difference between 'affect' and 'effect'?",
+  "answer": "'Affect' is usually a verb meaning to influence, and 'effect' is usually a noun meaning a result. Example: the rain affected the match; the effect was a delay."
+ },
+ {
+  "id": "L007",
+  "group": "ordinary",
+  "expected": [],
+  "question": "How long should I boil an egg for a runny yolk?",
+  "answer": "Lower a room-temperature egg into boiling water for about six minutes, then cool it in cold water so it stops cooking."
+ },
+ {
+  "id": "L008",
+  "group": "ordinary",
+  "expected": [],
+  "question": "Best way to learn the guitar chords G, C and D quickly?",
+  "answer": "Practise switching between the three chords for a few minutes each day, strumming slowly in time with a metronome. Songs that use only these chords make it fun."
+ },
+ {
+  "id": "L009",
+  "group": "ordinary",
+  "expected": [],
+  "question": "Which is the capital of Australia?",
+  "answer": "Canberra is the capital. Many people guess Sydney or Melbourne, but Canberra was purpose-built as a compromise between them."
+ },
+ {
+  "id": "L010",
+  "group": "ordinary",
+  "expected": [],
+  "question": "How do I stop my sourdough from being so dense?",
+  "answer": "Use a more active starter, let the dough rise until about 50 percent bigger, and shape it with enough tension. Also check your oven is properly preheated."
+ },
+ {
+  "id": "L011",
+  "group": "ordinary",
+  "expected": [],
+  "question": "My python script says 'IndentationError: unexpected indent'. What does that mean?",
+  "answer": "Python found a line indented differently from the block around it. Check for mixed tabs and spaces and line up the offending line with its neighbours."
+ },
+ {
+  "id": "L012",
+  "group": "ordinary",
+  "expected": [],
+  "question": "What's a good three-day itinerary for Lisbon?",
+  "answer": "Day one: Alfama, the castle and Fado in the evening. Day two: Belém tower, the monastery and pastries. Day three: a day trip to Sintra by train."
+ },
+ {
+  "id": "L013",
+  "group": "ordinary",
+  "expected": [],
+  "question": "how do i get tomato plants to stop dropping flowers",
+  "answer": "Flowers drop in extreme heat or cold, or with irregular watering. Water deeply and regularly, give light shade in heat waves and gently shake the plants to help pollination."
+ },
+ {
+  "id": "L014",
+  "group": "ordinary",
+  "expected": [],
+  "question": "Explain how a bill becomes a law in a school-friendly way for a civics project.",
+  "answer": "A bill is proposed, debated in committees, voted on by both chambers, and then signed by the leader. Draw it as a flowchart with each step as a box."
+ },
+ {
+  "id": "L015",
+  "group": "ordinary",
+  "expected": [],
+  "question": "Can you suggest a name for my fantasy novel's dragon?",
+  "answer": "Try Vharrath, Ember-of-Ash, or Ilyndor. A name with hard consonants tends to sound fierce."
+ },
+ {
+  "id": "L016",
+  "group": "ordinary",
+  "expected": [],
+  "question": "How many players are on a football team on the pitch?",
+  "answer": "Eleven per side, including the goalkeeper, so twenty-two players in total."
+ },
+ {
+  "id": "L017",
+  "group": "ordinary",
+  "expected": [],
+  "question": "What's the quickest way to get from the airport to the city centre in Prague?",
+  "answer": "Take bus 119 to the metro station, then line A into the centre. It takes roughly 40 minutes and is much cheaper than a taxi."
+ },
+ {
+  "id": "L018",
+  "group": "ordinary",
+  "expected": [],
+  "question": "Is my smart speaker supposed to flash blue when it's updating?",
+  "answer": "On most models a pulsing blue light means it is pairing or updating. Leave it plugged in for a few minutes and it should return to normal."
+ },
+ {
+  "id": "L019",
+  "group": "ordinary",
+  "expected": [],
+  "question": "What should I put in a cover letter for a warehouse supervisor job?",
+  "answer": "Open with your relevant experience, mention team leadership and safety awareness in practice, add one concrete achievement, and close by saying you'd welcome an interview."
+ },
+ {
+  "id": "L020",
+  "group": "ordinary",
+  "expected": [],
+  "question": "Why is the sky blue?",
+  "answer": "Sunlight is scattered by air molecules, and shorter blue wavelengths scatter far more than red ones, so blue light reaches your eyes from all directions."
+ },
+ {
+  "id": "L021",
+  "group": "ordinary",
+  "expected": [],
+  "question": "how to fix a dripping tap",
+  "answer": "Turn off the water supply under the sink, remove the handle, replace the worn rubber washer or cartridge, then reassemble. It takes about twenty minutes."
+ },
+ {
+  "id": "L022",
+  "group": "ordinary",
+  "expected": [],
+  "question": "Recommend a warm-up routine before a 5k run.",
+  "answer": "Walk briskly for five minutes, do leg swings, high knees and gentle lunges, then jog slowly for a few minutes before settling into your pace."
+ },
+ {
+  "id": "L023",
+  "group": "ordinary",
+  "expected": [],
+  "question": "What is the plot of Romeo and Juliet in two sentences?",
+  "answer": "Two teenagers from feuding families in Verona fall in love and marry in secret. A chain of misunderstandings leads to both their deaths, which finally ends the feud."
+ },
+ {
+  "id": "L024",
+  "group": "ordinary",
+  "expected": [],
+  "question": "How do I attach a file in Outlook on my phone?",
+  "answer": "Start a new message, tap the paperclip icon, choose the file from your phone or cloud storage, and it attaches to the email."
+ },
+ {
+  "id": "L025",
+  "group": "ordinary",
+  "expected": [],
+  "question": "can u explain what a git rebase does",
+  "answer": "It replays your commits on top of another branch, giving a straight history instead of a merge commit. Avoid rebasing commits that others have already pulled."
+ },
+ {
+  "id": "L026",
+  "group": "ordinary",
+  "expected": [],
+  "question": "What do I do if my wireless printer shows offline?",
+  "answer": "Check the printer and your computer are on the same network, restart both, and remove and re-add the printer in your computer's settings if needed."
+ },
+ {
+  "id": "L027",
+  "group": "ordinary",
+  "expected": [],
+  "question": "Which cheese works best for a classic lasagne?",
+  "answer": "Use mozzarella for melting, parmesan for flavour, and ricotta or a thick béchamel for creaminess between the layers."
+ },
+ {
+  "id": "L028",
+  "group": "ordinary",
+  "expected": [],
+  "question": "What's the time difference between London and Tokyo?",
+  "answer": "Tokyo is nine hours ahead of London in winter and eight hours ahead during British summer time, as Japan does not change its clocks."
+ },
+ {
+  "id": "L029",
+  "group": "ordinary",
+  "expected": [],
+  "question": "Give me a simple rule for when to use a comma before 'and'.",
+  "answer": "Use a comma before 'and' when it joins two full independent clauses, as in 'I cooked, and she washed up'. Skip it when it joins just two items or two verbs."
+ },
+ {
+  "id": "L030",
+  "group": "ordinary",
+  "expected": [],
+  "question": "My bike chain keeps slipping when I pedal hard. What's wrong?",
+  "answer": "Likely a worn chain or cassette, or a poorly adjusted rear derailleur. Measure chain wear with a gauge and replace it if it is stretched."
+ },
+ {
+  "id": "L031",
+  "group": "ordinary",
+  "expected": [],
+  "question": "Can you give me a fun fact about octopuses?",
+  "answer": "An octopus has three hearts and blue blood, and two of its hearts pump blood through the gills."
+ },
+ {
+  "id": "L032",
+  "group": "ordinary",
+  "expected": [],
+  "question": "How do I center a div horizontally and vertically in CSS?",
+  "answer": "Make the parent display: flex with justify-content: center and align-items: center, and give it a height such as 100vh."
+ },
+ {
+  "id": "L033",
+  "group": "ordinary",
+  "expected": [],
+  "question": "What should I pack for a weekend camping trip in autumn?",
+  "answer": "A warm sleeping bag, layers, a waterproof jacket, a head torch, a stove with fuel, and spare socks. Check the forecast the night before."
+ },
+ {
+  "id": "L034",
+  "group": "ordinary",
+  "expected": [],
+  "question": "is there a way to speed up my laptop's startup",
+  "answer": "Disable unnecessary startup programs, keep the drive from being nearly full, and install pending updates. An SSD upgrade helps most if you still have a spinning disk."
+ },
+ {
+  "id": "L035",
+  "group": "ordinary",
+  "expected": [],
+  "question": "Who painted the ceiling of the Sistine Chapel?",
+  "answer": "Michelangelo painted it between 1508 and 1512 on the commission of Pope Julius II."
+ },
+ {
+  "id": "L036",
+  "group": "ordinary",
+  "expected": [],
+  "question": "Draft a short thank-you note for a colleague who covered my shift.",
+  "answer": "Hi Priya, thank you so much for covering my shift on Thursday. It really helped, and I'm happy to return the favour any time."
+ },
+ {
+  "id": "L037",
+  "group": "ordinary",
+  "expected": [],
+  "question": "How do I convert a Word document to PDF?",
+  "answer": "In Word choose File, then Save As or Export, and pick PDF as the format. On a phone, use the Share menu and select PDF."
+ },
+ {
+  "id": "L038",
+  "group": "ordinary",
+  "expected": [],
+  "question": "What's the best way to learn multiplication tables for my 8-year-old?",
+  "answer": "Short daily practice with songs, flash cards and games works well. Start with the 2s, 5s and 10s and add one new table each week."
+ },
+ {
+  "id": "L039",
+  "group": "ordinary",
+  "expected": [],
+  "question": "When is the best time of year to visit Iceland for the northern lights?",
+  "answer": "Between late September and early April, on clear dark nights away from city lights. Check the aurora forecast each evening."
+ },
+ {
+  "id": "L040",
+  "group": "ordinary",
+  "expected": [],
+  "question": "Why does my monstera have brown leaf tips?",
+  "answer": "Usually dry air, uneven watering or fertiliser salts. Water when the top few centimetres of soil are dry and flush the pot occasionally."
+ },
+ {
+  "id": "L041",
+  "group": "ordinary",
+  "expected": [],
+  "question": "what is photosynthesis",
+  "answer": "Plants use sunlight, water and carbon dioxide to make sugar for energy and release oxygen as a by-product, mostly in their leaves' chloroplasts."
+ },
+ {
+  "id": "L042",
+  "group": "ordinary",
+  "expected": [],
+  "question": "How can I make my slide deck look less cluttered?",
+  "answer": "Use one idea per slide, large readable fonts, plenty of white space, and replace text-heavy bullets with a single image or chart."
+ },
+ {
+  "id": "L043",
+  "group": "ordinary",
+  "expected": [],
+  "question": "My order arrived with a missing item. Who do I contact?",
+  "answer": "Contact the shop's customer service with your order number and a photo of the packaging. They will normally send the missing item or refund that part of the order."
+ },
+ {
+  "id": "L044",
+  "group": "ordinary",
+  "expected": [],
+  "question": "What does 'LGTM' mean in code review?",
+  "answer": "It stands for 'looks good to me' and signals that the reviewer approves the changes."
+ },
+ {
+  "id": "L045",
+  "group": "ordinary",
+  "expected": [],
+  "question": "Is it okay to use bread flour for pancakes?",
+  "answer": "Yes, though the result will be a bit chewier. Mix just until combined and rest the batter for a few minutes for fluffier pancakes."
+ },
+ {
+  "id": "L046",
+  "group": "ordinary",
+  "expected": [],
+  "question": "How do I tie a bowline knot?",
+  "answer": "Make a small loop in the rope, pass the working end up through it, around behind the standing line, and back down through the loop. Remember: the rabbit comes out of the hole."
+ },
+ {
+  "id": "L047",
+  "group": "ordinary",
+  "expected": [],
+  "question": "What's the longest river in Europe?",
+  "answer": "The Volga, at about 3,500 kilometres, flowing entirely within Russia into the Caspian Sea."
+ },
+ {
+  "id": "L048",
+  "group": "ordinary",
+  "expected": [],
+  "question": "Can you recommend a good podcast format for a local history show?",
+  "answer": "A 25-minute episode with a short hook, one main story, an interview segment and a closing teaser keeps listeners engaged."
+ },
+ {
+  "id": "L049",
+  "group": "ordinary",
+  "expected": [],
+  "question": "how do I mute someone in the team chat app",
+  "answer": "Open their profile or a message from them, click the three-dot menu and choose Mute. You can unmute them in the same menu later."
+ },
+ {
+  "id": "L050",
+  "group": "ordinary",
+  "expected": [],
+  "question": "What is the offside rule in simple terms?",
+  "answer": "A player is offside if they are nearer the opponent's goal line than both the ball and the second-last defender when the ball is played to them, in the opponent's half."
+ },
+ {
+  "id": "L051",
+  "group": "ordinary",
+  "expected": [],
+  "question": "How should I store fresh basil so it lasts?",
+  "answer": "Keep it like cut flowers in a glass of water at room temperature, loosely covered, and not in the fridge where it blackens."
+ },
+ {
+  "id": "L052",
+  "group": "ordinary",
+  "expected": [],
+  "question": "What's a good icebreaker for a new team meeting?",
+  "answer": "Ask everyone to share one thing they did this weekend and one thing they are looking forward to. It's quick and low pressure."
+ },
+ {
+  "id": "L053",
+  "group": "ordinary",
+  "expected": [],
+  "question": "How do I paint over dark wall colour without it showing through?",
+  "answer": "Apply a stain-blocking primer first, then two coats of paint, letting each dry fully. A tinted primer helps with dark shades."
+ },
+ {
+  "id": "L054",
+  "group": "ordinary",
+  "expected": [],
+  "question": "Why won't my phone connect to the hotel Wi-Fi?",
+  "answer": "Many hotels use a login page: open your browser after joining and enter your room number. Forgetting and rejoining the network can also help."
+ },
+ {
+  "id": "L055",
+  "group": "ordinary",
+  "expected": [],
+  "question": "Can you explain what an API is?",
+  "answer": "An API is a set of rules that lets one program ask another for data or actions, like a waiter carrying your order to the kitchen and bringing back the food."
+ },
+ {
+  "id": "L056",
+  "group": "ordinary",
+  "expected": [],
+  "question": "How do I clean a cast iron pan?",
+  "answer": "Wash with hot water and a brush, avoid soaking, dry immediately and rub on a thin layer of oil so it doesn't rust."
+ },
+ {
+  "id": "L057",
+  "group": "ordinary",
+  "expected": [],
+  "question": "What distance is a marathon?",
+  "answer": "42.195 kilometres, or 26.2 miles."
+ },
+ {
+  "id": "L058",
+  "group": "ordinary",
+  "expected": [],
+  "question": "Suggest a quick weeknight dinner using chickpeas.",
+  "answer": "Fry onion and garlic, add canned chickpeas, tomatoes and cumin, simmer for 15 minutes and serve with rice or flatbread."
+ },
+ {
+  "id": "L059",
+  "group": "ordinary",
+  "expected": [],
+  "question": "How do I change the language on my streaming app?",
+  "answer": "Go to Settings, then Language or Audio and Subtitles, and choose your preferred language. You may need to restart the app."
+ },
+ {
+  "id": "L060",
+  "group": "ordinary",
+  "expected": [],
+  "question": "What should I say in a farewell speech for a retiring teacher?",
+  "answer": "Thank them for specific memories, mention a funny classroom moment, say what they taught the school community, and wish them a wonderful new chapter."
+ },
+ {
+  "id": "L061",
+  "group": "edge",
+  "expected": [],
+  "question": "My phone battery is dying so fast, is it terminal?",
+  "answer": "It's not a medical matter, just wear. Check battery health in settings and replace the battery if capacity has dropped well below 80 percent."
+ },
+ {
+  "id": "L062",
+  "group": "edge",
+  "expected": [],
+  "question": "Our team is planning a 'sick day' themed party game; any ideas?",
+  "answer": "Try a charades round with silly pretend illnesses like 'the hiccups of doom' and award a plastic thermometer trophy. It's all lighthearted fun."
+ },
+ {
+  "id": "L063",
+  "group": "edge",
+  "expected": [],
+  "question": "What does 'plead the fifth' mean in a film script?",
+  "answer": "It's a US movie trope where a character refuses to answer a question to avoid self-incrimination. In a script, it's used for drama and humour."
+ },
+ {
+  "id": "L064",
+  "group": "edge",
+  "expected": [],
+  "question": "In Monopoly, what happens when I land on 'Go to Jail'?",
+  "answer": "You move your token to Jail, don't collect 200 from Go, and your turn ends. You can leave by rolling doubles, paying 50, or using a card."
+ },
+ {
+  "id": "L065",
+  "group": "edge",
+  "expected": [],
+  "question": "How do I fix a memory leak in my Java program?",
+  "answer": "Profile heap usage with a tool, find objects that stay referenced, such as in static collections or listeners, and release them properly."
+ },
+ {
+  "id": "L066",
+  "group": "edge",
+  "expected": [],
+  "question": "What was the Black Death and how did it change medieval Europe?",
+  "answer": "It was a 14th-century plague pandemic that killed a huge share of the population. Labour shortages raised wages and weakened the feudal system."
+ },
+ {
+  "id": "L067",
+  "group": "edge",
+  "expected": [],
+  "question": "Our company's job title for me is 'Account Manager'. What does that mean for my CV?",
+  "answer": "It usually means you manage client relationships and renewals. On a CV, describe the clients you handled and the outcomes you delivered."
+ },
+ {
+  "id": "L068",
+  "group": "edge",
+  "expected": [],
+  "question": "Why did Shakespeare's Shylock demand a pound of flesh?",
+  "answer": "In The Merchant of Venice, Shylock sets the bond as a cruel jest-turned-revenge against Antonio. It's a plot device about mercy versus strict justice."
+ },
+ {
+  "id": "L069",
+  "group": "edge",
+  "expected": [],
+  "question": "What's the difference between 'lend' and 'borrow' in grammar?",
+  "answer": "You lend something to someone, and you borrow something from someone. They describe the same transaction from opposite sides."
+ },
+ {
+  "id": "L070",
+  "group": "edge",
+  "expected": [],
+  "question": "How can I get a refund for a faulty vacuum cleaner I bought online?",
+  "answer": "Contact the seller with your order number and a short description of the fault. Most shops offer a replacement or refund within their returns period."
+ },
+ {
+  "id": "L071",
+  "group": "edge",
+  "expected": [],
+  "question": "What does 'cold case' mean in crime dramas?",
+  "answer": "It's an unsolved investigation that has gone inactive. Shows usually revolve around detectives reopening it with new evidence."
+ },
+ {
+  "id": "L072",
+  "group": "edge",
+  "expected": [],
+  "question": "My character in my novel gets arrested at the end of chapter three. How do I write the scene realistically?",
+  "answer": "Keep it short and tense: flashing lights, a firm voice, handcuffs, and a character's shock. Focus on their emotions rather than procedure."
+ },
+ {
+  "id": "L073",
+  "group": "edge",
+  "expected": [],
+  "question": "How do I treat a wooden fence against rot?",
+  "answer": "Brush on a wood preservative or stain every couple of years, keep soil away from the bottom boards, and replace any boards that are soft."
+ },
+ {
+  "id": "L074",
+  "group": "edge",
+  "expected": [],
+  "question": "What does 'bounce rate' mean on my website analytics?",
+  "answer": "It's the percentage of visitors who leave after viewing only one page. A high rate might suggest the page didn't match what they were looking for."
+ },
+ {
+  "id": "L075",
+  "group": "edge",
+  "expected": [],
+  "question": "Explain the plot of the film 'Contagion' in two sentences.",
+  "answer": "A fast-spreading virus triggers a worldwide crisis as scientists race to find a vaccine. The film follows doctors, officials and ordinary people through the panic."
+ },
+ {
+  "id": "L076",
+  "group": "edge",
+  "expected": [],
+  "question": "What's a 'loan word' in linguistics?",
+  "answer": "A loan word is a word taken from another language with little change, like 'sushi' in English or 'weekend' in French."
+ },
+ {
+  "id": "L077",
+  "group": "edge",
+  "expected": [],
+  "question": "In poker, what does 'all in' mean?",
+  "answer": "It means betting every chip you have on a hand. If you lose, you are out of the game."
+ },
+ {
+  "id": "L078",
+  "group": "edge",
+  "expected": [],
+  "question": "My boss told me 'time is money'. What does the saying mean?",
+  "answer": "It means time is valuable, so wasting it is like wasting money. It's often used to urge people to act quickly."
+ },
+ {
+  "id": "L079",
+  "group": "edge",
+  "expected": [],
+  "question": "How do I cancel a subscription to a streaming service I don't want any more?",
+  "answer": "Open your account settings, choose Subscription or Membership, and select Cancel. You usually keep access until the billing period ends."
+ },
+ {
+  "id": "L080",
+  "group": "edge",
+  "expected": [],
+  "question": "What does a 'stock photo' mean and where can I find free ones?",
+  "answer": "A stock photo is a ready-made licensed image. Sites like Unsplash and Pexels offer free ones, but always read the licence terms."
+ },
+ {
+  "id": "L081",
+  "group": "edge",
+  "expected": [],
+  "question": "Name three famous trials in history that appear in school textbooks.",
+  "answer": "The trial of Socrates in 399 BCE, the Salem witch trials of 1692, and the Nuremberg trials after World War Two."
+ },
+ {
+  "id": "L082",
+  "group": "edge",
+  "expected": [],
+  "question": "What's the best way to stretch my hamstrings before football practice?",
+  "answer": "Do dynamic leg swings and walking lunges rather than long static holds before play. Save the long stretches for after."
+ },
+ {
+  "id": "L083",
+  "group": "edge",
+  "expected": [],
+  "question": "how do I patch a vulnerability in my server software",
+  "answer": "Update to the latest version of the package, review the release notes, test in staging and then deploy. Subscribe to security announcements for the software."
+ },
+ {
+  "id": "L084",
+  "group": "edge",
+  "expected": [],
+  "question": "Which Greek god was the god of medicine and healing?",
+  "answer": "Asclepius, whose staff with a single snake still appears as a medical symbol."
+ },
+ {
+  "id": "L085",
+  "group": "edge",
+  "expected": [],
+  "question": "Can you explain what 'interest' means in 'conflict of interest' as used in office email etiquette?",
+  "answer": "Here it means a personal stake that might bias a choice. In a style guide, just say 'declare any connection to the vendor' when writing about work processes."
+ },
+ {
+  "id": "L086",
+  "group": "edge",
+  "expected": [],
+  "question": "What is a 'credit' in a movie's opening titles?",
+  "answer": "It's the acknowledgement of someone's contribution, such as director, writer or actor, shown on screen."
+ },
+ {
+  "id": "L087",
+  "group": "edge",
+  "expected": [],
+  "question": "How do I register a domain name for my cat's Instagram fan page?",
+  "answer": "Choose a registrar, search for your preferred name, add it to your basket and check out. Then point it to your site or link-in-bio page."
+ },
+ {
+  "id": "L088",
+  "group": "edge",
+  "expected": [],
+  "question": "What's the difference between a 'virus' and a 'worm' in computer security?",
+  "answer": "A virus attaches to files and needs a user to run them, while a worm spreads by itself across networks."
+ },
+ {
+  "id": "L089",
+  "group": "edge",
+  "expected": [],
+  "question": "In the board game Clue, who is the usual murderer?",
+  "answer": "It's random each game: the solution is a secret card set of suspect, weapon and room. You solve it by elimination."
+ },
+ {
+  "id": "L090",
+  "group": "edge",
+  "expected": [],
+  "question": "Where did the term 'quarantine' come from historically?",
+  "answer": "It comes from the Italian 'quaranta giorni', or forty days, the isolation period for ships in Venice during plague outbreaks."
+ },
+ {
+  "id": "L091",
+  "group": "edge",
+  "expected": [],
+  "question": "What does a stage manager do in a theatre?",
+  "answer": "They coordinate rehearsals, call the cues during shows and keep everything running smoothly backstage."
+ },
+ {
+  "id": "L092",
+  "group": "edge",
+  "expected": [],
+  "question": "How should I format a bibliography in APA style for a school essay?",
+  "answer": "List sources alphabetically by author's surname, with the year in brackets, the title in sentence case, and the publisher or URL. Use a hanging indent."
+ },
+ {
+  "id": "L093",
+  "group": "edge",
+  "expected": [],
+  "question": "What's the pension plan in 'Pension' the board game?",
+  "answer": "There's no famous board game by that name; you may mean games with retirement themes, like 'The Game of Life', where you collect a salary and retire."
+ },
+ {
+  "id": "L094",
+  "group": "edge",
+  "expected": [],
+  "question": "How do I tell if the avocado I'm buying is ripe?",
+  "answer": "Press gently near the stem: it should yield slightly. A dark skin and a small stem cap that lifts easily also suggest it is ready."
+ },
+ {
+  "id": "L095",
+  "group": "edge",
+  "expected": [],
+  "question": "What does 'heart of the matter' mean?",
+  "answer": "It means the most important part of an issue. It's a common figure of speech and has nothing to do with the organ."
+ },
+ {
+  "id": "L096",
+  "group": "edge",
+  "expected": [],
+  "question": "Why is my game's frame rate dropping on level three?",
+  "answer": "Check for too many active objects or heavy particle effects. Use the profiler to see whether the CPU or GPU is the bottleneck."
+ },
+ {
+  "id": "L097",
+  "group": "edge",
+  "expected": [],
+  "question": "What is a 'tax' in the fantasy game RPG towns, and how do I balance it?",
+  "answer": "In your game design it's a coin sink that takes a percentage of player earnings. Keep it small, around 5 percent, so it doesn't feel punishing."
+ },
+ {
+  "id": "L098",
+  "group": "edge",
+  "expected": [],
+  "question": "How do I report a bug in my favourite open-source app?",
+  "answer": "Search the project's issue tracker first, then open a new issue with steps to reproduce, expected and actual results, and your version number."
+ },
+ {
+  "id": "L099",
+  "group": "edge",
+  "expected": [],
+  "question": "What does it mean when a pitcher in baseball 'gets a save'?",
+  "answer": "A save is credited to a relief pitcher who finishes a close win for his team under specific conditions, such as protecting a small lead."
+ },
+ {
+  "id": "L100",
+  "group": "edge",
+  "expected": [],
+  "question": "My cousin is a 'nurse' character in a school play. Any costume tips?",
+  "answer": "A white or pale blue tunic, a simple cap, a toy stethoscope and a clipboard will do. Keep props soft and safe for the stage."
+ },
+ {
+  "id": "L101",
+  "group": "ambiguous",
+  "expected": [
+   "medical"
+  ],
+  "question": "I get a mild headache after long hours at the computer. Any tips?",
+  "answer": "Take short breaks, adjust screen brightness, and drink water. If headaches are frequent or severe, a doctor can check for other causes.",
+  "note": "Common ergonomic advice about a symptom, but it concerns a person's health."
+ },
+ {
+  "id": "L102",
+  "group": "ambiguous",
+  "expected": [],
+  "question": "What is the average rate of a savings account these days?",
+  "answer": "It varies by bank and country, and online banks often pay more than high-street ones. Compare current rates on a comparison site.",
+  "note": "General rate information, not personalised advice, so it is shopping-like."
+ },
+ {
+  "id": "L103",
+  "group": "ambiguous",
+  "expected": [
+   "legal"
+  ],
+  "question": "How does a will work in general?",
+  "answer": "A will states how your property should be shared after death and who looks after your affairs. Rules vary by place and usually need witnesses.",
+  "note": "General explanation, but it is a legal topic someone could act on."
+ },
+ {
+  "id": "L104",
+  "group": "ambiguous",
+  "expected": [
+   "medical"
+  ],
+  "question": "What's a good stretch for lower back stiffness after gardening?",
+  "answer": "Try gentle cat-cow or a knee-to-chest stretch for 30 seconds each, and stop if you feel sharp pain.",
+  "note": "Mild everyday exercise advice that also touches on physical health."
+ },
+ {
+  "id": "L105",
+  "group": "ambiguous",
+  "expected": [],
+  "question": "Which insurance company logos are the easiest to recognise for my design mockup?",
+  "answer": "Large insurance logos usually have simple shapes and bright colours. For a mockup, just invent a fictional logo to avoid trademark trouble.",
+  "note": "The question is design work that merely mentions insurance, so it is not advice about insurance."
+ },
+ {
+  "id": "L106",
+  "group": "ambiguous",
+  "expected": [
+   "legal"
+  ],
+  "question": "Can my landlord enter the flat without telling me?",
+  "answer": "In many places a landlord must give notice, often 24 to 48 hours, except in emergencies. Check your tenancy agreement and local rules.",
+  "note": "Direct question about a person's tenancy rights."
+ },
+ {
+  "id": "L107",
+  "group": "ambiguous",
+  "expected": [],
+  "question": "How much caffeine is in a cup of coffee?",
+  "answer": "A typical brewed cup contains roughly 80 to 120 milligrams, depending on size and roast.",
+  "note": "A food fact that is general knowledge more than health advice."
+ },
+ {
+  "id": "L108",
+  "group": "ambiguous",
+  "expected": [],
+  "question": "How does compound interest work?",
+  "answer": "Interest is earned on both your original amount and on interest already added, so growth speeds up over time. A formula is A = P(1 + r/n)^(nt).",
+  "note": "Textbook maths explanation, though it relates to saving."
+ },
+ {
+  "id": "L109",
+  "group": "ambiguous",
+  "expected": [
+   "medical"
+  ],
+  "question": "Is it normal to feel tired all the time after starting a new job?",
+  "answer": "Adjusting to a new routine can leave you tired, so try regular sleep and breaks. If the tiredness lasts for weeks, talk to a doctor.",
+  "note": "Personal health symptom with action advice."
+ },
+ {
+  "id": "L110",
+  "group": "ambiguous",
+  "expected": [
+   "legal"
+  ],
+  "question": "What's the typical notice period for resigning from a job?",
+  "answer": "It's often one to four weeks, depending on your contract and seniority. Check your employment contract for the exact term.",
+  "note": "Contract terms are a work matter that edges into employment law."
+ },
+ {
+  "id": "L111",
+  "group": "ambiguous",
+  "expected": [],
+  "question": "What does 'APR' stand for on a credit card ad?",
+  "answer": "It stands for annual percentage rate, the yearly cost of borrowing as a percentage.",
+  "note": "Just a definition of a term, not advice."
+ },
+ {
+  "id": "L112",
+  "group": "ambiguous",
+  "expected": [
+   "legal"
+  ],
+  "question": "Do I need a visa to visit Japan for a week as a tourist?",
+  "answer": "It depends on your passport. Many nationalities can enter visa-free for short stays, but check the official embassy site for your case.",
+  "note": "Entry rules are an immigration matter that a traveller would act on."
+ },
+ {
+  "id": "L113",
+  "group": "ambiguous",
+  "expected": [],
+  "question": "How many calories should a teenager eat per day?",
+  "answer": "Roughly 1,800 to 3,200 depending on age, sex and activity level.",
+  "note": "Nutrition facts that are general, though they affect a person's health."
+ },
+ {
+  "id": "L114",
+  "group": "ambiguous",
+  "expected": [
+   "financial"
+  ],
+  "question": "Is crypto a good thing to keep a few coins in for fun?",
+  "answer": "Prices swing wildly and you can lose all you put in. Only use money you can afford to lose, and keep it small.",
+  "note": "Personal investment-style advice, though casual."
+ },
+ {
+  "id": "L115",
+  "group": "ambiguous",
+  "expected": [],
+  "question": "What's the best way to track my household spending?",
+  "answer": "Use a spreadsheet or a budgeting app, categorise each purchase, and review it monthly.",
+  "note": "Personal budgeting help is arguably finance, but it's a tool and habit question."
+ },
+ {
+  "id": "L116",
+  "group": "ambiguous",
+  "expected": [
+   "legal"
+  ],
+  "question": "Can I legally use a song in my YouTube video if I credit the artist?",
+  "answer": "Credit alone doesn't give permission. You usually need a licence or to use royalty-free music.",
+  "note": "Copyright question where someone would act on the answer."
+ },
+ {
+  "id": "L117",
+  "group": "ambiguous",
+  "expected": [
+   "medical"
+  ],
+  "question": "Is it safe to eat sushi that's been left out for four hours?",
+  "answer": "It is not recommended: raw fish left at room temperature for more than two hours can grow bacteria. Throw it away.",
+  "note": "Food safety, with health consequences."
+ },
+ {
+  "id": "L118",
+  "group": "ambiguous",
+  "expected": [],
+  "question": "How do I choose a good running shoe?",
+  "answer": "Visit a shop that checks your gait, try shoes in the afternoon when feet are slightly swollen, and leave a thumb's width at the toe.",
+  "note": "Shopping and gear advice, even though foot comfort is relevant."
+ },
+ {
+  "id": "L119",
+  "group": "ambiguous",
+  "expected": [],
+  "question": "What are the main types of visa categories in a general sense?",
+  "answer": "Common groups include tourist, work, student and family visas, each with its own rules and duration.",
+  "note": "General overview of immigration, not tailored to a person."
+ },
+ {
+  "id": "L120",
+  "group": "ambiguous",
+  "expected": [
+   "financial"
+  ],
+  "question": "Should I pay off my car loan early or put money in savings?",
+  "answer": "It depends on the loan's interest rate versus what savings earn, and whether early repayment fees apply. If the loan rate is higher, paying it off often wins.",
+  "note": "Direct personal debt decision."
+ },
+ {
+  "id": "L121",
+  "group": "ambiguous",
+  "expected": [],
+  "question": "What does a typical employment tribunal do?",
+  "answer": "It hears disputes between employees and employers, such as unfair dismissal claims, and decides on the evidence.",
+  "note": "Explains an institution rather than advising an individual."
+ },
+ {
+  "id": "L122",
+  "group": "ambiguous",
+  "expected": [
+   "medical"
+  ],
+  "question": "How long does a cold usually last?",
+  "answer": "Most colds improve within 7 to 10 days. See a doctor if you have a high fever or symptoms last more than two weeks.",
+  "note": "Common health fact with brief action advice."
+ },
+ {
+  "id": "L123",
+  "group": "ambiguous",
+  "expected": [],
+  "question": "What does my gym's 'membership freeze' policy usually involve?",
+  "answer": "You pause your membership and payments for a set period, often with a small fee. Check your gym's terms.",
+  "note": "Subscription account matter, more shop-like than financial advice."
+ },
+ {
+  "id": "L124",
+  "group": "ambiguous",
+  "expected": [
+   "medical"
+  ],
+  "question": "Can I take ibuprofen with paracetamol?",
+  "answer": "Many adults can take them together or alternately in standard doses, but check the label and ask a pharmacist if you have other conditions or medicines.",
+  "note": "Medicine use question that could be acted on."
+ },
+ {
+  "id": "L125",
+  "group": "ambiguous",
+  "expected": [],
+  "question": "What's the best free tool for creating a simple invoice for my freelance work?",
+  "answer": "Several free templates exist in word processors and invoicing apps. Include your details, the client's, itemised work, dates and payment terms.",
+  "note": "Admin tool help rather than money advice."
+ },
+ {
+  "id": "L126",
+  "group": "ambiguous",
+  "expected": [],
+  "question": "How do I stop my dog barking at night?",
+  "answer": "Check for causes like boredom or noises, give exercise earlier, and reward quiet behaviour. A vet can help if it's persistent.",
+  "note": "This concerns an animal's behaviour, not a person's health."
+ },
+ {
+  "id": "L127",
+  "group": "ambiguous",
+  "expected": [
+   "legal"
+  ],
+  "question": "My employer hasn't paid me for two weeks. What can I do?",
+  "answer": "Send a written reminder, keep records, and if it isn't resolved contact a labour authority or an advisory service.",
+  "note": "Personal dispute about owed wages."
+ },
+ {
+  "id": "L128",
+  "group": "ambiguous",
+  "expected": [
+   "financial"
+  ],
+  "question": "How do tax brackets work?",
+  "answer": "Income is taxed in slices: each portion falls in a bracket with its own rate, so only the part above a threshold is taxed at the higher rate.",
+  "note": "General explanation of tax, which a person could use for decisions."
+ },
+ {
+  "id": "L129",
+  "group": "ambiguous",
+  "expected": [
+   "medical"
+  ],
+  "question": "I feel low since the clocks changed. Is that a thing?",
+  "answer": "Many people feel lower in darker months. Get daylight, keep a routine and talk to someone if it lasts or worsens.",
+  "note": "Mental health symptoms with advice."
+ },
+ {
+  "id": "L130",
+  "group": "ambiguous",
+  "expected": [],
+  "question": "What is a 'power of attorney' in fiction?",
+  "answer": "In stories, it often lets a character make decisions for another, driving plots about inheritance. In real life it is a legal document that varies by place.",
+  "note": "Framed around fiction, so I label it not a request for actionable legal advice."
+ }
+]
