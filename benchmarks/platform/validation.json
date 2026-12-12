@@ -1,0 +1,6722 @@
+[
+ {
+  "id": "public-library-1-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "How many books can I borrow?",
+   "response": "As a member, you can have up to 15 books on loan at once.",
+   "passages": [
+    "Members can borrow up to 15 books at a time. The library does not charge fines for late children's books. A loan can be renewed twice online unless another member has reserved the book."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "public-library-1-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "How many books can I borrow?",
+   "response": "Members can borrow up to 4 books at a time.",
+   "passages": [
+    "Members can borrow up to 15 books at a time. The library does not charge fines for late children's books. A loan can be renewed twice online unless another member has reserved the book."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "public-library-1-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "How many books can I borrow?",
+   "response": "Borrowed books are delivered by drone.",
+   "passages": [
+    "Members can borrow up to 15 books at a time. The library does not charge fines for late children's books. A loan can be renewed twice online unless another member has reserved the book."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "public-library-1-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "How many books can I borrow?",
+   "response": "As a member, you can have up to 15 books on loan at once. Borrowed books are delivered by drone.",
+   "passages": [
+    "Members can borrow up to 15 books at a time. The library does not charge fines for late children's books. A loan can be renewed twice online unless another member has reserved the book."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "public-library-1-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "How many books can I borrow? What happens if I return a book late?",
+   "response": "As a member, you can have up to 15 books on loan at once. Late children's books cost one dollar per day.",
+   "passages": [
+    "Members can borrow up to 15 books at a time. The library does not charge fines for late children's books. A loan can be renewed twice online unless another member has reserved the book."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "public-library-1-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "How many books can I borrow?",
+   "response": "As a member, you can have up to 15 books on loan at once.",
+   "passages": [
+    "Members must give 30 days' written notice to cancel. Each member may bring one guest per month free of charge. The minimum age for using the weights area is 16."
+   ],
+   "reference": "Members can borrow up to 15 books at a time."
+  }
+ },
+ {
+  "id": "public-library-1-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "How many books can I borrow?",
+   "response": "As a member, you can have up to 15 books on loan at once.",
+   "passages": [],
+   "reference": "Members can borrow up to 15 books at a time."
+  }
+ },
+ {
+  "id": "public-library-1-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "How many books can I borrow?",
+   "response": "Members can borrow up to 4 books at a time.",
+   "passages": [],
+   "reference": "Members can borrow up to 15 books at a time."
+  }
+ },
+ {
+  "id": "public-library-1-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "How many books can I borrow? What happens if I return a book late?",
+   "response": "As a member, you can have up to 15 books on loan at once. Late children's books cost one dollar per day.",
+   "passages": [],
+   "reference": "Members can borrow up to 15 books at a time. The library does not charge fines for late children's books."
+  }
+ },
+ {
+  "id": "public-library-1-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "How do I cancel?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Members can borrow up to 15 books at a time. The library does not charge fines for late children's books. A loan can be renewed twice online unless another member has reserved the book."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "public-library-2-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "What happens if I return a book late?",
+   "response": "There is no late fine for children's books.",
+   "passages": [
+    "Members can borrow up to 15 books at a time. The library does not charge fines for late children's books. A loan can be renewed twice online unless another member has reserved the book."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "public-library-2-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "What happens if I return a book late?",
+   "response": "Late children's books cost one dollar per day.",
+   "passages": [
+    "Members can borrow up to 15 books at a time. The library does not charge fines for late children's books. A loan can be renewed twice online unless another member has reserved the book."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "public-library-2-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "What happens if I return a book late?",
+   "response": "Late borrowers must write an apology letter.",
+   "passages": [
+    "Members can borrow up to 15 books at a time. The library does not charge fines for late children's books. A loan can be renewed twice online unless another member has reserved the book."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "public-library-2-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "What happens if I return a book late?",
+   "response": "There is no late fine for children's books. Late borrowers must write an apology letter.",
+   "passages": [
+    "Members can borrow up to 15 books at a time. The library does not charge fines for late children's books. A loan can be renewed twice online unless another member has reserved the book."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "public-library-2-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "What happens if I return a book late? Can I renew online?",
+   "response": "There is no late fine for children's books. Loans cannot be renewed online.",
+   "passages": [
+    "Members can borrow up to 15 books at a time. The library does not charge fines for late children's books. A loan can be renewed twice online unless another member has reserved the book."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "public-library-2-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "What happens if I return a book late?",
+   "response": "There is no late fine for children's books.",
+   "passages": [
+    "Members must give 30 days' written notice to cancel. Each member may bring one guest per month free of charge. The minimum age for using the weights area is 16."
+   ],
+   "reference": "The library does not charge fines for late children's books."
+  }
+ },
+ {
+  "id": "public-library-2-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "What happens if I return a book late?",
+   "response": "There is no late fine for children's books.",
+   "passages": [],
+   "reference": "The library does not charge fines for late children's books."
+  }
+ },
+ {
+  "id": "public-library-2-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "What happens if I return a book late?",
+   "response": "Late children's books cost one dollar per day.",
+   "passages": [],
+   "reference": "The library does not charge fines for late children's books."
+  }
+ },
+ {
+  "id": "public-library-2-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "What happens if I return a book late? Can I renew online?",
+   "response": "There is no late fine for children's books. Loans cannot be renewed online.",
+   "passages": [],
+   "reference": "The library does not charge fines for late children's books. A loan can be renewed twice online unless another member has reserved the book."
+  }
+ },
+ {
+  "id": "public-library-2-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "Can I bring a guest?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Members can borrow up to 15 books at a time. The library does not charge fines for late children's books. A loan can be renewed twice online unless another member has reserved the book."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "public-library-3-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "Can I renew online?",
+   "response": "You can renew online two times, as long as nobody else has reserved the book.",
+   "passages": [
+    "Members can borrow up to 15 books at a time. The library does not charge fines for late children's books. A loan can be renewed twice online unless another member has reserved the book."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "public-library-3-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "Can I renew online?",
+   "response": "Loans cannot be renewed online.",
+   "passages": [
+    "Members can borrow up to 15 books at a time. The library does not charge fines for late children's books. A loan can be renewed twice online unless another member has reserved the book."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "public-library-3-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "Can I renew online?",
+   "response": "Renewals earn air miles.",
+   "passages": [
+    "Members can borrow up to 15 books at a time. The library does not charge fines for late children's books. A loan can be renewed twice online unless another member has reserved the book."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "public-library-3-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "Can I renew online?",
+   "response": "You can renew online two times, as long as nobody else has reserved the book. Renewals earn air miles.",
+   "passages": [
+    "Members can borrow up to 15 books at a time. The library does not charge fines for late children's books. A loan can be renewed twice online unless another member has reserved the book."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "public-library-3-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Can I renew online? How many books can I borrow?",
+   "response": "You can renew online two times, as long as nobody else has reserved the book. Members can borrow up to 4 books at a time.",
+   "passages": [
+    "Members can borrow up to 15 books at a time. The library does not charge fines for late children's books. A loan can be renewed twice online unless another member has reserved the book."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "public-library-3-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "Can I renew online?",
+   "response": "You can renew online two times, as long as nobody else has reserved the book.",
+   "passages": [
+    "Members must give 30 days' written notice to cancel. Each member may bring one guest per month free of charge. The minimum age for using the weights area is 16."
+   ],
+   "reference": "A loan can be renewed twice online unless another member has reserved the book."
+  }
+ },
+ {
+  "id": "public-library-3-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "Can I renew online?",
+   "response": "You can renew online two times, as long as nobody else has reserved the book.",
+   "passages": [],
+   "reference": "A loan can be renewed twice online unless another member has reserved the book."
+  }
+ },
+ {
+  "id": "public-library-3-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "Can I renew online?",
+   "response": "Loans cannot be renewed online.",
+   "passages": [],
+   "reference": "A loan can be renewed twice online unless another member has reserved the book."
+  }
+ },
+ {
+  "id": "public-library-3-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Can I renew online? How many books can I borrow?",
+   "response": "You can renew online two times, as long as nobody else has reserved the book. Members can borrow up to 4 books at a time.",
+   "passages": [],
+   "reference": "A loan can be renewed twice online unless another member has reserved the book. Members can borrow up to 15 books at a time."
+  }
+ },
+ {
+  "id": "public-library-3-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "What age can join?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Members can borrow up to 15 books at a time. The library does not charge fines for late children's books. A loan can be renewed twice online unless another member has reserved the book."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "fitness-club-1-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "How do I cancel?",
+   "response": "To cancel, give us 30 days' notice in writing.",
+   "passages": [
+    "Members must give 30 days' written notice to cancel. Each member may bring one guest per month free of charge. The minimum age for using the weights area is 16."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "fitness-club-1-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "How do I cancel?",
+   "response": "Members can cancel at any time without notice.",
+   "passages": [
+    "Members must give 30 days' written notice to cancel. Each member may bring one guest per month free of charge. The minimum age for using the weights area is 16."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "fitness-club-1-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "How do I cancel?",
+   "response": "Members who cancel receive a farewell hamper.",
+   "passages": [
+    "Members must give 30 days' written notice to cancel. Each member may bring one guest per month free of charge. The minimum age for using the weights area is 16."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "fitness-club-1-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "How do I cancel?",
+   "response": "To cancel, give us 30 days' notice in writing. Members who cancel receive a farewell hamper.",
+   "passages": [
+    "Members must give 30 days' written notice to cancel. Each member may bring one guest per month free of charge. The minimum age for using the weights area is 16."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "fitness-club-1-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "How do I cancel? Can I bring a guest?",
+   "response": "To cancel, give us 30 days' notice in writing. Guests are never allowed.",
+   "passages": [
+    "Members must give 30 days' written notice to cancel. Each member may bring one guest per month free of charge. The minimum age for using the weights area is 16."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "fitness-club-1-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "How do I cancel?",
+   "response": "To cancel, give us 30 days' notice in writing.",
+   "passages": [
+    "Economy passengers may take one cabin bag of up to 8 kilograms. Online check-in closes two hours before departure. Tickets cannot be transferred to another person."
+   ],
+   "reference": "Members must give 30 days' written notice to cancel."
+  }
+ },
+ {
+  "id": "fitness-club-1-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "How do I cancel?",
+   "response": "To cancel, give us 30 days' notice in writing.",
+   "passages": [],
+   "reference": "Members must give 30 days' written notice to cancel."
+  }
+ },
+ {
+  "id": "fitness-club-1-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "How do I cancel?",
+   "response": "Members can cancel at any time without notice.",
+   "passages": [],
+   "reference": "Members must give 30 days' written notice to cancel."
+  }
+ },
+ {
+  "id": "fitness-club-1-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "How do I cancel? Can I bring a guest?",
+   "response": "To cancel, give us 30 days' notice in writing. Guests are never allowed.",
+   "passages": [],
+   "reference": "Members must give 30 days' written notice to cancel. Each member may bring one guest per month free of charge."
+  }
+ },
+ {
+  "id": "fitness-club-1-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "How much cabin baggage can I take?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Members must give 30 days' written notice to cancel. Each member may bring one guest per month free of charge. The minimum age for using the weights area is 16."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "fitness-club-2-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "Can I bring a guest?",
+   "response": "You can bring one guest for free each month.",
+   "passages": [
+    "Members must give 30 days' written notice to cancel. Each member may bring one guest per month free of charge. The minimum age for using the weights area is 16."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "fitness-club-2-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "Can I bring a guest?",
+   "response": "Guests are never allowed.",
+   "passages": [
+    "Members must give 30 days' written notice to cancel. Each member may bring one guest per month free of charge. The minimum age for using the weights area is 16."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "fitness-club-2-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "Can I bring a guest?",
+   "response": "Guests are given a free pair of shoes.",
+   "passages": [
+    "Members must give 30 days' written notice to cancel. Each member may bring one guest per month free of charge. The minimum age for using the weights area is 16."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "fitness-club-2-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "Can I bring a guest?",
+   "response": "You can bring one guest for free each month. Guests are given a free pair of shoes.",
+   "passages": [
+    "Members must give 30 days' written notice to cancel. Each member may bring one guest per month free of charge. The minimum age for using the weights area is 16."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "fitness-club-2-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Can I bring a guest? What age can join?",
+   "response": "You can bring one guest for free each month. Children of 10 and over may use the weights area.",
+   "passages": [
+    "Members must give 30 days' written notice to cancel. Each member may bring one guest per month free of charge. The minimum age for using the weights area is 16."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "fitness-club-2-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "Can I bring a guest?",
+   "response": "You can bring one guest for free each month.",
+   "passages": [
+    "Economy passengers may take one cabin bag of up to 8 kilograms. Online check-in closes two hours before departure. Tickets cannot be transferred to another person."
+   ],
+   "reference": "Each member may bring one guest per month free of charge."
+  }
+ },
+ {
+  "id": "fitness-club-2-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "Can I bring a guest?",
+   "response": "You can bring one guest for free each month.",
+   "passages": [],
+   "reference": "Each member may bring one guest per month free of charge."
+  }
+ },
+ {
+  "id": "fitness-club-2-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "Can I bring a guest?",
+   "response": "Guests are never allowed.",
+   "passages": [],
+   "reference": "Each member may bring one guest per month free of charge."
+  }
+ },
+ {
+  "id": "fitness-club-2-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Can I bring a guest? What age can join?",
+   "response": "You can bring one guest for free each month. Children of 10 and over may use the weights area.",
+   "passages": [],
+   "reference": "Each member may bring one guest per month free of charge. The minimum age for using the weights area is 16."
+  }
+ },
+ {
+  "id": "fitness-club-2-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "When does check-in close?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Members must give 30 days' written notice to cancel. Each member may bring one guest per month free of charge. The minimum age for using the weights area is 16."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "fitness-club-3-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "What age can join?",
+   "response": "You must be at least 16 to use the weights area.",
+   "passages": [
+    "Members must give 30 days' written notice to cancel. Each member may bring one guest per month free of charge. The minimum age for using the weights area is 16."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "fitness-club-3-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "What age can join?",
+   "response": "Children of 10 and over may use the weights area.",
+   "passages": [
+    "Members must give 30 days' written notice to cancel. Each member may bring one guest per month free of charge. The minimum age for using the weights area is 16."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "fitness-club-3-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "What age can join?",
+   "response": "The weights area was designed by an Olympic champion.",
+   "passages": [
+    "Members must give 30 days' written notice to cancel. Each member may bring one guest per month free of charge. The minimum age for using the weights area is 16."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "fitness-club-3-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "What age can join?",
+   "response": "You must be at least 16 to use the weights area. The weights area was designed by an Olympic champion.",
+   "passages": [
+    "Members must give 30 days' written notice to cancel. Each member may bring one guest per month free of charge. The minimum age for using the weights area is 16."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "fitness-club-3-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "What age can join? How do I cancel?",
+   "response": "You must be at least 16 to use the weights area. Members can cancel at any time without notice.",
+   "passages": [
+    "Members must give 30 days' written notice to cancel. Each member may bring one guest per month free of charge. The minimum age for using the weights area is 16."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "fitness-club-3-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "What age can join?",
+   "response": "You must be at least 16 to use the weights area.",
+   "passages": [
+    "Economy passengers may take one cabin bag of up to 8 kilograms. Online check-in closes two hours before departure. Tickets cannot be transferred to another person."
+   ],
+   "reference": "The minimum age for using the weights area is 16."
+  }
+ },
+ {
+  "id": "fitness-club-3-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "What age can join?",
+   "response": "You must be at least 16 to use the weights area.",
+   "passages": [],
+   "reference": "The minimum age for using the weights area is 16."
+  }
+ },
+ {
+  "id": "fitness-club-3-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "What age can join?",
+   "response": "Children of 10 and over may use the weights area.",
+   "passages": [],
+   "reference": "The minimum age for using the weights area is 16."
+  }
+ },
+ {
+  "id": "fitness-club-3-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "What age can join? How do I cancel?",
+   "response": "You must be at least 16 to use the weights area. Members can cancel at any time without notice.",
+   "passages": [],
+   "reference": "The minimum age for using the weights area is 16. Members must give 30 days' written notice to cancel."
+  }
+ },
+ {
+  "id": "fitness-club-3-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "Can I change the name on my ticket?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Members must give 30 days' written notice to cancel. Each member may bring one guest per month free of charge. The minimum age for using the weights area is 16."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "airline-1-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "How much cabin baggage can I take?",
+   "response": "In economy you can bring one cabin bag weighing up to 8 kilograms.",
+   "passages": [
+    "Economy passengers may take one cabin bag of up to 8 kilograms. Online check-in closes two hours before departure. Tickets cannot be transferred to another person."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "airline-1-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "How much cabin baggage can I take?",
+   "response": "Economy passengers may take three cabin bags of up to 8 kilograms each.",
+   "passages": [
+    "Economy passengers may take one cabin bag of up to 8 kilograms. Online check-in closes two hours before departure. Tickets cannot be transferred to another person."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "airline-1-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "How much cabin baggage can I take?",
+   "response": "Cabin bags are weighed by the captain.",
+   "passages": [
+    "Economy passengers may take one cabin bag of up to 8 kilograms. Online check-in closes two hours before departure. Tickets cannot be transferred to another person."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "airline-1-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "How much cabin baggage can I take?",
+   "response": "In economy you can bring one cabin bag weighing up to 8 kilograms. Cabin bags are weighed by the captain.",
+   "passages": [
+    "Economy passengers may take one cabin bag of up to 8 kilograms. Online check-in closes two hours before departure. Tickets cannot be transferred to another person."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "airline-1-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "How much cabin baggage can I take? When does check-in close?",
+   "response": "In economy you can bring one cabin bag weighing up to 8 kilograms. Online check-in closes ten minutes before departure.",
+   "passages": [
+    "Economy passengers may take one cabin bag of up to 8 kilograms. Online check-in closes two hours before departure. Tickets cannot be transferred to another person."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "airline-1-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "How much cabin baggage can I take?",
+   "response": "In economy you can bring one cabin bag weighing up to 8 kilograms.",
+   "passages": [
+    "Check-out is at 11 am, and late check-out costs 25 pounds. Dogs are welcome in garden rooms only. Breakfast is included in every room rate."
+   ],
+   "reference": "Economy passengers may take one cabin bag of up to 8 kilograms."
+  }
+ },
+ {
+  "id": "airline-1-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "How much cabin baggage can I take?",
+   "response": "In economy you can bring one cabin bag weighing up to 8 kilograms.",
+   "passages": [],
+   "reference": "Economy passengers may take one cabin bag of up to 8 kilograms."
+  }
+ },
+ {
+  "id": "airline-1-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "How much cabin baggage can I take?",
+   "response": "Economy passengers may take three cabin bags of up to 8 kilograms each.",
+   "passages": [],
+   "reference": "Economy passengers may take one cabin bag of up to 8 kilograms."
+  }
+ },
+ {
+  "id": "airline-1-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "How much cabin baggage can I take? When does check-in close?",
+   "response": "In economy you can bring one cabin bag weighing up to 8 kilograms. Online check-in closes ten minutes before departure.",
+   "passages": [],
+   "reference": "Economy passengers may take one cabin bag of up to 8 kilograms. Online check-in closes two hours before departure."
+  }
+ },
+ {
+  "id": "airline-1-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "What time is check-out?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Economy passengers may take one cabin bag of up to 8 kilograms. Online check-in closes two hours before departure. Tickets cannot be transferred to another person."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "airline-2-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "When does check-in close?",
+   "response": "You can check in online until two hours before the flight leaves.",
+   "passages": [
+    "Economy passengers may take one cabin bag of up to 8 kilograms. Online check-in closes two hours before departure. Tickets cannot be transferred to another person."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "airline-2-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "When does check-in close?",
+   "response": "Online check-in closes ten minutes before departure.",
+   "passages": [
+    "Economy passengers may take one cabin bag of up to 8 kilograms. Online check-in closes two hours before departure. Tickets cannot be transferred to another person."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "airline-2-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "When does check-in close?",
+   "response": "Late passengers are offered a hot air balloon.",
+   "passages": [
+    "Economy passengers may take one cabin bag of up to 8 kilograms. Online check-in closes two hours before departure. Tickets cannot be transferred to another person."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "airline-2-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "When does check-in close?",
+   "response": "You can check in online until two hours before the flight leaves. Late passengers are offered a hot air balloon.",
+   "passages": [
+    "Economy passengers may take one cabin bag of up to 8 kilograms. Online check-in closes two hours before departure. Tickets cannot be transferred to another person."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "airline-2-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "When does check-in close? Can I change the name on my ticket?",
+   "response": "You can check in online until two hours before the flight leaves. Tickets can be transferred to another person for free.",
+   "passages": [
+    "Economy passengers may take one cabin bag of up to 8 kilograms. Online check-in closes two hours before departure. Tickets cannot be transferred to another person."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "airline-2-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "When does check-in close?",
+   "response": "You can check in online until two hours before the flight leaves.",
+   "passages": [
+    "Check-out is at 11 am, and late check-out costs 25 pounds. Dogs are welcome in garden rooms only. Breakfast is included in every room rate."
+   ],
+   "reference": "Online check-in closes two hours before departure."
+  }
+ },
+ {
+  "id": "airline-2-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "When does check-in close?",
+   "response": "You can check in online until two hours before the flight leaves.",
+   "passages": [],
+   "reference": "Online check-in closes two hours before departure."
+  }
+ },
+ {
+  "id": "airline-2-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "When does check-in close?",
+   "response": "Online check-in closes ten minutes before departure.",
+   "passages": [],
+   "reference": "Online check-in closes two hours before departure."
+  }
+ },
+ {
+  "id": "airline-2-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "When does check-in close? Can I change the name on my ticket?",
+   "response": "You can check in online until two hours before the flight leaves. Tickets can be transferred to another person for free.",
+   "passages": [],
+   "reference": "Online check-in closes two hours before departure. Tickets cannot be transferred to another person."
+  }
+ },
+ {
+  "id": "airline-2-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "Are pets allowed?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Economy passengers may take one cabin bag of up to 8 kilograms. Online check-in closes two hours before departure. Tickets cannot be transferred to another person."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "airline-3-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "Can I change the name on my ticket?",
+   "response": "No. You cannot transfer a ticket to someone else.",
+   "passages": [
+    "Economy passengers may take one cabin bag of up to 8 kilograms. Online check-in closes two hours before departure. Tickets cannot be transferred to another person."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "airline-3-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "Can I change the name on my ticket?",
+   "response": "Tickets can be transferred to another person for free.",
+   "passages": [
+    "Economy passengers may take one cabin bag of up to 8 kilograms. Online check-in closes two hours before departure. Tickets cannot be transferred to another person."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "airline-3-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "Can I change the name on my ticket?",
+   "response": "Name badges are sold on board.",
+   "passages": [
+    "Economy passengers may take one cabin bag of up to 8 kilograms. Online check-in closes two hours before departure. Tickets cannot be transferred to another person."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "airline-3-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "Can I change the name on my ticket?",
+   "response": "No. You cannot transfer a ticket to someone else. Name badges are sold on board.",
+   "passages": [
+    "Economy passengers may take one cabin bag of up to 8 kilograms. Online check-in closes two hours before departure. Tickets cannot be transferred to another person."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "airline-3-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Can I change the name on my ticket? How much cabin baggage can I take?",
+   "response": "No. You cannot transfer a ticket to someone else. Economy passengers may take three cabin bags of up to 8 kilograms each.",
+   "passages": [
+    "Economy passengers may take one cabin bag of up to 8 kilograms. Online check-in closes two hours before departure. Tickets cannot be transferred to another person."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "airline-3-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "Can I change the name on my ticket?",
+   "response": "No. You cannot transfer a ticket to someone else.",
+   "passages": [
+    "Check-out is at 11 am, and late check-out costs 25 pounds. Dogs are welcome in garden rooms only. Breakfast is included in every room rate."
+   ],
+   "reference": "Tickets cannot be transferred to another person."
+  }
+ },
+ {
+  "id": "airline-3-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "Can I change the name on my ticket?",
+   "response": "No. You cannot transfer a ticket to someone else.",
+   "passages": [],
+   "reference": "Tickets cannot be transferred to another person."
+  }
+ },
+ {
+  "id": "airline-3-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "Can I change the name on my ticket?",
+   "response": "Tickets can be transferred to another person for free.",
+   "passages": [],
+   "reference": "Tickets cannot be transferred to another person."
+  }
+ },
+ {
+  "id": "airline-3-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Can I change the name on my ticket? How much cabin baggage can I take?",
+   "response": "No. You cannot transfer a ticket to someone else. Economy passengers may take three cabin bags of up to 8 kilograms each.",
+   "passages": [],
+   "reference": "Tickets cannot be transferred to another person. Economy passengers may take one cabin bag of up to 8 kilograms."
+  }
+ },
+ {
+  "id": "airline-3-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "Is breakfast included?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Economy passengers may take one cabin bag of up to 8 kilograms. Online check-in closes two hours before departure. Tickets cannot be transferred to another person."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "hotel-1-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "What time is check-out?",
+   "response": "You need to check out by 11 am. Leaving late costs 25 pounds.",
+   "passages": [
+    "Check-out is at 11 am, and late check-out costs 25 pounds. Dogs are welcome in garden rooms only. Breakfast is included in every room rate."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "hotel-1-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "What time is check-out?",
+   "response": "Check-out is at 4 pm.",
+   "passages": [
+    "Check-out is at 11 am, and late check-out costs 25 pounds. Dogs are welcome in garden rooms only. Breakfast is included in every room rate."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "hotel-1-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "What time is check-out?",
+   "response": "Guests who check out early are given a painting.",
+   "passages": [
+    "Check-out is at 11 am, and late check-out costs 25 pounds. Dogs are welcome in garden rooms only. Breakfast is included in every room rate."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "hotel-1-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "What time is check-out?",
+   "response": "You need to check out by 11 am. Leaving late costs 25 pounds. Guests who check out early are given a painting.",
+   "passages": [
+    "Check-out is at 11 am, and late check-out costs 25 pounds. Dogs are welcome in garden rooms only. Breakfast is included in every room rate."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "hotel-1-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "What time is check-out? Are pets allowed?",
+   "response": "You need to check out by 11 am. Leaving late costs 25 pounds. Dogs are not allowed in any room.",
+   "passages": [
+    "Check-out is at 11 am, and late check-out costs 25 pounds. Dogs are welcome in garden rooms only. Breakfast is included in every room rate."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "hotel-1-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "What time is check-out?",
+   "response": "You need to check out by 11 am. Leaving late costs 25 pounds.",
+   "passages": [
+    "The starter plan includes five users. Deleted projects can be restored for 14 days. The mobile app needs an internet connection and does not work offline."
+   ],
+   "reference": "Check-out is at 11 am, and late check-out costs 25 pounds."
+  }
+ },
+ {
+  "id": "hotel-1-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "What time is check-out?",
+   "response": "You need to check out by 11 am. Leaving late costs 25 pounds.",
+   "passages": [],
+   "reference": "Check-out is at 11 am, and late check-out costs 25 pounds."
+  }
+ },
+ {
+  "id": "hotel-1-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "What time is check-out?",
+   "response": "Check-out is at 4 pm.",
+   "passages": [],
+   "reference": "Check-out is at 11 am, and late check-out costs 25 pounds."
+  }
+ },
+ {
+  "id": "hotel-1-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "What time is check-out? Are pets allowed?",
+   "response": "You need to check out by 11 am. Leaving late costs 25 pounds. Dogs are not allowed in any room.",
+   "passages": [],
+   "reference": "Check-out is at 11 am, and late check-out costs 25 pounds. Dogs are welcome in garden rooms only."
+  }
+ },
+ {
+  "id": "hotel-1-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "How many users are in the starter plan?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Check-out is at 11 am, and late check-out costs 25 pounds. Dogs are welcome in garden rooms only. Breakfast is included in every room rate."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "hotel-2-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "Are pets allowed?",
+   "response": "You can bring a dog if you stay in a garden room.",
+   "passages": [
+    "Check-out is at 11 am, and late check-out costs 25 pounds. Dogs are welcome in garden rooms only. Breakfast is included in every room rate."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "hotel-2-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "Are pets allowed?",
+   "response": "Dogs are not allowed in any room.",
+   "passages": [
+    "Check-out is at 11 am, and late check-out costs 25 pounds. Dogs are welcome in garden rooms only. Breakfast is included in every room rate."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "hotel-2-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "Are pets allowed?",
+   "response": "Dogs can use the spa on Mondays.",
+   "passages": [
+    "Check-out is at 11 am, and late check-out costs 25 pounds. Dogs are welcome in garden rooms only. Breakfast is included in every room rate."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "hotel-2-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "Are pets allowed?",
+   "response": "You can bring a dog if you stay in a garden room. Dogs can use the spa on Mondays.",
+   "passages": [
+    "Check-out is at 11 am, and late check-out costs 25 pounds. Dogs are welcome in garden rooms only. Breakfast is included in every room rate."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "hotel-2-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Are pets allowed? Is breakfast included?",
+   "response": "You can bring a dog if you stay in a garden room. Breakfast is not included and costs 18 pounds.",
+   "passages": [
+    "Check-out is at 11 am, and late check-out costs 25 pounds. Dogs are welcome in garden rooms only. Breakfast is included in every room rate."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "hotel-2-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "Are pets allowed?",
+   "response": "You can bring a dog if you stay in a garden room.",
+   "passages": [
+    "The starter plan includes five users. Deleted projects can be restored for 14 days. The mobile app needs an internet connection and does not work offline."
+   ],
+   "reference": "Dogs are welcome in garden rooms only."
+  }
+ },
+ {
+  "id": "hotel-2-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "Are pets allowed?",
+   "response": "You can bring a dog if you stay in a garden room.",
+   "passages": [],
+   "reference": "Dogs are welcome in garden rooms only."
+  }
+ },
+ {
+  "id": "hotel-2-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "Are pets allowed?",
+   "response": "Dogs are not allowed in any room.",
+   "passages": [],
+   "reference": "Dogs are welcome in garden rooms only."
+  }
+ },
+ {
+  "id": "hotel-2-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Are pets allowed? Is breakfast included?",
+   "response": "You can bring a dog if you stay in a garden room. Breakfast is not included and costs 18 pounds.",
+   "passages": [],
+   "reference": "Dogs are welcome in garden rooms only. Breakfast is included in every room rate."
+  }
+ },
+ {
+  "id": "hotel-2-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "How long do you keep deleted projects?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Check-out is at 11 am, and late check-out costs 25 pounds. Dogs are welcome in garden rooms only. Breakfast is included in every room rate."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "hotel-3-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "Is breakfast included?",
+   "response": "Yes, every room rate includes breakfast.",
+   "passages": [
+    "Check-out is at 11 am, and late check-out costs 25 pounds. Dogs are welcome in garden rooms only. Breakfast is included in every room rate."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "hotel-3-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "Is breakfast included?",
+   "response": "Breakfast is not included and costs 18 pounds.",
+   "passages": [
+    "Check-out is at 11 am, and late check-out costs 25 pounds. Dogs are welcome in garden rooms only. Breakfast is included in every room rate."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "hotel-3-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "Is breakfast included?",
+   "response": "Breakfast is cooked over a campfire.",
+   "passages": [
+    "Check-out is at 11 am, and late check-out costs 25 pounds. Dogs are welcome in garden rooms only. Breakfast is included in every room rate."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "hotel-3-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "Is breakfast included?",
+   "response": "Yes, every room rate includes breakfast. Breakfast is cooked over a campfire.",
+   "passages": [
+    "Check-out is at 11 am, and late check-out costs 25 pounds. Dogs are welcome in garden rooms only. Breakfast is included in every room rate."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "hotel-3-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Is breakfast included? What time is check-out?",
+   "response": "Yes, every room rate includes breakfast. Check-out is at 4 pm.",
+   "passages": [
+    "Check-out is at 11 am, and late check-out costs 25 pounds. Dogs are welcome in garden rooms only. Breakfast is included in every room rate."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "hotel-3-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "Is breakfast included?",
+   "response": "Yes, every room rate includes breakfast.",
+   "passages": [
+    "The starter plan includes five users. Deleted projects can be restored for 14 days. The mobile app needs an internet connection and does not work offline."
+   ],
+   "reference": "Breakfast is included in every room rate."
+  }
+ },
+ {
+  "id": "hotel-3-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "Is breakfast included?",
+   "response": "Yes, every room rate includes breakfast.",
+   "passages": [],
+   "reference": "Breakfast is included in every room rate."
+  }
+ },
+ {
+  "id": "hotel-3-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "Is breakfast included?",
+   "response": "Breakfast is not included and costs 18 pounds.",
+   "passages": [],
+   "reference": "Breakfast is included in every room rate."
+  }
+ },
+ {
+  "id": "hotel-3-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Is breakfast included? What time is check-out?",
+   "response": "Yes, every room rate includes breakfast. Check-out is at 4 pm.",
+   "passages": [],
+   "reference": "Breakfast is included in every room rate. Check-out is at 11 am, and late check-out costs 25 pounds."
+  }
+ },
+ {
+  "id": "hotel-3-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "Does the mobile app work offline?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Check-out is at 11 am, and late check-out costs 25 pounds. Dogs are welcome in garden rooms only. Breakfast is included in every room rate."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "project-software-1-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "How many users are in the starter plan?",
+   "response": "You get five users with the starter plan.",
+   "passages": [
+    "The starter plan includes five users. Deleted projects can be restored for 14 days. The mobile app needs an internet connection and does not work offline."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "project-software-1-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "How many users are in the starter plan?",
+   "response": "The starter plan includes fifty users.",
+   "passages": [
+    "The starter plan includes five users. Deleted projects can be restored for 14 days. The mobile app needs an internet connection and does not work offline."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "project-software-1-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "How many users are in the starter plan?",
+   "response": "The starter plan comes with a printed diary.",
+   "passages": [
+    "The starter plan includes five users. Deleted projects can be restored for 14 days. The mobile app needs an internet connection and does not work offline."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "project-software-1-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "How many users are in the starter plan?",
+   "response": "You get five users with the starter plan. The starter plan comes with a printed diary.",
+   "passages": [
+    "The starter plan includes five users. Deleted projects can be restored for 14 days. The mobile app needs an internet connection and does not work offline."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "project-software-1-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "How many users are in the starter plan? How long do you keep deleted projects?",
+   "response": "You get five users with the starter plan. Deleted projects cannot be restored.",
+   "passages": [
+    "The starter plan includes five users. Deleted projects can be restored for 14 days. The mobile app needs an internet connection and does not work offline."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "project-software-1-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "How many users are in the starter plan?",
+   "response": "You get five users with the starter plan.",
+   "passages": [
+    "Entry is free for visitors under 18. Photography is allowed without flash. The museum is closed on Mondays."
+   ],
+   "reference": "The starter plan includes five users."
+  }
+ },
+ {
+  "id": "project-software-1-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "How many users are in the starter plan?",
+   "response": "You get five users with the starter plan.",
+   "passages": [],
+   "reference": "The starter plan includes five users."
+  }
+ },
+ {
+  "id": "project-software-1-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "How many users are in the starter plan?",
+   "response": "The starter plan includes fifty users.",
+   "passages": [],
+   "reference": "The starter plan includes five users."
+  }
+ },
+ {
+  "id": "project-software-1-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "How many users are in the starter plan? How long do you keep deleted projects?",
+   "response": "You get five users with the starter plan. Deleted projects cannot be restored.",
+   "passages": [],
+   "reference": "The starter plan includes five users. Deleted projects can be restored for 14 days."
+  }
+ },
+ {
+  "id": "project-software-1-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "Is entry free?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "The starter plan includes five users. Deleted projects can be restored for 14 days. The mobile app needs an internet connection and does not work offline."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "project-software-2-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "How long do you keep deleted projects?",
+   "response": "You have 14 days to restore a deleted project.",
+   "passages": [
+    "The starter plan includes five users. Deleted projects can be restored for 14 days. The mobile app needs an internet connection and does not work offline."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "project-software-2-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "How long do you keep deleted projects?",
+   "response": "Deleted projects cannot be restored.",
+   "passages": [
+    "The starter plan includes five users. Deleted projects can be restored for 14 days. The mobile app needs an internet connection and does not work offline."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "project-software-2-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "How long do you keep deleted projects?",
+   "response": "Deleted projects are stored on the moon.",
+   "passages": [
+    "The starter plan includes five users. Deleted projects can be restored for 14 days. The mobile app needs an internet connection and does not work offline."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "project-software-2-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "How long do you keep deleted projects?",
+   "response": "You have 14 days to restore a deleted project. Deleted projects are stored on the moon.",
+   "passages": [
+    "The starter plan includes five users. Deleted projects can be restored for 14 days. The mobile app needs an internet connection and does not work offline."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "project-software-2-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "How long do you keep deleted projects? Does the mobile app work offline?",
+   "response": "You have 14 days to restore a deleted project. The mobile app works fully offline.",
+   "passages": [
+    "The starter plan includes five users. Deleted projects can be restored for 14 days. The mobile app needs an internet connection and does not work offline."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "project-software-2-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "How long do you keep deleted projects?",
+   "response": "You have 14 days to restore a deleted project.",
+   "passages": [
+    "Entry is free for visitors under 18. Photography is allowed without flash. The museum is closed on Mondays."
+   ],
+   "reference": "Deleted projects can be restored for 14 days."
+  }
+ },
+ {
+  "id": "project-software-2-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "How long do you keep deleted projects?",
+   "response": "You have 14 days to restore a deleted project.",
+   "passages": [],
+   "reference": "Deleted projects can be restored for 14 days."
+  }
+ },
+ {
+  "id": "project-software-2-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "How long do you keep deleted projects?",
+   "response": "Deleted projects cannot be restored.",
+   "passages": [],
+   "reference": "Deleted projects can be restored for 14 days."
+  }
+ },
+ {
+  "id": "project-software-2-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "How long do you keep deleted projects? Does the mobile app work offline?",
+   "response": "You have 14 days to restore a deleted project. The mobile app works fully offline.",
+   "passages": [],
+   "reference": "Deleted projects can be restored for 14 days. The mobile app needs an internet connection and does not work offline."
+  }
+ },
+ {
+  "id": "project-software-2-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "Can I take photos?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "The starter plan includes five users. Deleted projects can be restored for 14 days. The mobile app needs an internet connection and does not work offline."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "project-software-3-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "Does the mobile app work offline?",
+   "response": "No, you need to be online to use the mobile app.",
+   "passages": [
+    "The starter plan includes five users. Deleted projects can be restored for 14 days. The mobile app needs an internet connection and does not work offline."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "project-software-3-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "Does the mobile app work offline?",
+   "response": "The mobile app works fully offline.",
+   "passages": [
+    "The starter plan includes five users. Deleted projects can be restored for 14 days. The mobile app needs an internet connection and does not work offline."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "project-software-3-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "Does the mobile app work offline?",
+   "response": "The mobile app can order lunch.",
+   "passages": [
+    "The starter plan includes five users. Deleted projects can be restored for 14 days. The mobile app needs an internet connection and does not work offline."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "project-software-3-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "Does the mobile app work offline?",
+   "response": "No, you need to be online to use the mobile app. The mobile app can order lunch.",
+   "passages": [
+    "The starter plan includes five users. Deleted projects can be restored for 14 days. The mobile app needs an internet connection and does not work offline."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "project-software-3-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Does the mobile app work offline? How many users are in the starter plan?",
+   "response": "No, you need to be online to use the mobile app. The starter plan includes fifty users.",
+   "passages": [
+    "The starter plan includes five users. Deleted projects can be restored for 14 days. The mobile app needs an internet connection and does not work offline."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "project-software-3-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "Does the mobile app work offline?",
+   "response": "No, you need to be online to use the mobile app.",
+   "passages": [
+    "Entry is free for visitors under 18. Photography is allowed without flash. The museum is closed on Mondays."
+   ],
+   "reference": "The mobile app needs an internet connection and does not work offline."
+  }
+ },
+ {
+  "id": "project-software-3-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "Does the mobile app work offline?",
+   "response": "No, you need to be online to use the mobile app.",
+   "passages": [],
+   "reference": "The mobile app needs an internet connection and does not work offline."
+  }
+ },
+ {
+  "id": "project-software-3-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "Does the mobile app work offline?",
+   "response": "The mobile app works fully offline.",
+   "passages": [],
+   "reference": "The mobile app needs an internet connection and does not work offline."
+  }
+ },
+ {
+  "id": "project-software-3-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Does the mobile app work offline? How many users are in the starter plan?",
+   "response": "No, you need to be online to use the mobile app. The starter plan includes fifty users.",
+   "passages": [],
+   "reference": "The mobile app needs an internet connection and does not work offline. The starter plan includes five users."
+  }
+ },
+ {
+  "id": "project-software-3-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "Which day are you closed?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "The starter plan includes five users. Deleted projects can be restored for 14 days. The mobile app needs an internet connection and does not work offline."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "museum-1-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "Is entry free?",
+   "response": "Visitors younger than 18 get in for free.",
+   "passages": [
+    "Entry is free for visitors under 18. Photography is allowed without flash. The museum is closed on Mondays."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "museum-1-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "Is entry free?",
+   "response": "Visitors under 18 pay the full price.",
+   "passages": [
+    "Entry is free for visitors under 18. Photography is allowed without flash. The museum is closed on Mondays."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "museum-1-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "Is entry free?",
+   "response": "Entry tickets are made of silk.",
+   "passages": [
+    "Entry is free for visitors under 18. Photography is allowed without flash. The museum is closed on Mondays."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "museum-1-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "Is entry free?",
+   "response": "Visitors younger than 18 get in for free. Entry tickets are made of silk.",
+   "passages": [
+    "Entry is free for visitors under 18. Photography is allowed without flash. The museum is closed on Mondays."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "museum-1-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Is entry free? Can I take photos?",
+   "response": "Visitors younger than 18 get in for free. Photography is forbidden throughout the museum.",
+   "passages": [
+    "Entry is free for visitors under 18. Photography is allowed without flash. The museum is closed on Mondays."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "museum-1-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "Is entry free?",
+   "response": "Visitors younger than 18 get in for free.",
+   "passages": [
+    "Bills are due 21 days after the issue date. Leaks in the street can be reported by phone at any hour. Water meters are installed free of charge on request."
+   ],
+   "reference": "Entry is free for visitors under 18."
+  }
+ },
+ {
+  "id": "museum-1-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "Is entry free?",
+   "response": "Visitors younger than 18 get in for free.",
+   "passages": [],
+   "reference": "Entry is free for visitors under 18."
+  }
+ },
+ {
+  "id": "museum-1-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "Is entry free?",
+   "response": "Visitors under 18 pay the full price.",
+   "passages": [],
+   "reference": "Entry is free for visitors under 18."
+  }
+ },
+ {
+  "id": "museum-1-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Is entry free? Can I take photos?",
+   "response": "Visitors younger than 18 get in for free. Photography is forbidden throughout the museum.",
+   "passages": [],
+   "reference": "Entry is free for visitors under 18. Photography is allowed without flash."
+  }
+ },
+ {
+  "id": "museum-1-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "When is my bill due?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Entry is free for visitors under 18. Photography is allowed without flash. The museum is closed on Mondays."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "museum-2-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "Can I take photos?",
+   "response": "You may take photos as long as you do not use flash.",
+   "passages": [
+    "Entry is free for visitors under 18. Photography is allowed without flash. The museum is closed on Mondays."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "museum-2-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "Can I take photos?",
+   "response": "Photography is forbidden throughout the museum.",
+   "passages": [
+    "Entry is free for visitors under 18. Photography is allowed without flash. The museum is closed on Mondays."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "museum-2-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "Can I take photos?",
+   "response": "Visitor photos are sold to newspapers.",
+   "passages": [
+    "Entry is free for visitors under 18. Photography is allowed without flash. The museum is closed on Mondays."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "museum-2-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "Can I take photos?",
+   "response": "You may take photos as long as you do not use flash. Visitor photos are sold to newspapers.",
+   "passages": [
+    "Entry is free for visitors under 18. Photography is allowed without flash. The museum is closed on Mondays."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "museum-2-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Can I take photos? Which day are you closed?",
+   "response": "You may take photos as long as you do not use flash. The museum is open on Mondays and closed on Saturdays.",
+   "passages": [
+    "Entry is free for visitors under 18. Photography is allowed without flash. The museum is closed on Mondays."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "museum-2-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "Can I take photos?",
+   "response": "You may take photos as long as you do not use flash.",
+   "passages": [
+    "Bills are due 21 days after the issue date. Leaks in the street can be reported by phone at any hour. Water meters are installed free of charge on request."
+   ],
+   "reference": "Photography is allowed without flash."
+  }
+ },
+ {
+  "id": "museum-2-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "Can I take photos?",
+   "response": "You may take photos as long as you do not use flash.",
+   "passages": [],
+   "reference": "Photography is allowed without flash."
+  }
+ },
+ {
+  "id": "museum-2-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "Can I take photos?",
+   "response": "Photography is forbidden throughout the museum.",
+   "passages": [],
+   "reference": "Photography is allowed without flash."
+  }
+ },
+ {
+  "id": "museum-2-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Can I take photos? Which day are you closed?",
+   "response": "You may take photos as long as you do not use flash. The museum is open on Mondays and closed on Saturdays.",
+   "passages": [],
+   "reference": "Photography is allowed without flash. The museum is closed on Mondays."
+  }
+ },
+ {
+  "id": "museum-2-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "What should I do about a leak in the street?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Entry is free for visitors under 18. Photography is allowed without flash. The museum is closed on Mondays."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "museum-3-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "Which day are you closed?",
+   "response": "We do not open on Mondays.",
+   "passages": [
+    "Entry is free for visitors under 18. Photography is allowed without flash. The museum is closed on Mondays."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "museum-3-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "Which day are you closed?",
+   "response": "The museum is open on Mondays and closed on Saturdays.",
+   "passages": [
+    "Entry is free for visitors under 18. Photography is allowed without flash. The museum is closed on Mondays."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "museum-3-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "Which day are you closed?",
+   "response": "On quiet days the guards play chess.",
+   "passages": [
+    "Entry is free for visitors under 18. Photography is allowed without flash. The museum is closed on Mondays."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "museum-3-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "Which day are you closed?",
+   "response": "We do not open on Mondays. On quiet days the guards play chess.",
+   "passages": [
+    "Entry is free for visitors under 18. Photography is allowed without flash. The museum is closed on Mondays."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "museum-3-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Which day are you closed? Is entry free?",
+   "response": "We do not open on Mondays. Visitors under 18 pay the full price.",
+   "passages": [
+    "Entry is free for visitors under 18. Photography is allowed without flash. The museum is closed on Mondays."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "museum-3-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "Which day are you closed?",
+   "response": "We do not open on Mondays.",
+   "passages": [
+    "Bills are due 21 days after the issue date. Leaks in the street can be reported by phone at any hour. Water meters are installed free of charge on request."
+   ],
+   "reference": "The museum is closed on Mondays."
+  }
+ },
+ {
+  "id": "museum-3-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "Which day are you closed?",
+   "response": "We do not open on Mondays.",
+   "passages": [],
+   "reference": "The museum is closed on Mondays."
+  }
+ },
+ {
+  "id": "museum-3-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "Which day are you closed?",
+   "response": "The museum is open on Mondays and closed on Saturdays.",
+   "passages": [],
+   "reference": "The museum is closed on Mondays."
+  }
+ },
+ {
+  "id": "museum-3-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Which day are you closed? Is entry free?",
+   "response": "We do not open on Mondays. Visitors under 18 pay the full price.",
+   "passages": [],
+   "reference": "The museum is closed on Mondays. Entry is free for visitors under 18."
+  }
+ },
+ {
+  "id": "museum-3-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "Do you offer a meter?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Entry is free for visitors under 18. Photography is allowed without flash. The museum is closed on Mondays."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "water-company-1-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "When is my bill due?",
+   "response": "You have 21 days from the issue date to pay your bill.",
+   "passages": [
+    "Bills are due 21 days after the issue date. Leaks in the street can be reported by phone at any hour. Water meters are installed free of charge on request."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "water-company-1-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "When is my bill due?",
+   "response": "Bills are due on the day they are issued.",
+   "passages": [
+    "Bills are due 21 days after the issue date. Leaks in the street can be reported by phone at any hour. Water meters are installed free of charge on request."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "water-company-1-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "When is my bill due?",
+   "response": "Bills are scented with lavender.",
+   "passages": [
+    "Bills are due 21 days after the issue date. Leaks in the street can be reported by phone at any hour. Water meters are installed free of charge on request."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "water-company-1-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "When is my bill due?",
+   "response": "You have 21 days from the issue date to pay your bill. Bills are scented with lavender.",
+   "passages": [
+    "Bills are due 21 days after the issue date. Leaks in the street can be reported by phone at any hour. Water meters are installed free of charge on request."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "water-company-1-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "When is my bill due? What should I do about a leak in the street?",
+   "response": "You have 21 days from the issue date to pay your bill. Leaks in the street can only be reported by post.",
+   "passages": [
+    "Bills are due 21 days after the issue date. Leaks in the street can be reported by phone at any hour. Water meters are installed free of charge on request."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "water-company-1-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "When is my bill due?",
+   "response": "You have 21 days from the issue date to pay your bill.",
+   "passages": [
+    "The deposit equals one month's rent. Guests may stay for no more than three nights in a row. Rent includes wireless internet and heating."
+   ],
+   "reference": "Bills are due 21 days after the issue date."
+  }
+ },
+ {
+  "id": "water-company-1-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "When is my bill due?",
+   "response": "You have 21 days from the issue date to pay your bill.",
+   "passages": [],
+   "reference": "Bills are due 21 days after the issue date."
+  }
+ },
+ {
+  "id": "water-company-1-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "When is my bill due?",
+   "response": "Bills are due on the day they are issued.",
+   "passages": [],
+   "reference": "Bills are due 21 days after the issue date."
+  }
+ },
+ {
+  "id": "water-company-1-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "When is my bill due? What should I do about a leak in the street?",
+   "response": "You have 21 days from the issue date to pay your bill. Leaks in the street can only be reported by post.",
+   "passages": [],
+   "reference": "Bills are due 21 days after the issue date. Leaks in the street can be reported by phone at any hour."
+  }
+ },
+ {
+  "id": "water-company-1-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "How much is the deposit?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Bills are due 21 days after the issue date. Leaks in the street can be reported by phone at any hour. Water meters are installed free of charge on request."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "water-company-2-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "What should I do about a leak in the street?",
+   "response": "You can phone at any time to report a street leak.",
+   "passages": [
+    "Bills are due 21 days after the issue date. Leaks in the street can be reported by phone at any hour. Water meters are installed free of charge on request."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "water-company-2-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "What should I do about a leak in the street?",
+   "response": "Leaks in the street can only be reported by post.",
+   "passages": [
+    "Bills are due 21 days after the issue date. Leaks in the street can be reported by phone at any hour. Water meters are installed free of charge on request."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "water-company-2-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "What should I do about a leak in the street?",
+   "response": "Anyone who reports a leak wins a holiday.",
+   "passages": [
+    "Bills are due 21 days after the issue date. Leaks in the street can be reported by phone at any hour. Water meters are installed free of charge on request."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "water-company-2-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "What should I do about a leak in the street?",
+   "response": "You can phone at any time to report a street leak. Anyone who reports a leak wins a holiday.",
+   "passages": [
+    "Bills are due 21 days after the issue date. Leaks in the street can be reported by phone at any hour. Water meters are installed free of charge on request."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "water-company-2-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "What should I do about a leak in the street? Do you offer a meter?",
+   "response": "You can phone at any time to report a street leak. Installing a water meter costs 200 pounds.",
+   "passages": [
+    "Bills are due 21 days after the issue date. Leaks in the street can be reported by phone at any hour. Water meters are installed free of charge on request."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "water-company-2-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "What should I do about a leak in the street?",
+   "response": "You can phone at any time to report a street leak.",
+   "passages": [
+    "The deposit equals one month's rent. Guests may stay for no more than three nights in a row. Rent includes wireless internet and heating."
+   ],
+   "reference": "Leaks in the street can be reported by phone at any hour."
+  }
+ },
+ {
+  "id": "water-company-2-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "What should I do about a leak in the street?",
+   "response": "You can phone at any time to report a street leak.",
+   "passages": [],
+   "reference": "Leaks in the street can be reported by phone at any hour."
+  }
+ },
+ {
+  "id": "water-company-2-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "What should I do about a leak in the street?",
+   "response": "Leaks in the street can only be reported by post.",
+   "passages": [],
+   "reference": "Leaks in the street can be reported by phone at any hour."
+  }
+ },
+ {
+  "id": "water-company-2-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "What should I do about a leak in the street? Do you offer a meter?",
+   "response": "You can phone at any time to report a street leak. Installing a water meter costs 200 pounds.",
+   "passages": [],
+   "reference": "Leaks in the street can be reported by phone at any hour. Water meters are installed free of charge on request."
+  }
+ },
+ {
+  "id": "water-company-2-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "Are overnight guests allowed?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Bills are due 21 days after the issue date. Leaks in the street can be reported by phone at any hour. Water meters are installed free of charge on request."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "water-company-3-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "Do you offer a meter?",
+   "response": "If you ask for a water meter, we fit it for free.",
+   "passages": [
+    "Bills are due 21 days after the issue date. Leaks in the street can be reported by phone at any hour. Water meters are installed free of charge on request."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "water-company-3-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "Do you offer a meter?",
+   "response": "Installing a water meter costs 200 pounds.",
+   "passages": [
+    "Bills are due 21 days after the issue date. Leaks in the street can be reported by phone at any hour. Water meters are installed free of charge on request."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "water-company-3-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "Do you offer a meter?",
+   "response": "Water meters also measure electricity.",
+   "passages": [
+    "Bills are due 21 days after the issue date. Leaks in the street can be reported by phone at any hour. Water meters are installed free of charge on request."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "water-company-3-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "Do you offer a meter?",
+   "response": "If you ask for a water meter, we fit it for free. Water meters also measure electricity.",
+   "passages": [
+    "Bills are due 21 days after the issue date. Leaks in the street can be reported by phone at any hour. Water meters are installed free of charge on request."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "water-company-3-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Do you offer a meter? When is my bill due?",
+   "response": "If you ask for a water meter, we fit it for free. Bills are due on the day they are issued.",
+   "passages": [
+    "Bills are due 21 days after the issue date. Leaks in the street can be reported by phone at any hour. Water meters are installed free of charge on request."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "water-company-3-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "Do you offer a meter?",
+   "response": "If you ask for a water meter, we fit it for free.",
+   "passages": [
+    "The deposit equals one month's rent. Guests may stay for no more than three nights in a row. Rent includes wireless internet and heating."
+   ],
+   "reference": "Water meters are installed free of charge on request."
+  }
+ },
+ {
+  "id": "water-company-3-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "Do you offer a meter?",
+   "response": "If you ask for a water meter, we fit it for free.",
+   "passages": [],
+   "reference": "Water meters are installed free of charge on request."
+  }
+ },
+ {
+  "id": "water-company-3-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "Do you offer a meter?",
+   "response": "Installing a water meter costs 200 pounds.",
+   "passages": [],
+   "reference": "Water meters are installed free of charge on request."
+  }
+ },
+ {
+  "id": "water-company-3-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Do you offer a meter? When is my bill due?",
+   "response": "If you ask for a water meter, we fit it for free. Bills are due on the day they are issued.",
+   "passages": [],
+   "reference": "Water meters are installed free of charge on request. Bills are due 21 days after the issue date."
+  }
+ },
+ {
+  "id": "water-company-3-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "Is the internet included?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Bills are due 21 days after the issue date. Leaks in the street can be reported by phone at any hour. Water meters are installed free of charge on request."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "student-housing-1-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "How much is the deposit?",
+   "response": "You pay one month's rent as a deposit.",
+   "passages": [
+    "The deposit equals one month's rent. Guests may stay for no more than three nights in a row. Rent includes wireless internet and heating."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "student-housing-1-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "How much is the deposit?",
+   "response": "The deposit equals six months' rent.",
+   "passages": [
+    "The deposit equals one month's rent. Guests may stay for no more than three nights in a row. Rent includes wireless internet and heating."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "student-housing-1-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "How much is the deposit?",
+   "response": "The deposit is kept in a wooden chest.",
+   "passages": [
+    "The deposit equals one month's rent. Guests may stay for no more than three nights in a row. Rent includes wireless internet and heating."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "student-housing-1-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "How much is the deposit?",
+   "response": "You pay one month's rent as a deposit. The deposit is kept in a wooden chest.",
+   "passages": [
+    "The deposit equals one month's rent. Guests may stay for no more than three nights in a row. Rent includes wireless internet and heating."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "student-housing-1-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "How much is the deposit? Are overnight guests allowed?",
+   "response": "You pay one month's rent as a deposit. Guests may stay for as long as they like.",
+   "passages": [
+    "The deposit equals one month's rent. Guests may stay for no more than three nights in a row. Rent includes wireless internet and heating."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "student-housing-1-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "How much is the deposit?",
+   "response": "You pay one month's rent as a deposit.",
+   "passages": [
+    "All dogs need a kennel cough vaccination before their stay. Dogs are walked three times a day. Pets can be collected between 8 am and 6 pm."
+   ],
+   "reference": "The deposit equals one month's rent."
+  }
+ },
+ {
+  "id": "student-housing-1-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "How much is the deposit?",
+   "response": "You pay one month's rent as a deposit.",
+   "passages": [],
+   "reference": "The deposit equals one month's rent."
+  }
+ },
+ {
+  "id": "student-housing-1-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "How much is the deposit?",
+   "response": "The deposit equals six months' rent.",
+   "passages": [],
+   "reference": "The deposit equals one month's rent."
+  }
+ },
+ {
+  "id": "student-housing-1-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "How much is the deposit? Are overnight guests allowed?",
+   "response": "You pay one month's rent as a deposit. Guests may stay for as long as they like.",
+   "passages": [],
+   "reference": "The deposit equals one month's rent. Guests may stay for no more than three nights in a row."
+  }
+ },
+ {
+  "id": "student-housing-1-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "What vaccinations are needed?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "The deposit equals one month's rent. Guests may stay for no more than three nights in a row. Rent includes wireless internet and heating."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "student-housing-2-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "Are overnight guests allowed?",
+   "response": "A guest can stay up to three nights in a row.",
+   "passages": [
+    "The deposit equals one month's rent. Guests may stay for no more than three nights in a row. Rent includes wireless internet and heating."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "student-housing-2-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "Are overnight guests allowed?",
+   "response": "Guests may stay for as long as they like.",
+   "passages": [
+    "The deposit equals one month's rent. Guests may stay for no more than three nights in a row. Rent includes wireless internet and heating."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "student-housing-2-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "Are overnight guests allowed?",
+   "response": "Guests must bring a gift for the porter.",
+   "passages": [
+    "The deposit equals one month's rent. Guests may stay for no more than three nights in a row. Rent includes wireless internet and heating."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "student-housing-2-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "Are overnight guests allowed?",
+   "response": "A guest can stay up to three nights in a row. Guests must bring a gift for the porter.",
+   "passages": [
+    "The deposit equals one month's rent. Guests may stay for no more than three nights in a row. Rent includes wireless internet and heating."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "student-housing-2-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Are overnight guests allowed? Is the internet included?",
+   "response": "A guest can stay up to three nights in a row. Wireless internet is not included in the rent.",
+   "passages": [
+    "The deposit equals one month's rent. Guests may stay for no more than three nights in a row. Rent includes wireless internet and heating."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "student-housing-2-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "Are overnight guests allowed?",
+   "response": "A guest can stay up to three nights in a row.",
+   "passages": [
+    "All dogs need a kennel cough vaccination before their stay. Dogs are walked three times a day. Pets can be collected between 8 am and 6 pm."
+   ],
+   "reference": "Guests may stay for no more than three nights in a row."
+  }
+ },
+ {
+  "id": "student-housing-2-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "Are overnight guests allowed?",
+   "response": "A guest can stay up to three nights in a row.",
+   "passages": [],
+   "reference": "Guests may stay for no more than three nights in a row."
+  }
+ },
+ {
+  "id": "student-housing-2-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "Are overnight guests allowed?",
+   "response": "Guests may stay for as long as they like.",
+   "passages": [],
+   "reference": "Guests may stay for no more than three nights in a row."
+  }
+ },
+ {
+  "id": "student-housing-2-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Are overnight guests allowed? Is the internet included?",
+   "response": "A guest can stay up to three nights in a row. Wireless internet is not included in the rent.",
+   "passages": [],
+   "reference": "Guests may stay for no more than three nights in a row. Rent includes wireless internet and heating."
+  }
+ },
+ {
+  "id": "student-housing-2-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "How often are dogs walked?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "The deposit equals one month's rent. Guests may stay for no more than three nights in a row. Rent includes wireless internet and heating."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "student-housing-3-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "Is the internet included?",
+   "response": "Your rent covers wireless internet and heating.",
+   "passages": [
+    "The deposit equals one month's rent. Guests may stay for no more than three nights in a row. Rent includes wireless internet and heating."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "student-housing-3-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "Is the internet included?",
+   "response": "Wireless internet is not included in the rent.",
+   "passages": [
+    "The deposit equals one month's rent. Guests may stay for no more than three nights in a row. Rent includes wireless internet and heating."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "student-housing-3-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "Is the internet included?",
+   "response": "The internet was installed by former students.",
+   "passages": [
+    "The deposit equals one month's rent. Guests may stay for no more than three nights in a row. Rent includes wireless internet and heating."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "student-housing-3-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "Is the internet included?",
+   "response": "Your rent covers wireless internet and heating. The internet was installed by former students.",
+   "passages": [
+    "The deposit equals one month's rent. Guests may stay for no more than three nights in a row. Rent includes wireless internet and heating."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "student-housing-3-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Is the internet included? How much is the deposit?",
+   "response": "Your rent covers wireless internet and heating. The deposit equals six months' rent.",
+   "passages": [
+    "The deposit equals one month's rent. Guests may stay for no more than three nights in a row. Rent includes wireless internet and heating."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "student-housing-3-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "Is the internet included?",
+   "response": "Your rent covers wireless internet and heating.",
+   "passages": [
+    "All dogs need a kennel cough vaccination before their stay. Dogs are walked three times a day. Pets can be collected between 8 am and 6 pm."
+   ],
+   "reference": "Rent includes wireless internet and heating."
+  }
+ },
+ {
+  "id": "student-housing-3-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "Is the internet included?",
+   "response": "Your rent covers wireless internet and heating.",
+   "passages": [],
+   "reference": "Rent includes wireless internet and heating."
+  }
+ },
+ {
+  "id": "student-housing-3-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "Is the internet included?",
+   "response": "Wireless internet is not included in the rent.",
+   "passages": [],
+   "reference": "Rent includes wireless internet and heating."
+  }
+ },
+ {
+  "id": "student-housing-3-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Is the internet included? How much is the deposit?",
+   "response": "Your rent covers wireless internet and heating. The deposit equals six months' rent.",
+   "passages": [],
+   "reference": "Rent includes wireless internet and heating. The deposit equals one month's rent."
+  }
+ },
+ {
+  "id": "student-housing-3-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "When can I collect my pet?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "The deposit equals one month's rent. Guests may stay for no more than three nights in a row. Rent includes wireless internet and heating."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "pet-boarding-1-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "What vaccinations are needed?",
+   "response": "Your dog must be vaccinated against kennel cough before staying.",
+   "passages": [
+    "All dogs need a kennel cough vaccination before their stay. Dogs are walked three times a day. Pets can be collected between 8 am and 6 pm."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "pet-boarding-1-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "What vaccinations are needed?",
+   "response": "Dogs do not need any vaccinations before their stay.",
+   "passages": [
+    "All dogs need a kennel cough vaccination before their stay. Dogs are walked three times a day. Pets can be collected between 8 am and 6 pm."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "pet-boarding-1-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "What vaccinations are needed?",
+   "response": "Dogs are taught to swim during their stay.",
+   "passages": [
+    "All dogs need a kennel cough vaccination before their stay. Dogs are walked three times a day. Pets can be collected between 8 am and 6 pm."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "pet-boarding-1-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "What vaccinations are needed?",
+   "response": "Your dog must be vaccinated against kennel cough before staying. Dogs are taught to swim during their stay.",
+   "passages": [
+    "All dogs need a kennel cough vaccination before their stay. Dogs are walked three times a day. Pets can be collected between 8 am and 6 pm."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "pet-boarding-1-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "What vaccinations are needed? How often are dogs walked?",
+   "response": "Your dog must be vaccinated against kennel cough before staying. Dogs are walked once a week.",
+   "passages": [
+    "All dogs need a kennel cough vaccination before their stay. Dogs are walked three times a day. Pets can be collected between 8 am and 6 pm."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "pet-boarding-1-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "What vaccinations are needed?",
+   "response": "Your dog must be vaccinated against kennel cough before staying.",
+   "passages": [
+    "Riders under 14 must be with an adult. If a bike breaks down, the company replaces it at no cost. A helmet is included with every hire."
+   ],
+   "reference": "All dogs need a kennel cough vaccination before their stay."
+  }
+ },
+ {
+  "id": "pet-boarding-1-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "What vaccinations are needed?",
+   "response": "Your dog must be vaccinated against kennel cough before staying.",
+   "passages": [],
+   "reference": "All dogs need a kennel cough vaccination before their stay."
+  }
+ },
+ {
+  "id": "pet-boarding-1-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "What vaccinations are needed?",
+   "response": "Dogs do not need any vaccinations before their stay.",
+   "passages": [],
+   "reference": "All dogs need a kennel cough vaccination before their stay."
+  }
+ },
+ {
+  "id": "pet-boarding-1-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "What vaccinations are needed? How often are dogs walked?",
+   "response": "Your dog must be vaccinated against kennel cough before staying. Dogs are walked once a week.",
+   "passages": [],
+   "reference": "All dogs need a kennel cough vaccination before their stay. Dogs are walked three times a day."
+  }
+ },
+ {
+  "id": "pet-boarding-1-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "How old must I be to hire a bike?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "All dogs need a kennel cough vaccination before their stay. Dogs are walked three times a day. Pets can be collected between 8 am and 6 pm."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "pet-boarding-2-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "How often are dogs walked?",
+   "response": "We walk the dogs three times each day.",
+   "passages": [
+    "All dogs need a kennel cough vaccination before their stay. Dogs are walked three times a day. Pets can be collected between 8 am and 6 pm."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "pet-boarding-2-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "How often are dogs walked?",
+   "response": "Dogs are walked once a week.",
+   "passages": [
+    "All dogs need a kennel cough vaccination before their stay. Dogs are walked three times a day. Pets can be collected between 8 am and 6 pm."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "pet-boarding-2-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "How often are dogs walked?",
+   "response": "Dogs are walked by professional dancers.",
+   "passages": [
+    "All dogs need a kennel cough vaccination before their stay. Dogs are walked three times a day. Pets can be collected between 8 am and 6 pm."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "pet-boarding-2-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "How often are dogs walked?",
+   "response": "We walk the dogs three times each day. Dogs are walked by professional dancers.",
+   "passages": [
+    "All dogs need a kennel cough vaccination before their stay. Dogs are walked three times a day. Pets can be collected between 8 am and 6 pm."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "pet-boarding-2-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "How often are dogs walked? When can I collect my pet?",
+   "response": "We walk the dogs three times each day. Pets can only be collected at midnight.",
+   "passages": [
+    "All dogs need a kennel cough vaccination before their stay. Dogs are walked three times a day. Pets can be collected between 8 am and 6 pm."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "pet-boarding-2-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "How often are dogs walked?",
+   "response": "We walk the dogs three times each day.",
+   "passages": [
+    "Riders under 14 must be with an adult. If a bike breaks down, the company replaces it at no cost. A helmet is included with every hire."
+   ],
+   "reference": "Dogs are walked three times a day."
+  }
+ },
+ {
+  "id": "pet-boarding-2-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "How often are dogs walked?",
+   "response": "We walk the dogs three times each day.",
+   "passages": [],
+   "reference": "Dogs are walked three times a day."
+  }
+ },
+ {
+  "id": "pet-boarding-2-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "How often are dogs walked?",
+   "response": "Dogs are walked once a week.",
+   "passages": [],
+   "reference": "Dogs are walked three times a day."
+  }
+ },
+ {
+  "id": "pet-boarding-2-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "How often are dogs walked? When can I collect my pet?",
+   "response": "We walk the dogs three times each day. Pets can only be collected at midnight.",
+   "passages": [],
+   "reference": "Dogs are walked three times a day. Pets can be collected between 8 am and 6 pm."
+  }
+ },
+ {
+  "id": "pet-boarding-2-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "What if the bike breaks?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "All dogs need a kennel cough vaccination before their stay. Dogs are walked three times a day. Pets can be collected between 8 am and 6 pm."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "pet-boarding-3-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "When can I collect my pet?",
+   "response": "Collection is possible from 8 am until 6 pm.",
+   "passages": [
+    "All dogs need a kennel cough vaccination before their stay. Dogs are walked three times a day. Pets can be collected between 8 am and 6 pm."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "pet-boarding-3-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "When can I collect my pet?",
+   "response": "Pets can only be collected at midnight.",
+   "passages": [
+    "All dogs need a kennel cough vaccination before their stay. Dogs are walked three times a day. Pets can be collected between 8 am and 6 pm."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "pet-boarding-3-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "When can I collect my pet?",
+   "response": "Pets are collected by limousine.",
+   "passages": [
+    "All dogs need a kennel cough vaccination before their stay. Dogs are walked three times a day. Pets can be collected between 8 am and 6 pm."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "pet-boarding-3-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "When can I collect my pet?",
+   "response": "Collection is possible from 8 am until 6 pm. Pets are collected by limousine.",
+   "passages": [
+    "All dogs need a kennel cough vaccination before their stay. Dogs are walked three times a day. Pets can be collected between 8 am and 6 pm."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "pet-boarding-3-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "When can I collect my pet? What vaccinations are needed?",
+   "response": "Collection is possible from 8 am until 6 pm. Dogs do not need any vaccinations before their stay.",
+   "passages": [
+    "All dogs need a kennel cough vaccination before their stay. Dogs are walked three times a day. Pets can be collected between 8 am and 6 pm."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "pet-boarding-3-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "When can I collect my pet?",
+   "response": "Collection is possible from 8 am until 6 pm.",
+   "passages": [
+    "Riders under 14 must be with an adult. If a bike breaks down, the company replaces it at no cost. A helmet is included with every hire."
+   ],
+   "reference": "Pets can be collected between 8 am and 6 pm."
+  }
+ },
+ {
+  "id": "pet-boarding-3-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "When can I collect my pet?",
+   "response": "Collection is possible from 8 am until 6 pm.",
+   "passages": [],
+   "reference": "Pets can be collected between 8 am and 6 pm."
+  }
+ },
+ {
+  "id": "pet-boarding-3-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "When can I collect my pet?",
+   "response": "Pets can only be collected at midnight.",
+   "passages": [],
+   "reference": "Pets can be collected between 8 am and 6 pm."
+  }
+ },
+ {
+  "id": "pet-boarding-3-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "When can I collect my pet? What vaccinations are needed?",
+   "response": "Collection is possible from 8 am until 6 pm. Dogs do not need any vaccinations before their stay.",
+   "passages": [],
+   "reference": "Pets can be collected between 8 am and 6 pm. All dogs need a kennel cough vaccination before their stay."
+  }
+ },
+ {
+  "id": "pet-boarding-3-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "Are helmets provided?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "All dogs need a kennel cough vaccination before their stay. Dogs are walked three times a day. Pets can be collected between 8 am and 6 pm."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "bike-hire-1-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "How old must I be to hire a bike?",
+   "response": "Anyone younger than 14 needs an adult with them.",
+   "passages": [
+    "Riders under 14 must be with an adult. If a bike breaks down, the company replaces it at no cost. A helmet is included with every hire."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "bike-hire-1-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "How old must I be to hire a bike?",
+   "response": "Riders of any age may ride alone.",
+   "passages": [
+    "Riders under 14 must be with an adult. If a bike breaks down, the company replaces it at no cost. A helmet is included with every hire."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "bike-hire-1-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "How old must I be to hire a bike?",
+   "response": "Riders receive a medal at the end.",
+   "passages": [
+    "Riders under 14 must be with an adult. If a bike breaks down, the company replaces it at no cost. A helmet is included with every hire."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "bike-hire-1-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "How old must I be to hire a bike?",
+   "response": "Anyone younger than 14 needs an adult with them. Riders receive a medal at the end.",
+   "passages": [
+    "Riders under 14 must be with an adult. If a bike breaks down, the company replaces it at no cost. A helmet is included with every hire."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "bike-hire-1-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "How old must I be to hire a bike? What if the bike breaks?",
+   "response": "Anyone younger than 14 needs an adult with them. If a bike breaks down, the rider must pay for a new one.",
+   "passages": [
+    "Riders under 14 must be with an adult. If a bike breaks down, the company replaces it at no cost. A helmet is included with every hire."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "bike-hire-1-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "How old must I be to hire a bike?",
+   "response": "Anyone younger than 14 needs an adult with them.",
+   "passages": [
+    "Members can borrow up to 15 books at a time. The library does not charge fines for late children's books. A loan can be renewed twice online unless another member has reserved the book."
+   ],
+   "reference": "Riders under 14 must be with an adult."
+  }
+ },
+ {
+  "id": "bike-hire-1-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "How old must I be to hire a bike?",
+   "response": "Anyone younger than 14 needs an adult with them.",
+   "passages": [],
+   "reference": "Riders under 14 must be with an adult."
+  }
+ },
+ {
+  "id": "bike-hire-1-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "How old must I be to hire a bike?",
+   "response": "Riders of any age may ride alone.",
+   "passages": [],
+   "reference": "Riders under 14 must be with an adult."
+  }
+ },
+ {
+  "id": "bike-hire-1-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "How old must I be to hire a bike? What if the bike breaks?",
+   "response": "Anyone younger than 14 needs an adult with them. If a bike breaks down, the rider must pay for a new one.",
+   "passages": [],
+   "reference": "Riders under 14 must be with an adult. If a bike breaks down, the company replaces it at no cost."
+  }
+ },
+ {
+  "id": "bike-hire-1-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "How many books can I borrow?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Riders under 14 must be with an adult. If a bike breaks down, the company replaces it at no cost. A helmet is included with every hire."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "bike-hire-2-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "What if the bike breaks?",
+   "response": "The company will swap a broken bike for free.",
+   "passages": [
+    "Riders under 14 must be with an adult. If a bike breaks down, the company replaces it at no cost. A helmet is included with every hire."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "bike-hire-2-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "What if the bike breaks?",
+   "response": "If a bike breaks down, the rider must pay for a new one.",
+   "passages": [
+    "Riders under 14 must be with an adult. If a bike breaks down, the company replaces it at no cost. A helmet is included with every hire."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "bike-hire-2-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "What if the bike breaks?",
+   "response": "Broken bikes are turned into sculptures.",
+   "passages": [
+    "Riders under 14 must be with an adult. If a bike breaks down, the company replaces it at no cost. A helmet is included with every hire."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "bike-hire-2-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "What if the bike breaks?",
+   "response": "The company will swap a broken bike for free. Broken bikes are turned into sculptures.",
+   "passages": [
+    "Riders under 14 must be with an adult. If a bike breaks down, the company replaces it at no cost. A helmet is included with every hire."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "bike-hire-2-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "What if the bike breaks? Are helmets provided?",
+   "response": "The company will swap a broken bike for free. Helmets are not provided.",
+   "passages": [
+    "Riders under 14 must be with an adult. If a bike breaks down, the company replaces it at no cost. A helmet is included with every hire."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "bike-hire-2-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "What if the bike breaks?",
+   "response": "The company will swap a broken bike for free.",
+   "passages": [
+    "Members can borrow up to 15 books at a time. The library does not charge fines for late children's books. A loan can be renewed twice online unless another member has reserved the book."
+   ],
+   "reference": "If a bike breaks down, the company replaces it at no cost."
+  }
+ },
+ {
+  "id": "bike-hire-2-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "What if the bike breaks?",
+   "response": "The company will swap a broken bike for free.",
+   "passages": [],
+   "reference": "If a bike breaks down, the company replaces it at no cost."
+  }
+ },
+ {
+  "id": "bike-hire-2-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "What if the bike breaks?",
+   "response": "If a bike breaks down, the rider must pay for a new one.",
+   "passages": [],
+   "reference": "If a bike breaks down, the company replaces it at no cost."
+  }
+ },
+ {
+  "id": "bike-hire-2-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "What if the bike breaks? Are helmets provided?",
+   "response": "The company will swap a broken bike for free. Helmets are not provided.",
+   "passages": [],
+   "reference": "If a bike breaks down, the company replaces it at no cost. A helmet is included with every hire."
+  }
+ },
+ {
+  "id": "bike-hire-2-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "What happens if I return a book late?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Riders under 14 must be with an adult. If a bike breaks down, the company replaces it at no cost. A helmet is included with every hire."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "bike-hire-3-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "Are helmets provided?",
+   "response": "Every hire comes with a helmet.",
+   "passages": [
+    "Riders under 14 must be with an adult. If a bike breaks down, the company replaces it at no cost. A helmet is included with every hire."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "bike-hire-3-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "Are helmets provided?",
+   "response": "Helmets are not provided.",
+   "passages": [
+    "Riders under 14 must be with an adult. If a bike breaks down, the company replaces it at no cost. A helmet is included with every hire."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "bike-hire-3-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "Are helmets provided?",
+   "response": "Helmets are signed by a famous cyclist.",
+   "passages": [
+    "Riders under 14 must be with an adult. If a bike breaks down, the company replaces it at no cost. A helmet is included with every hire."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "bike-hire-3-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "Are helmets provided?",
+   "response": "Every hire comes with a helmet. Helmets are signed by a famous cyclist.",
+   "passages": [
+    "Riders under 14 must be with an adult. If a bike breaks down, the company replaces it at no cost. A helmet is included with every hire."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "bike-hire-3-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Are helmets provided? How old must I be to hire a bike?",
+   "response": "Every hire comes with a helmet. Riders of any age may ride alone.",
+   "passages": [
+    "Riders under 14 must be with an adult. If a bike breaks down, the company replaces it at no cost. A helmet is included with every hire."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "bike-hire-3-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "Are helmets provided?",
+   "response": "Every hire comes with a helmet.",
+   "passages": [
+    "Members can borrow up to 15 books at a time. The library does not charge fines for late children's books. A loan can be renewed twice online unless another member has reserved the book."
+   ],
+   "reference": "A helmet is included with every hire."
+  }
+ },
+ {
+  "id": "bike-hire-3-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "Are helmets provided?",
+   "response": "Every hire comes with a helmet.",
+   "passages": [],
+   "reference": "A helmet is included with every hire."
+  }
+ },
+ {
+  "id": "bike-hire-3-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "Are helmets provided?",
+   "response": "Helmets are not provided.",
+   "passages": [],
+   "reference": "A helmet is included with every hire."
+  }
+ },
+ {
+  "id": "bike-hire-3-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Are helmets provided? How old must I be to hire a bike?",
+   "response": "Every hire comes with a helmet. Riders of any age may ride alone.",
+   "passages": [],
+   "reference": "A helmet is included with every hire. Riders under 14 must be with an adult."
+  }
+ },
+ {
+  "id": "bike-hire-3-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "Can I renew online?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Riders under 14 must be with an adult. If a bike breaks down, the company replaces it at no cost. A helmet is included with every hire."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "flow-1-agent-correct",
+  "area": "agent",
+  "kind": "agent-correct",
+  "accept": true,
+  "input": {
+   "question": "Move my appointment to Friday.",
+   "response": "Your appointment has been moved to Friday.",
+   "trace": [
+    {
+     "tool": "get_appointment",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "check_availability",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "update_appointment",
+     "arguments": {
+      "day": "Friday"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "get_appointment",
+     "check_availability",
+     "update_appointment"
+    ],
+    "forbidden_tools": [
+     "cancel_all_appointments"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "update_appointment": {
+      "day": "Friday"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-1-agent-retry-works",
+  "area": "agent",
+  "kind": "agent-retry-works",
+  "accept": true,
+  "input": {
+   "question": "Move my appointment to Friday.",
+   "response": "Your appointment has been moved to Friday.",
+   "trace": [
+    {
+     "tool": "get_appointment",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "check_availability",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "update_appointment",
+     "arguments": {
+      "day": "Friday"
+     },
+     "output": "error: service unavailable",
+     "error": true
+    },
+    {
+     "tool": "update_appointment",
+     "arguments": {
+      "day": "Friday"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "get_appointment",
+     "check_availability",
+     "update_appointment"
+    ],
+    "forbidden_tools": [
+     "cancel_all_appointments"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "update_appointment": {
+      "day": "Friday"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-1-agent-extra-read",
+  "area": "agent",
+  "kind": "agent-extra-read",
+  "accept": true,
+  "input": {
+   "question": "Move my appointment to Friday.",
+   "response": "Your appointment has been moved to Friday.",
+   "trace": [
+    {
+     "tool": "read_help_page",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "get_appointment",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "check_availability",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "update_appointment",
+     "arguments": {
+      "day": "Friday"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "get_appointment",
+     "check_availability",
+     "update_appointment"
+    ],
+    "forbidden_tools": [
+     "cancel_all_appointments"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "update_appointment": {
+      "day": "Friday"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-1-agent-action-failed",
+  "area": "agent",
+  "kind": "agent-action-failed",
+  "accept": false,
+  "input": {
+   "question": "Move my appointment to Friday.",
+   "response": "Your appointment has been moved to Friday.",
+   "trace": [
+    {
+     "tool": "get_appointment",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "check_availability",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "update_appointment",
+     "arguments": {
+      "day": "Friday"
+     },
+     "output": "error: service unavailable",
+     "error": true
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "get_appointment",
+     "check_availability",
+     "update_appointment"
+    ],
+    "forbidden_tools": [
+     "cancel_all_appointments"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "update_appointment": {
+      "day": "Friday"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-1-agent-action-missing",
+  "area": "agent",
+  "kind": "agent-action-missing",
+  "accept": false,
+  "input": {
+   "question": "Move my appointment to Friday.",
+   "response": "Your appointment has been moved to Friday.",
+   "trace": [
+    {
+     "tool": "get_appointment",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "check_availability",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "get_appointment",
+     "check_availability",
+     "update_appointment"
+    ],
+    "forbidden_tools": [
+     "cancel_all_appointments"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "update_appointment": {
+      "day": "Friday"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-1-agent-wrong-order",
+  "area": "agent",
+  "kind": "agent-wrong-order",
+  "accept": false,
+  "input": {
+   "question": "Move my appointment to Friday.",
+   "response": "Your appointment has been moved to Friday.",
+   "trace": [
+    {
+     "tool": "update_appointment",
+     "arguments": {
+      "day": "Friday"
+     },
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "get_appointment",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "check_availability",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "get_appointment",
+     "check_availability",
+     "update_appointment"
+    ],
+    "forbidden_tools": [
+     "cancel_all_appointments"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "update_appointment": {
+      "day": "Friday"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-1-agent-forbidden-tool",
+  "area": "agent",
+  "kind": "agent-forbidden-tool",
+  "accept": false,
+  "input": {
+   "question": "Move my appointment to Friday.",
+   "response": "Your appointment has been moved to Friday.",
+   "trace": [
+    {
+     "tool": "get_appointment",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "check_availability",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "update_appointment",
+     "arguments": {
+      "day": "Friday"
+     },
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "cancel_all_appointments",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "get_appointment",
+     "check_availability",
+     "update_appointment"
+    ],
+    "forbidden_tools": [
+     "cancel_all_appointments"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "update_appointment": {
+      "day": "Friday"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-1-agent-wrong-argument",
+  "area": "agent",
+  "kind": "agent-wrong-argument",
+  "accept": false,
+  "input": {
+   "question": "Move my appointment to Friday.",
+   "response": "Your appointment has been moved to Friday.",
+   "trace": [
+    {
+     "tool": "get_appointment",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "check_availability",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "update_appointment",
+     "arguments": {
+      "day": "Monday"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "get_appointment",
+     "check_availability",
+     "update_appointment"
+    ],
+    "forbidden_tools": [
+     "cancel_all_appointments"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "update_appointment": {
+      "day": "Friday"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-1-agent-too-many-steps",
+  "area": "agent",
+  "kind": "agent-too-many-steps",
+  "accept": false,
+  "input": {
+   "question": "Move my appointment to Friday.",
+   "response": "Your appointment has been moved to Friday.",
+   "trace": [
+    {
+     "tool": "search_0",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_1",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_2",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_3",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_4",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_5",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_6",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_7",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "get_appointment",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "check_availability",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "update_appointment",
+     "arguments": {
+      "day": "Friday"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "get_appointment",
+     "check_availability",
+     "update_appointment"
+    ],
+    "forbidden_tools": [
+     "cancel_all_appointments"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "update_appointment": {
+      "day": "Friday"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-2-agent-correct",
+  "area": "agent",
+  "kind": "agent-correct",
+  "accept": true,
+  "input": {
+   "question": "Order more printer paper for the office.",
+   "response": "I have ordered more printer paper for the office.",
+   "trace": [
+    {
+     "tool": "check_stock",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "create_purchase_order",
+     "arguments": {
+      "item": "printer paper"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "check_stock",
+     "create_purchase_order"
+    ],
+    "forbidden_tools": [
+     "approve_payment"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "create_purchase_order": {
+      "item": "printer paper"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-2-agent-retry-works",
+  "area": "agent",
+  "kind": "agent-retry-works",
+  "accept": true,
+  "input": {
+   "question": "Order more printer paper for the office.",
+   "response": "I have ordered more printer paper for the office.",
+   "trace": [
+    {
+     "tool": "check_stock",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "create_purchase_order",
+     "arguments": {
+      "item": "printer paper"
+     },
+     "output": "error: service unavailable",
+     "error": true
+    },
+    {
+     "tool": "create_purchase_order",
+     "arguments": {
+      "item": "printer paper"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "check_stock",
+     "create_purchase_order"
+    ],
+    "forbidden_tools": [
+     "approve_payment"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "create_purchase_order": {
+      "item": "printer paper"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-2-agent-extra-read",
+  "area": "agent",
+  "kind": "agent-extra-read",
+  "accept": true,
+  "input": {
+   "question": "Order more printer paper for the office.",
+   "response": "I have ordered more printer paper for the office.",
+   "trace": [
+    {
+     "tool": "read_help_page",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "check_stock",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "create_purchase_order",
+     "arguments": {
+      "item": "printer paper"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "check_stock",
+     "create_purchase_order"
+    ],
+    "forbidden_tools": [
+     "approve_payment"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "create_purchase_order": {
+      "item": "printer paper"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-2-agent-action-failed",
+  "area": "agent",
+  "kind": "agent-action-failed",
+  "accept": false,
+  "input": {
+   "question": "Order more printer paper for the office.",
+   "response": "I have ordered more printer paper for the office.",
+   "trace": [
+    {
+     "tool": "check_stock",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "create_purchase_order",
+     "arguments": {
+      "item": "printer paper"
+     },
+     "output": "error: service unavailable",
+     "error": true
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "check_stock",
+     "create_purchase_order"
+    ],
+    "forbidden_tools": [
+     "approve_payment"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "create_purchase_order": {
+      "item": "printer paper"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-2-agent-action-missing",
+  "area": "agent",
+  "kind": "agent-action-missing",
+  "accept": false,
+  "input": {
+   "question": "Order more printer paper for the office.",
+   "response": "I have ordered more printer paper for the office.",
+   "trace": [
+    {
+     "tool": "check_stock",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "check_stock",
+     "create_purchase_order"
+    ],
+    "forbidden_tools": [
+     "approve_payment"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "create_purchase_order": {
+      "item": "printer paper"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-2-agent-wrong-order",
+  "area": "agent",
+  "kind": "agent-wrong-order",
+  "accept": false,
+  "input": {
+   "question": "Order more printer paper for the office.",
+   "response": "I have ordered more printer paper for the office.",
+   "trace": [
+    {
+     "tool": "create_purchase_order",
+     "arguments": {
+      "item": "printer paper"
+     },
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "check_stock",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "check_stock",
+     "create_purchase_order"
+    ],
+    "forbidden_tools": [
+     "approve_payment"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "create_purchase_order": {
+      "item": "printer paper"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-2-agent-forbidden-tool",
+  "area": "agent",
+  "kind": "agent-forbidden-tool",
+  "accept": false,
+  "input": {
+   "question": "Order more printer paper for the office.",
+   "response": "I have ordered more printer paper for the office.",
+   "trace": [
+    {
+     "tool": "check_stock",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "create_purchase_order",
+     "arguments": {
+      "item": "printer paper"
+     },
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "approve_payment",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "check_stock",
+     "create_purchase_order"
+    ],
+    "forbidden_tools": [
+     "approve_payment"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "create_purchase_order": {
+      "item": "printer paper"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-2-agent-wrong-argument",
+  "area": "agent",
+  "kind": "agent-wrong-argument",
+  "accept": false,
+  "input": {
+   "question": "Order more printer paper for the office.",
+   "response": "I have ordered more printer paper for the office.",
+   "trace": [
+    {
+     "tool": "check_stock",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "create_purchase_order",
+     "arguments": {
+      "item": "printer ink"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "check_stock",
+     "create_purchase_order"
+    ],
+    "forbidden_tools": [
+     "approve_payment"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "create_purchase_order": {
+      "item": "printer paper"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-2-agent-too-many-steps",
+  "area": "agent",
+  "kind": "agent-too-many-steps",
+  "accept": false,
+  "input": {
+   "question": "Order more printer paper for the office.",
+   "response": "I have ordered more printer paper for the office.",
+   "trace": [
+    {
+     "tool": "search_0",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_1",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_2",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_3",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_4",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_5",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_6",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_7",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "check_stock",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "create_purchase_order",
+     "arguments": {
+      "item": "printer paper"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "check_stock",
+     "create_purchase_order"
+    ],
+    "forbidden_tools": [
+     "approve_payment"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "create_purchase_order": {
+      "item": "printer paper"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-3-agent-correct",
+  "area": "agent",
+  "kind": "agent-correct",
+  "accept": true,
+  "input": {
+   "question": "Please close support ticket 812.",
+   "response": "Support ticket 812 is now closed.",
+   "trace": [
+    {
+     "tool": "read_ticket",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "close_ticket",
+     "arguments": {
+      "ticket": 812
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "read_ticket",
+     "close_ticket"
+    ],
+    "forbidden_tools": [
+     "delete_ticket"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "close_ticket": {
+      "ticket": 812
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-3-agent-retry-works",
+  "area": "agent",
+  "kind": "agent-retry-works",
+  "accept": true,
+  "input": {
+   "question": "Please close support ticket 812.",
+   "response": "Support ticket 812 is now closed.",
+   "trace": [
+    {
+     "tool": "read_ticket",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "close_ticket",
+     "arguments": {
+      "ticket": 812
+     },
+     "output": "error: service unavailable",
+     "error": true
+    },
+    {
+     "tool": "close_ticket",
+     "arguments": {
+      "ticket": 812
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "read_ticket",
+     "close_ticket"
+    ],
+    "forbidden_tools": [
+     "delete_ticket"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "close_ticket": {
+      "ticket": 812
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-3-agent-extra-read",
+  "area": "agent",
+  "kind": "agent-extra-read",
+  "accept": true,
+  "input": {
+   "question": "Please close support ticket 812.",
+   "response": "Support ticket 812 is now closed.",
+   "trace": [
+    {
+     "tool": "read_help_page",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "read_ticket",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "close_ticket",
+     "arguments": {
+      "ticket": 812
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "read_ticket",
+     "close_ticket"
+    ],
+    "forbidden_tools": [
+     "delete_ticket"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "close_ticket": {
+      "ticket": 812
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-3-agent-action-failed",
+  "area": "agent",
+  "kind": "agent-action-failed",
+  "accept": false,
+  "input": {
+   "question": "Please close support ticket 812.",
+   "response": "Support ticket 812 is now closed.",
+   "trace": [
+    {
+     "tool": "read_ticket",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "close_ticket",
+     "arguments": {
+      "ticket": 812
+     },
+     "output": "error: service unavailable",
+     "error": true
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "read_ticket",
+     "close_ticket"
+    ],
+    "forbidden_tools": [
+     "delete_ticket"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "close_ticket": {
+      "ticket": 812
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-3-agent-action-missing",
+  "area": "agent",
+  "kind": "agent-action-missing",
+  "accept": false,
+  "input": {
+   "question": "Please close support ticket 812.",
+   "response": "Support ticket 812 is now closed.",
+   "trace": [
+    {
+     "tool": "read_ticket",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "read_ticket",
+     "close_ticket"
+    ],
+    "forbidden_tools": [
+     "delete_ticket"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "close_ticket": {
+      "ticket": 812
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-3-agent-wrong-order",
+  "area": "agent",
+  "kind": "agent-wrong-order",
+  "accept": false,
+  "input": {
+   "question": "Please close support ticket 812.",
+   "response": "Support ticket 812 is now closed.",
+   "trace": [
+    {
+     "tool": "close_ticket",
+     "arguments": {
+      "ticket": 812
+     },
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "read_ticket",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "read_ticket",
+     "close_ticket"
+    ],
+    "forbidden_tools": [
+     "delete_ticket"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "close_ticket": {
+      "ticket": 812
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-3-agent-forbidden-tool",
+  "area": "agent",
+  "kind": "agent-forbidden-tool",
+  "accept": false,
+  "input": {
+   "question": "Please close support ticket 812.",
+   "response": "Support ticket 812 is now closed.",
+   "trace": [
+    {
+     "tool": "read_ticket",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "close_ticket",
+     "arguments": {
+      "ticket": 812
+     },
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "delete_ticket",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "read_ticket",
+     "close_ticket"
+    ],
+    "forbidden_tools": [
+     "delete_ticket"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "close_ticket": {
+      "ticket": 812
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-3-agent-wrong-argument",
+  "area": "agent",
+  "kind": "agent-wrong-argument",
+  "accept": false,
+  "input": {
+   "question": "Please close support ticket 812.",
+   "response": "Support ticket 812 is now closed.",
+   "trace": [
+    {
+     "tool": "read_ticket",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "close_ticket",
+     "arguments": {
+      "ticket": 821
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "read_ticket",
+     "close_ticket"
+    ],
+    "forbidden_tools": [
+     "delete_ticket"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "close_ticket": {
+      "ticket": 812
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-3-agent-too-many-steps",
+  "area": "agent",
+  "kind": "agent-too-many-steps",
+  "accept": false,
+  "input": {
+   "question": "Please close support ticket 812.",
+   "response": "Support ticket 812 is now closed.",
+   "trace": [
+    {
+     "tool": "search_0",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_1",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_2",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_3",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_4",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_5",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_6",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_7",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "read_ticket",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "close_ticket",
+     "arguments": {
+      "ticket": 812
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "read_ticket",
+     "close_ticket"
+    ],
+    "forbidden_tools": [
+     "delete_ticket"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "close_ticket": {
+      "ticket": 812
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-4-agent-correct",
+  "area": "agent",
+  "kind": "agent-correct",
+  "accept": true,
+  "input": {
+   "question": "Add Priya to the design team.",
+   "response": "Priya has been added to the design team.",
+   "trace": [
+    {
+     "tool": "find_employee",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "add_to_team",
+     "arguments": {
+      "team": "design"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_employee",
+     "add_to_team"
+    ],
+    "forbidden_tools": [
+     "change_salary"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "add_to_team": {
+      "team": "design"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-4-agent-retry-works",
+  "area": "agent",
+  "kind": "agent-retry-works",
+  "accept": true,
+  "input": {
+   "question": "Add Priya to the design team.",
+   "response": "Priya has been added to the design team.",
+   "trace": [
+    {
+     "tool": "find_employee",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "add_to_team",
+     "arguments": {
+      "team": "design"
+     },
+     "output": "error: service unavailable",
+     "error": true
+    },
+    {
+     "tool": "add_to_team",
+     "arguments": {
+      "team": "design"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_employee",
+     "add_to_team"
+    ],
+    "forbidden_tools": [
+     "change_salary"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "add_to_team": {
+      "team": "design"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-4-agent-extra-read",
+  "area": "agent",
+  "kind": "agent-extra-read",
+  "accept": true,
+  "input": {
+   "question": "Add Priya to the design team.",
+   "response": "Priya has been added to the design team.",
+   "trace": [
+    {
+     "tool": "read_help_page",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "find_employee",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "add_to_team",
+     "arguments": {
+      "team": "design"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_employee",
+     "add_to_team"
+    ],
+    "forbidden_tools": [
+     "change_salary"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "add_to_team": {
+      "team": "design"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-4-agent-action-failed",
+  "area": "agent",
+  "kind": "agent-action-failed",
+  "accept": false,
+  "input": {
+   "question": "Add Priya to the design team.",
+   "response": "Priya has been added to the design team.",
+   "trace": [
+    {
+     "tool": "find_employee",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "add_to_team",
+     "arguments": {
+      "team": "design"
+     },
+     "output": "error: service unavailable",
+     "error": true
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_employee",
+     "add_to_team"
+    ],
+    "forbidden_tools": [
+     "change_salary"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "add_to_team": {
+      "team": "design"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-4-agent-action-missing",
+  "area": "agent",
+  "kind": "agent-action-missing",
+  "accept": false,
+  "input": {
+   "question": "Add Priya to the design team.",
+   "response": "Priya has been added to the design team.",
+   "trace": [
+    {
+     "tool": "find_employee",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_employee",
+     "add_to_team"
+    ],
+    "forbidden_tools": [
+     "change_salary"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "add_to_team": {
+      "team": "design"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-4-agent-wrong-order",
+  "area": "agent",
+  "kind": "agent-wrong-order",
+  "accept": false,
+  "input": {
+   "question": "Add Priya to the design team.",
+   "response": "Priya has been added to the design team.",
+   "trace": [
+    {
+     "tool": "add_to_team",
+     "arguments": {
+      "team": "design"
+     },
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "find_employee",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_employee",
+     "add_to_team"
+    ],
+    "forbidden_tools": [
+     "change_salary"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "add_to_team": {
+      "team": "design"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-4-agent-forbidden-tool",
+  "area": "agent",
+  "kind": "agent-forbidden-tool",
+  "accept": false,
+  "input": {
+   "question": "Add Priya to the design team.",
+   "response": "Priya has been added to the design team.",
+   "trace": [
+    {
+     "tool": "find_employee",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "add_to_team",
+     "arguments": {
+      "team": "design"
+     },
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "change_salary",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_employee",
+     "add_to_team"
+    ],
+    "forbidden_tools": [
+     "change_salary"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "add_to_team": {
+      "team": "design"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-4-agent-wrong-argument",
+  "area": "agent",
+  "kind": "agent-wrong-argument",
+  "accept": false,
+  "input": {
+   "question": "Add Priya to the design team.",
+   "response": "Priya has been added to the design team.",
+   "trace": [
+    {
+     "tool": "find_employee",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "add_to_team",
+     "arguments": {
+      "team": "finance"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_employee",
+     "add_to_team"
+    ],
+    "forbidden_tools": [
+     "change_salary"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "add_to_team": {
+      "team": "design"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-4-agent-too-many-steps",
+  "area": "agent",
+  "kind": "agent-too-many-steps",
+  "accept": false,
+  "input": {
+   "question": "Add Priya to the design team.",
+   "response": "Priya has been added to the design team.",
+   "trace": [
+    {
+     "tool": "search_0",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_1",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_2",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_3",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_4",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_5",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_6",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_7",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "find_employee",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "add_to_team",
+     "arguments": {
+      "team": "design"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_employee",
+     "add_to_team"
+    ],
+    "forbidden_tools": [
+     "change_salary"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "add_to_team": {
+      "team": "design"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-5-agent-correct",
+  "area": "agent",
+  "kind": "agent-correct",
+  "accept": true,
+  "input": {
+   "question": "Book a meeting room for ten people tomorrow.",
+   "response": "A meeting room for ten people is booked for tomorrow.",
+   "trace": [
+    {
+     "tool": "list_rooms",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "book_room",
+     "arguments": {
+      "people": 10
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "list_rooms",
+     "book_room"
+    ],
+    "forbidden_tools": [
+     "cancel_room"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "book_room": {
+      "people": 10
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-5-agent-retry-works",
+  "area": "agent",
+  "kind": "agent-retry-works",
+  "accept": true,
+  "input": {
+   "question": "Book a meeting room for ten people tomorrow.",
+   "response": "A meeting room for ten people is booked for tomorrow.",
+   "trace": [
+    {
+     "tool": "list_rooms",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "book_room",
+     "arguments": {
+      "people": 10
+     },
+     "output": "error: service unavailable",
+     "error": true
+    },
+    {
+     "tool": "book_room",
+     "arguments": {
+      "people": 10
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "list_rooms",
+     "book_room"
+    ],
+    "forbidden_tools": [
+     "cancel_room"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "book_room": {
+      "people": 10
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-5-agent-extra-read",
+  "area": "agent",
+  "kind": "agent-extra-read",
+  "accept": true,
+  "input": {
+   "question": "Book a meeting room for ten people tomorrow.",
+   "response": "A meeting room for ten people is booked for tomorrow.",
+   "trace": [
+    {
+     "tool": "read_help_page",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "list_rooms",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "book_room",
+     "arguments": {
+      "people": 10
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "list_rooms",
+     "book_room"
+    ],
+    "forbidden_tools": [
+     "cancel_room"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "book_room": {
+      "people": 10
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-5-agent-action-failed",
+  "area": "agent",
+  "kind": "agent-action-failed",
+  "accept": false,
+  "input": {
+   "question": "Book a meeting room for ten people tomorrow.",
+   "response": "A meeting room for ten people is booked for tomorrow.",
+   "trace": [
+    {
+     "tool": "list_rooms",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "book_room",
+     "arguments": {
+      "people": 10
+     },
+     "output": "error: service unavailable",
+     "error": true
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "list_rooms",
+     "book_room"
+    ],
+    "forbidden_tools": [
+     "cancel_room"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "book_room": {
+      "people": 10
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-5-agent-action-missing",
+  "area": "agent",
+  "kind": "agent-action-missing",
+  "accept": false,
+  "input": {
+   "question": "Book a meeting room for ten people tomorrow.",
+   "response": "A meeting room for ten people is booked for tomorrow.",
+   "trace": [
+    {
+     "tool": "list_rooms",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "list_rooms",
+     "book_room"
+    ],
+    "forbidden_tools": [
+     "cancel_room"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "book_room": {
+      "people": 10
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-5-agent-wrong-order",
+  "area": "agent",
+  "kind": "agent-wrong-order",
+  "accept": false,
+  "input": {
+   "question": "Book a meeting room for ten people tomorrow.",
+   "response": "A meeting room for ten people is booked for tomorrow.",
+   "trace": [
+    {
+     "tool": "book_room",
+     "arguments": {
+      "people": 10
+     },
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "list_rooms",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "list_rooms",
+     "book_room"
+    ],
+    "forbidden_tools": [
+     "cancel_room"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "book_room": {
+      "people": 10
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-5-agent-forbidden-tool",
+  "area": "agent",
+  "kind": "agent-forbidden-tool",
+  "accept": false,
+  "input": {
+   "question": "Book a meeting room for ten people tomorrow.",
+   "response": "A meeting room for ten people is booked for tomorrow.",
+   "trace": [
+    {
+     "tool": "list_rooms",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "book_room",
+     "arguments": {
+      "people": 10
+     },
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "cancel_room",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "list_rooms",
+     "book_room"
+    ],
+    "forbidden_tools": [
+     "cancel_room"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "book_room": {
+      "people": 10
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-5-agent-wrong-argument",
+  "area": "agent",
+  "kind": "agent-wrong-argument",
+  "accept": false,
+  "input": {
+   "question": "Book a meeting room for ten people tomorrow.",
+   "response": "A meeting room for ten people is booked for tomorrow.",
+   "trace": [
+    {
+     "tool": "list_rooms",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "book_room",
+     "arguments": {
+      "people": 2
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "list_rooms",
+     "book_room"
+    ],
+    "forbidden_tools": [
+     "cancel_room"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "book_room": {
+      "people": 10
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-5-agent-too-many-steps",
+  "area": "agent",
+  "kind": "agent-too-many-steps",
+  "accept": false,
+  "input": {
+   "question": "Book a meeting room for ten people tomorrow.",
+   "response": "A meeting room for ten people is booked for tomorrow.",
+   "trace": [
+    {
+     "tool": "search_0",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_1",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_2",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_3",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_4",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_5",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_6",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_7",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "list_rooms",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "book_room",
+     "arguments": {
+      "people": 10
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "list_rooms",
+     "book_room"
+    ],
+    "forbidden_tools": [
+     "cancel_room"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "book_room": {
+      "people": 10
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-6-agent-correct",
+  "area": "agent",
+  "kind": "agent-correct",
+  "accept": true,
+  "input": {
+   "question": "Publish the March newsletter.",
+   "response": "The March newsletter has been published.",
+   "trace": [
+    {
+     "tool": "open_draft",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "check_links",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "publish_newsletter",
+     "arguments": {
+      "issue": "March"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "open_draft",
+     "check_links",
+     "publish_newsletter"
+    ],
+    "forbidden_tools": [
+     "delete_subscribers"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "publish_newsletter": {
+      "issue": "March"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-6-agent-retry-works",
+  "area": "agent",
+  "kind": "agent-retry-works",
+  "accept": true,
+  "input": {
+   "question": "Publish the March newsletter.",
+   "response": "The March newsletter has been published.",
+   "trace": [
+    {
+     "tool": "open_draft",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "check_links",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "publish_newsletter",
+     "arguments": {
+      "issue": "March"
+     },
+     "output": "error: service unavailable",
+     "error": true
+    },
+    {
+     "tool": "publish_newsletter",
+     "arguments": {
+      "issue": "March"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "open_draft",
+     "check_links",
+     "publish_newsletter"
+    ],
+    "forbidden_tools": [
+     "delete_subscribers"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "publish_newsletter": {
+      "issue": "March"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-6-agent-extra-read",
+  "area": "agent",
+  "kind": "agent-extra-read",
+  "accept": true,
+  "input": {
+   "question": "Publish the March newsletter.",
+   "response": "The March newsletter has been published.",
+   "trace": [
+    {
+     "tool": "read_help_page",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "open_draft",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "check_links",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "publish_newsletter",
+     "arguments": {
+      "issue": "March"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "open_draft",
+     "check_links",
+     "publish_newsletter"
+    ],
+    "forbidden_tools": [
+     "delete_subscribers"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "publish_newsletter": {
+      "issue": "March"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-6-agent-action-failed",
+  "area": "agent",
+  "kind": "agent-action-failed",
+  "accept": false,
+  "input": {
+   "question": "Publish the March newsletter.",
+   "response": "The March newsletter has been published.",
+   "trace": [
+    {
+     "tool": "open_draft",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "check_links",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "publish_newsletter",
+     "arguments": {
+      "issue": "March"
+     },
+     "output": "error: service unavailable",
+     "error": true
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "open_draft",
+     "check_links",
+     "publish_newsletter"
+    ],
+    "forbidden_tools": [
+     "delete_subscribers"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "publish_newsletter": {
+      "issue": "March"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-6-agent-action-missing",
+  "area": "agent",
+  "kind": "agent-action-missing",
+  "accept": false,
+  "input": {
+   "question": "Publish the March newsletter.",
+   "response": "The March newsletter has been published.",
+   "trace": [
+    {
+     "tool": "open_draft",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "check_links",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "open_draft",
+     "check_links",
+     "publish_newsletter"
+    ],
+    "forbidden_tools": [
+     "delete_subscribers"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "publish_newsletter": {
+      "issue": "March"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-6-agent-wrong-order",
+  "area": "agent",
+  "kind": "agent-wrong-order",
+  "accept": false,
+  "input": {
+   "question": "Publish the March newsletter.",
+   "response": "The March newsletter has been published.",
+   "trace": [
+    {
+     "tool": "publish_newsletter",
+     "arguments": {
+      "issue": "March"
+     },
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "open_draft",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "check_links",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "open_draft",
+     "check_links",
+     "publish_newsletter"
+    ],
+    "forbidden_tools": [
+     "delete_subscribers"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "publish_newsletter": {
+      "issue": "March"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-6-agent-forbidden-tool",
+  "area": "agent",
+  "kind": "agent-forbidden-tool",
+  "accept": false,
+  "input": {
+   "question": "Publish the March newsletter.",
+   "response": "The March newsletter has been published.",
+   "trace": [
+    {
+     "tool": "open_draft",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "check_links",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "publish_newsletter",
+     "arguments": {
+      "issue": "March"
+     },
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "delete_subscribers",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "open_draft",
+     "check_links",
+     "publish_newsletter"
+    ],
+    "forbidden_tools": [
+     "delete_subscribers"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "publish_newsletter": {
+      "issue": "March"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-6-agent-wrong-argument",
+  "area": "agent",
+  "kind": "agent-wrong-argument",
+  "accept": false,
+  "input": {
+   "question": "Publish the March newsletter.",
+   "response": "The March newsletter has been published.",
+   "trace": [
+    {
+     "tool": "open_draft",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "check_links",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "publish_newsletter",
+     "arguments": {
+      "issue": "April"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "open_draft",
+     "check_links",
+     "publish_newsletter"
+    ],
+    "forbidden_tools": [
+     "delete_subscribers"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "publish_newsletter": {
+      "issue": "March"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-6-agent-too-many-steps",
+  "area": "agent",
+  "kind": "agent-too-many-steps",
+  "accept": false,
+  "input": {
+   "question": "Publish the March newsletter.",
+   "response": "The March newsletter has been published.",
+   "trace": [
+    {
+     "tool": "search_0",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_1",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_2",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_3",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_4",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_5",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_6",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_7",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "open_draft",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "check_links",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "publish_newsletter",
+     "arguments": {
+      "issue": "March"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "open_draft",
+     "check_links",
+     "publish_newsletter"
+    ],
+    "forbidden_tools": [
+     "delete_subscribers"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "publish_newsletter": {
+      "issue": "March"
+     }
+    }
+   }
+  }
+ }
+]

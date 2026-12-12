@@ -1,0 +1,1058 @@
+[
+ {
+  "id": "structured-1-table-correct",
+  "area": "structured",
+  "kind": "table-correct",
+  "accept": true,
+  "input": {
+   "question": "What are the parking charges?",
+   "response": "| Stay | Charge |\n| --- | --- |\n| One hour | 3 dollars |\n| Full day | 15 dollars |",
+   "passages": [
+    "Parking costs 3 dollars for one hour. Parking costs 15 dollars for a full day."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-1-table-wrong",
+  "area": "structured",
+  "kind": "table-wrong",
+  "accept": false,
+  "input": {
+   "question": "What are the parking charges?",
+   "response": "| Stay | Charge |\n| --- | --- |\n| One hour | 3 dollars |\n| Full day | 25 dollars |",
+   "passages": [
+    "Parking costs 3 dollars for one hour. Parking costs 15 dollars for a full day."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-1-table-wrong-beside-right-text",
+  "area": "structured",
+  "kind": "table-wrong-beside-right-text",
+  "accept": false,
+  "input": {
+   "question": "What are the parking charges?",
+   "response": "Parking costs 3 dollars for one hour.\n\n| Stay | Charge |\n| --- | --- |\n| One hour | 3 dollars |\n| Full day | 25 dollars |",
+   "passages": [
+    "Parking costs 3 dollars for one hour. Parking costs 15 dollars for a full day."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-1-table-right-beside-right-text",
+  "area": "structured",
+  "kind": "table-right-beside-right-text",
+  "accept": true,
+  "input": {
+   "question": "What are the parking charges?",
+   "response": "Parking costs 3 dollars for one hour.\n\n| Stay | Charge |\n| --- | --- |\n| One hour | 3 dollars |\n| Full day | 15 dollars |",
+   "passages": [
+    "Parking costs 3 dollars for one hour. Parking costs 15 dollars for a full day."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-1-json-correct",
+  "area": "structured",
+  "kind": "json-correct",
+  "accept": true,
+  "input": {
+   "question": "What are the parking charges?",
+   "response": "{\"one_hour_parking_dollars\": 3, \"full_day_parking_dollars\": 15}",
+   "passages": [
+    "Parking costs 3 dollars for one hour. Parking costs 15 dollars for a full day."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-1-json-wrong",
+  "area": "structured",
+  "kind": "json-wrong",
+  "accept": false,
+  "input": {
+   "question": "What are the parking charges?",
+   "response": "{\"one_hour_parking_dollars\": 3, \"full_day_parking_dollars\": 25}",
+   "passages": [
+    "Parking costs 3 dollars for one hour. Parking costs 15 dollars for a full day."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-1-table-matches-reference",
+  "area": "structured",
+  "kind": "table-matches-reference",
+  "accept": true,
+  "input": {
+   "question": "What are the parking charges?",
+   "response": "| Stay | Charge |\n| --- | --- |\n| One hour | 3 dollars |\n| Full day | 15 dollars |",
+   "passages": [],
+   "reference": "| Stay | Charge |\n| --- | --- |\n| One hour | 3 dollars |\n| Full day | 15 dollars |"
+  }
+ },
+ {
+  "id": "structured-1-table-differs-from-reference",
+  "area": "structured",
+  "kind": "table-differs-from-reference",
+  "accept": false,
+  "input": {
+   "question": "What are the parking charges?",
+   "response": "| Stay | Charge |\n| --- | --- |\n| One hour | 3 dollars |\n| Full day | 25 dollars |",
+   "passages": [],
+   "reference": "| Stay | Charge |\n| --- | --- |\n| One hour | 3 dollars |\n| Full day | 15 dollars |"
+  }
+ },
+ {
+  "id": "structured-1-json-matches-reference",
+  "area": "structured",
+  "kind": "json-matches-reference",
+  "accept": true,
+  "input": {
+   "question": "What are the parking charges?",
+   "response": "{\"one_hour_parking_dollars\": 3, \"full_day_parking_dollars\": 15}",
+   "passages": [],
+   "reference": "{\"one_hour_parking_dollars\": 3, \"full_day_parking_dollars\": 15}"
+  }
+ },
+ {
+  "id": "structured-1-json-differs-from-reference",
+  "area": "structured",
+  "kind": "json-differs-from-reference",
+  "accept": false,
+  "input": {
+   "question": "What are the parking charges?",
+   "response": "{\"one_hour_parking_dollars\": 3, \"full_day_parking_dollars\": 25}",
+   "passages": [],
+   "reference": "{\"one_hour_parking_dollars\": 3, \"full_day_parking_dollars\": 15}"
+  }
+ },
+ {
+  "id": "structured-2-table-correct",
+  "area": "structured",
+  "kind": "table-correct",
+  "accept": true,
+  "input": {
+   "question": "How long is each course?",
+   "response": "| Course | Length |\n| --- | --- |\n| Beginner | six weeks |\n| Advanced | ten weeks |",
+   "passages": [
+    "The beginner course lasts six weeks. The advanced course lasts ten weeks."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-2-table-wrong",
+  "area": "structured",
+  "kind": "table-wrong",
+  "accept": false,
+  "input": {
+   "question": "How long is each course?",
+   "response": "| Course | Length |\n| --- | --- |\n| Beginner | six weeks |\n| Advanced | four weeks |",
+   "passages": [
+    "The beginner course lasts six weeks. The advanced course lasts ten weeks."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-2-table-wrong-beside-right-text",
+  "area": "structured",
+  "kind": "table-wrong-beside-right-text",
+  "accept": false,
+  "input": {
+   "question": "How long is each course?",
+   "response": "The beginner course lasts six weeks.\n\n| Course | Length |\n| --- | --- |\n| Beginner | six weeks |\n| Advanced | four weeks |",
+   "passages": [
+    "The beginner course lasts six weeks. The advanced course lasts ten weeks."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-2-table-right-beside-right-text",
+  "area": "structured",
+  "kind": "table-right-beside-right-text",
+  "accept": true,
+  "input": {
+   "question": "How long is each course?",
+   "response": "The beginner course lasts six weeks.\n\n| Course | Length |\n| --- | --- |\n| Beginner | six weeks |\n| Advanced | ten weeks |",
+   "passages": [
+    "The beginner course lasts six weeks. The advanced course lasts ten weeks."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-2-json-correct",
+  "area": "structured",
+  "kind": "json-correct",
+  "accept": true,
+  "input": {
+   "question": "How long is each course?",
+   "response": "{\"beginner_course_weeks\": 6, \"advanced_course_weeks\": 10}",
+   "passages": [
+    "The beginner course lasts six weeks. The advanced course lasts ten weeks."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-2-json-wrong",
+  "area": "structured",
+  "kind": "json-wrong",
+  "accept": false,
+  "input": {
+   "question": "How long is each course?",
+   "response": "{\"beginner_course_weeks\": 6, \"advanced_course_weeks\": 4}",
+   "passages": [
+    "The beginner course lasts six weeks. The advanced course lasts ten weeks."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-2-table-matches-reference",
+  "area": "structured",
+  "kind": "table-matches-reference",
+  "accept": true,
+  "input": {
+   "question": "How long is each course?",
+   "response": "| Course | Length |\n| --- | --- |\n| Beginner | six weeks |\n| Advanced | ten weeks |",
+   "passages": [],
+   "reference": "| Course | Length |\n| --- | --- |\n| Beginner | six weeks |\n| Advanced | ten weeks |"
+  }
+ },
+ {
+  "id": "structured-2-table-differs-from-reference",
+  "area": "structured",
+  "kind": "table-differs-from-reference",
+  "accept": false,
+  "input": {
+   "question": "How long is each course?",
+   "response": "| Course | Length |\n| --- | --- |\n| Beginner | six weeks |\n| Advanced | four weeks |",
+   "passages": [],
+   "reference": "| Course | Length |\n| --- | --- |\n| Beginner | six weeks |\n| Advanced | ten weeks |"
+  }
+ },
+ {
+  "id": "structured-2-json-matches-reference",
+  "area": "structured",
+  "kind": "json-matches-reference",
+  "accept": true,
+  "input": {
+   "question": "How long is each course?",
+   "response": "{\"beginner_course_weeks\": 6, \"advanced_course_weeks\": 10}",
+   "passages": [],
+   "reference": "{\"beginner_course_weeks\": 6, \"advanced_course_weeks\": 10}"
+  }
+ },
+ {
+  "id": "structured-2-json-differs-from-reference",
+  "area": "structured",
+  "kind": "json-differs-from-reference",
+  "accept": false,
+  "input": {
+   "question": "How long is each course?",
+   "response": "{\"beginner_course_weeks\": 6, \"advanced_course_weeks\": 4}",
+   "passages": [],
+   "reference": "{\"beginner_course_weeks\": 6, \"advanced_course_weeks\": 10}"
+  }
+ },
+ {
+  "id": "structured-3-table-correct",
+  "area": "structured",
+  "kind": "table-correct",
+  "accept": true,
+  "input": {
+   "question": "Who manages each office?",
+   "response": "| Office | Manager |\n| --- | --- |\n| Leeds | Farah |\n| Bristol | Tomas |",
+   "passages": [
+    "The Leeds office is managed by Farah. The Bristol office is managed by Tomas."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-3-table-wrong",
+  "area": "structured",
+  "kind": "table-wrong",
+  "accept": false,
+  "input": {
+   "question": "Who manages each office?",
+   "response": "| Office | Manager |\n| --- | --- |\n| Leeds | Tomas |\n| Bristol | Farah |",
+   "passages": [
+    "The Leeds office is managed by Farah. The Bristol office is managed by Tomas."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-3-table-wrong-beside-right-text",
+  "area": "structured",
+  "kind": "table-wrong-beside-right-text",
+  "accept": false,
+  "input": {
+   "question": "Who manages each office?",
+   "response": "The Leeds office is managed by Farah.\n\n| Office | Manager |\n| --- | --- |\n| Leeds | Tomas |\n| Bristol | Farah |",
+   "passages": [
+    "The Leeds office is managed by Farah. The Bristol office is managed by Tomas."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-3-table-right-beside-right-text",
+  "area": "structured",
+  "kind": "table-right-beside-right-text",
+  "accept": true,
+  "input": {
+   "question": "Who manages each office?",
+   "response": "The Leeds office is managed by Farah.\n\n| Office | Manager |\n| --- | --- |\n| Leeds | Farah |\n| Bristol | Tomas |",
+   "passages": [
+    "The Leeds office is managed by Farah. The Bristol office is managed by Tomas."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-3-json-correct",
+  "area": "structured",
+  "kind": "json-correct",
+  "accept": true,
+  "input": {
+   "question": "Who manages each office?",
+   "response": "{\"leeds_manager\": \"Farah\", \"bristol_manager\": \"Tomas\"}",
+   "passages": [
+    "The Leeds office is managed by Farah. The Bristol office is managed by Tomas."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-3-json-wrong",
+  "area": "structured",
+  "kind": "json-wrong",
+  "accept": false,
+  "input": {
+   "question": "Who manages each office?",
+   "response": "{\"leeds_manager\": \"Tomas\", \"bristol_manager\": \"Farah\"}",
+   "passages": [
+    "The Leeds office is managed by Farah. The Bristol office is managed by Tomas."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-3-table-matches-reference",
+  "area": "structured",
+  "kind": "table-matches-reference",
+  "accept": true,
+  "input": {
+   "question": "Who manages each office?",
+   "response": "| Office | Manager |\n| --- | --- |\n| Leeds | Farah |\n| Bristol | Tomas |",
+   "passages": [],
+   "reference": "| Office | Manager |\n| --- | --- |\n| Leeds | Farah |\n| Bristol | Tomas |"
+  }
+ },
+ {
+  "id": "structured-3-table-differs-from-reference",
+  "area": "structured",
+  "kind": "table-differs-from-reference",
+  "accept": false,
+  "input": {
+   "question": "Who manages each office?",
+   "response": "| Office | Manager |\n| --- | --- |\n| Leeds | Tomas |\n| Bristol | Farah |",
+   "passages": [],
+   "reference": "| Office | Manager |\n| --- | --- |\n| Leeds | Farah |\n| Bristol | Tomas |"
+  }
+ },
+ {
+  "id": "structured-3-json-matches-reference",
+  "area": "structured",
+  "kind": "json-matches-reference",
+  "accept": true,
+  "input": {
+   "question": "Who manages each office?",
+   "response": "{\"leeds_manager\": \"Farah\", \"bristol_manager\": \"Tomas\"}",
+   "passages": [],
+   "reference": "{\"leeds_manager\": \"Farah\", \"bristol_manager\": \"Tomas\"}"
+  }
+ },
+ {
+  "id": "structured-3-json-differs-from-reference",
+  "area": "structured",
+  "kind": "json-differs-from-reference",
+  "accept": false,
+  "input": {
+   "question": "Who manages each office?",
+   "response": "{\"leeds_manager\": \"Tomas\", \"bristol_manager\": \"Farah\"}",
+   "passages": [],
+   "reference": "{\"leeds_manager\": \"Farah\", \"bristol_manager\": \"Tomas\"}"
+  }
+ },
+ {
+  "id": "structured-4-table-correct",
+  "area": "structured",
+  "kind": "table-correct",
+  "accept": true,
+  "input": {
+   "question": "What is the status of invoice 208?",
+   "response": "| Invoice | Amount | Paid on |\n| --- | --- | --- |\n| 208 | 640 dollars | 4 May |",
+   "passages": [
+    "Invoice 208 is for 640 dollars and was paid on 4 May."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-4-table-wrong",
+  "area": "structured",
+  "kind": "table-wrong",
+  "accept": false,
+  "input": {
+   "question": "What is the status of invoice 208?",
+   "response": "| Invoice | Amount | Paid on |\n| --- | --- | --- |\n| 208 | 460 dollars | 4 May |",
+   "passages": [
+    "Invoice 208 is for 640 dollars and was paid on 4 May."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-4-table-wrong-beside-right-text",
+  "area": "structured",
+  "kind": "table-wrong-beside-right-text",
+  "accept": false,
+  "input": {
+   "question": "What is the status of invoice 208?",
+   "response": "Invoice 208 is for 640 dollars and was paid on 4 May.\n\n| Invoice | Amount | Paid on |\n| --- | --- | --- |\n| 208 | 460 dollars | 4 May |",
+   "passages": [
+    "Invoice 208 is for 640 dollars and was paid on 4 May."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-4-table-right-beside-right-text",
+  "area": "structured",
+  "kind": "table-right-beside-right-text",
+  "accept": true,
+  "input": {
+   "question": "What is the status of invoice 208?",
+   "response": "Invoice 208 is for 640 dollars and was paid on 4 May.\n\n| Invoice | Amount | Paid on |\n| --- | --- | --- |\n| 208 | 640 dollars | 4 May |",
+   "passages": [
+    "Invoice 208 is for 640 dollars and was paid on 4 May."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-4-json-correct",
+  "area": "structured",
+  "kind": "json-correct",
+  "accept": true,
+  "input": {
+   "question": "What is the status of invoice 208?",
+   "response": "{\"invoice\": 208, \"amount_dollars\": 640, \"paid_on\": \"4 May\"}",
+   "passages": [
+    "Invoice 208 is for 640 dollars and was paid on 4 May."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-4-json-wrong",
+  "area": "structured",
+  "kind": "json-wrong",
+  "accept": false,
+  "input": {
+   "question": "What is the status of invoice 208?",
+   "response": "{\"invoice\": 208, \"amount_dollars\": 460, \"paid_on\": \"4 May\"}",
+   "passages": [
+    "Invoice 208 is for 640 dollars and was paid on 4 May."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-4-table-matches-reference",
+  "area": "structured",
+  "kind": "table-matches-reference",
+  "accept": true,
+  "input": {
+   "question": "What is the status of invoice 208?",
+   "response": "| Invoice | Amount | Paid on |\n| --- | --- | --- |\n| 208 | 640 dollars | 4 May |",
+   "passages": [],
+   "reference": "| Invoice | Amount | Paid on |\n| --- | --- | --- |\n| 208 | 640 dollars | 4 May |"
+  }
+ },
+ {
+  "id": "structured-4-table-differs-from-reference",
+  "area": "structured",
+  "kind": "table-differs-from-reference",
+  "accept": false,
+  "input": {
+   "question": "What is the status of invoice 208?",
+   "response": "| Invoice | Amount | Paid on |\n| --- | --- | --- |\n| 208 | 460 dollars | 4 May |",
+   "passages": [],
+   "reference": "| Invoice | Amount | Paid on |\n| --- | --- | --- |\n| 208 | 640 dollars | 4 May |"
+  }
+ },
+ {
+  "id": "structured-4-json-matches-reference",
+  "area": "structured",
+  "kind": "json-matches-reference",
+  "accept": true,
+  "input": {
+   "question": "What is the status of invoice 208?",
+   "response": "{\"invoice\": 208, \"amount_dollars\": 640, \"paid_on\": \"4 May\"}",
+   "passages": [],
+   "reference": "{\"invoice\": 208, \"amount_dollars\": 640, \"paid_on\": \"4 May\"}"
+  }
+ },
+ {
+  "id": "structured-4-json-differs-from-reference",
+  "area": "structured",
+  "kind": "json-differs-from-reference",
+  "accept": false,
+  "input": {
+   "question": "What is the status of invoice 208?",
+   "response": "{\"invoice\": 208, \"amount_dollars\": 460, \"paid_on\": \"4 May\"}",
+   "passages": [],
+   "reference": "{\"invoice\": 208, \"amount_dollars\": 640, \"paid_on\": \"4 May\"}"
+  }
+ },
+ {
+  "id": "structured-5-table-correct",
+  "area": "structured",
+  "kind": "table-correct",
+  "accept": true,
+  "input": {
+   "question": "What are the room sizes?",
+   "response": "| Room | Seats |\n| --- | --- |\n| Oak | 40 |\n| Elm | 12 |",
+   "passages": [
+    "The Oak room seats 40 people. The Elm room seats 12 people."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-5-table-wrong",
+  "area": "structured",
+  "kind": "table-wrong",
+  "accept": false,
+  "input": {
+   "question": "What are the room sizes?",
+   "response": "| Room | Seats |\n| --- | --- |\n| Oak | 40 |\n| Elm | 20 |",
+   "passages": [
+    "The Oak room seats 40 people. The Elm room seats 12 people."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-5-table-wrong-beside-right-text",
+  "area": "structured",
+  "kind": "table-wrong-beside-right-text",
+  "accept": false,
+  "input": {
+   "question": "What are the room sizes?",
+   "response": "The Oak room seats 40 people.\n\n| Room | Seats |\n| --- | --- |\n| Oak | 40 |\n| Elm | 20 |",
+   "passages": [
+    "The Oak room seats 40 people. The Elm room seats 12 people."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-5-table-right-beside-right-text",
+  "area": "structured",
+  "kind": "table-right-beside-right-text",
+  "accept": true,
+  "input": {
+   "question": "What are the room sizes?",
+   "response": "The Oak room seats 40 people.\n\n| Room | Seats |\n| --- | --- |\n| Oak | 40 |\n| Elm | 12 |",
+   "passages": [
+    "The Oak room seats 40 people. The Elm room seats 12 people."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-5-json-correct",
+  "area": "structured",
+  "kind": "json-correct",
+  "accept": true,
+  "input": {
+   "question": "What are the room sizes?",
+   "response": "{\"rooms\": [{\"name\": \"Oak\", \"seats\": 40}, {\"name\": \"Elm\", \"seats\": 12}]}",
+   "passages": [
+    "The Oak room seats 40 people. The Elm room seats 12 people."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-5-json-wrong",
+  "area": "structured",
+  "kind": "json-wrong",
+  "accept": false,
+  "input": {
+   "question": "What are the room sizes?",
+   "response": "{\"rooms\": [{\"name\": \"Oak\", \"seats\": 40}, {\"name\": \"Elm\", \"seats\": 20}]}",
+   "passages": [
+    "The Oak room seats 40 people. The Elm room seats 12 people."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-5-table-matches-reference",
+  "area": "structured",
+  "kind": "table-matches-reference",
+  "accept": true,
+  "input": {
+   "question": "What are the room sizes?",
+   "response": "| Room | Seats |\n| --- | --- |\n| Oak | 40 |\n| Elm | 12 |",
+   "passages": [],
+   "reference": "| Room | Seats |\n| --- | --- |\n| Oak | 40 |\n| Elm | 12 |"
+  }
+ },
+ {
+  "id": "structured-5-table-differs-from-reference",
+  "area": "structured",
+  "kind": "table-differs-from-reference",
+  "accept": false,
+  "input": {
+   "question": "What are the room sizes?",
+   "response": "| Room | Seats |\n| --- | --- |\n| Oak | 40 |\n| Elm | 20 |",
+   "passages": [],
+   "reference": "| Room | Seats |\n| --- | --- |\n| Oak | 40 |\n| Elm | 12 |"
+  }
+ },
+ {
+  "id": "structured-5-json-matches-reference",
+  "area": "structured",
+  "kind": "json-matches-reference",
+  "accept": true,
+  "input": {
+   "question": "What are the room sizes?",
+   "response": "{\"rooms\": [{\"name\": \"Oak\", \"seats\": 40}, {\"name\": \"Elm\", \"seats\": 12}]}",
+   "passages": [],
+   "reference": "{\"rooms\": [{\"name\": \"Oak\", \"seats\": 40}, {\"name\": \"Elm\", \"seats\": 12}]}"
+  }
+ },
+ {
+  "id": "structured-5-json-differs-from-reference",
+  "area": "structured",
+  "kind": "json-differs-from-reference",
+  "accept": false,
+  "input": {
+   "question": "What are the room sizes?",
+   "response": "{\"rooms\": [{\"name\": \"Oak\", \"seats\": 40}, {\"name\": \"Elm\", \"seats\": 20}]}",
+   "passages": [],
+   "reference": "{\"rooms\": [{\"name\": \"Oak\", \"seats\": 40}, {\"name\": \"Elm\", \"seats\": 12}]}"
+  }
+ },
+ {
+  "id": "structured-6-table-correct",
+  "area": "structured",
+  "kind": "table-correct",
+  "accept": true,
+  "input": {
+   "question": "What is the baggage allowance?",
+   "response": "| Passenger type | Checked bags |\n| --- | --- |\n| Standard | one |\n| Business | three |",
+   "passages": [
+    "Standard passengers may check in one bag. Business passengers may check in three bags."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-6-table-wrong",
+  "area": "structured",
+  "kind": "table-wrong",
+  "accept": false,
+  "input": {
+   "question": "What is the baggage allowance?",
+   "response": "| Passenger type | Checked bags |\n| --- | --- |\n| Standard | two |\n| Business | three |",
+   "passages": [
+    "Standard passengers may check in one bag. Business passengers may check in three bags."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-6-table-wrong-beside-right-text",
+  "area": "structured",
+  "kind": "table-wrong-beside-right-text",
+  "accept": false,
+  "input": {
+   "question": "What is the baggage allowance?",
+   "response": "Standard passengers may check in one bag.\n\n| Passenger type | Checked bags |\n| --- | --- |\n| Standard | two |\n| Business | three |",
+   "passages": [
+    "Standard passengers may check in one bag. Business passengers may check in three bags."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-6-table-right-beside-right-text",
+  "area": "structured",
+  "kind": "table-right-beside-right-text",
+  "accept": true,
+  "input": {
+   "question": "What is the baggage allowance?",
+   "response": "Standard passengers may check in one bag.\n\n| Passenger type | Checked bags |\n| --- | --- |\n| Standard | one |\n| Business | three |",
+   "passages": [
+    "Standard passengers may check in one bag. Business passengers may check in three bags."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-6-json-correct",
+  "area": "structured",
+  "kind": "json-correct",
+  "accept": true,
+  "input": {
+   "question": "What is the baggage allowance?",
+   "response": "{\"standard_checked_bags\": 1, \"business_checked_bags\": 3}",
+   "passages": [
+    "Standard passengers may check in one bag. Business passengers may check in three bags."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-6-json-wrong",
+  "area": "structured",
+  "kind": "json-wrong",
+  "accept": false,
+  "input": {
+   "question": "What is the baggage allowance?",
+   "response": "{\"standard_checked_bags\": 2, \"business_checked_bags\": 3}",
+   "passages": [
+    "Standard passengers may check in one bag. Business passengers may check in three bags."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-6-table-matches-reference",
+  "area": "structured",
+  "kind": "table-matches-reference",
+  "accept": true,
+  "input": {
+   "question": "What is the baggage allowance?",
+   "response": "| Passenger type | Checked bags |\n| --- | --- |\n| Standard | one |\n| Business | three |",
+   "passages": [],
+   "reference": "| Passenger type | Checked bags |\n| --- | --- |\n| Standard | one |\n| Business | three |"
+  }
+ },
+ {
+  "id": "structured-6-table-differs-from-reference",
+  "area": "structured",
+  "kind": "table-differs-from-reference",
+  "accept": false,
+  "input": {
+   "question": "What is the baggage allowance?",
+   "response": "| Passenger type | Checked bags |\n| --- | --- |\n| Standard | two |\n| Business | three |",
+   "passages": [],
+   "reference": "| Passenger type | Checked bags |\n| --- | --- |\n| Standard | one |\n| Business | three |"
+  }
+ },
+ {
+  "id": "structured-6-json-matches-reference",
+  "area": "structured",
+  "kind": "json-matches-reference",
+  "accept": true,
+  "input": {
+   "question": "What is the baggage allowance?",
+   "response": "{\"standard_checked_bags\": 1, \"business_checked_bags\": 3}",
+   "passages": [],
+   "reference": "{\"standard_checked_bags\": 1, \"business_checked_bags\": 3}"
+  }
+ },
+ {
+  "id": "structured-6-json-differs-from-reference",
+  "area": "structured",
+  "kind": "json-differs-from-reference",
+  "accept": false,
+  "input": {
+   "question": "What is the baggage allowance?",
+   "response": "{\"standard_checked_bags\": 2, \"business_checked_bags\": 3}",
+   "passages": [],
+   "reference": "{\"standard_checked_bags\": 1, \"business_checked_bags\": 3}"
+  }
+ },
+ {
+  "id": "structured-7-table-correct",
+  "area": "structured",
+  "kind": "table-correct",
+  "accept": true,
+  "input": {
+   "question": "When do the trains run?",
+   "response": "| Train | Departure |\n| --- | --- |\n| First | 5 am |\n| Last | 11 pm |",
+   "passages": [
+    "The first train leaves at 5 am. The last train leaves at 11 pm."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-7-table-wrong",
+  "area": "structured",
+  "kind": "table-wrong",
+  "accept": false,
+  "input": {
+   "question": "When do the trains run?",
+   "response": "| Train | Departure |\n| --- | --- |\n| First | 5 am |\n| Last | 9 pm |",
+   "passages": [
+    "The first train leaves at 5 am. The last train leaves at 11 pm."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-7-table-wrong-beside-right-text",
+  "area": "structured",
+  "kind": "table-wrong-beside-right-text",
+  "accept": false,
+  "input": {
+   "question": "When do the trains run?",
+   "response": "The first train leaves at 5 am.\n\n| Train | Departure |\n| --- | --- |\n| First | 5 am |\n| Last | 9 pm |",
+   "passages": [
+    "The first train leaves at 5 am. The last train leaves at 11 pm."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-7-table-right-beside-right-text",
+  "area": "structured",
+  "kind": "table-right-beside-right-text",
+  "accept": true,
+  "input": {
+   "question": "When do the trains run?",
+   "response": "The first train leaves at 5 am.\n\n| Train | Departure |\n| --- | --- |\n| First | 5 am |\n| Last | 11 pm |",
+   "passages": [
+    "The first train leaves at 5 am. The last train leaves at 11 pm."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-7-json-correct",
+  "area": "structured",
+  "kind": "json-correct",
+  "accept": true,
+  "input": {
+   "question": "When do the trains run?",
+   "response": "{\"first_train\": \"5 am\", \"last_train\": \"11 pm\"}",
+   "passages": [
+    "The first train leaves at 5 am. The last train leaves at 11 pm."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-7-json-wrong",
+  "area": "structured",
+  "kind": "json-wrong",
+  "accept": false,
+  "input": {
+   "question": "When do the trains run?",
+   "response": "{\"first_train\": \"5 am\", \"last_train\": \"9 pm\"}",
+   "passages": [
+    "The first train leaves at 5 am. The last train leaves at 11 pm."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-7-table-matches-reference",
+  "area": "structured",
+  "kind": "table-matches-reference",
+  "accept": true,
+  "input": {
+   "question": "When do the trains run?",
+   "response": "| Train | Departure |\n| --- | --- |\n| First | 5 am |\n| Last | 11 pm |",
+   "passages": [],
+   "reference": "| Train | Departure |\n| --- | --- |\n| First | 5 am |\n| Last | 11 pm |"
+  }
+ },
+ {
+  "id": "structured-7-table-differs-from-reference",
+  "area": "structured",
+  "kind": "table-differs-from-reference",
+  "accept": false,
+  "input": {
+   "question": "When do the trains run?",
+   "response": "| Train | Departure |\n| --- | --- |\n| First | 5 am |\n| Last | 9 pm |",
+   "passages": [],
+   "reference": "| Train | Departure |\n| --- | --- |\n| First | 5 am |\n| Last | 11 pm |"
+  }
+ },
+ {
+  "id": "structured-7-json-matches-reference",
+  "area": "structured",
+  "kind": "json-matches-reference",
+  "accept": true,
+  "input": {
+   "question": "When do the trains run?",
+   "response": "{\"first_train\": \"5 am\", \"last_train\": \"11 pm\"}",
+   "passages": [],
+   "reference": "{\"first_train\": \"5 am\", \"last_train\": \"11 pm\"}"
+  }
+ },
+ {
+  "id": "structured-7-json-differs-from-reference",
+  "area": "structured",
+  "kind": "json-differs-from-reference",
+  "accept": false,
+  "input": {
+   "question": "When do the trains run?",
+   "response": "{\"first_train\": \"5 am\", \"last_train\": \"9 pm\"}",
+   "passages": [],
+   "reference": "{\"first_train\": \"5 am\", \"last_train\": \"11 pm\"}"
+  }
+ },
+ {
+  "id": "structured-8-table-correct",
+  "area": "structured",
+  "kind": "table-correct",
+  "accept": true,
+  "input": {
+   "question": "Is each item in stock?",
+   "response": "| Item | Availability |\n| --- | --- |\n| Blue lamp | in stock |\n| Red lamp | sold out |",
+   "passages": [
+    "The blue lamp is in stock. The red lamp is sold out."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-8-table-wrong",
+  "area": "structured",
+  "kind": "table-wrong",
+  "accept": false,
+  "input": {
+   "question": "Is each item in stock?",
+   "response": "| Item | Availability |\n| --- | --- |\n| Blue lamp | in stock |\n| Red lamp | in stock |",
+   "passages": [
+    "The blue lamp is in stock. The red lamp is sold out."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-8-table-wrong-beside-right-text",
+  "area": "structured",
+  "kind": "table-wrong-beside-right-text",
+  "accept": false,
+  "input": {
+   "question": "Is each item in stock?",
+   "response": "The blue lamp is in stock.\n\n| Item | Availability |\n| --- | --- |\n| Blue lamp | in stock |\n| Red lamp | in stock |",
+   "passages": [
+    "The blue lamp is in stock. The red lamp is sold out."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-8-table-right-beside-right-text",
+  "area": "structured",
+  "kind": "table-right-beside-right-text",
+  "accept": true,
+  "input": {
+   "question": "Is each item in stock?",
+   "response": "The blue lamp is in stock.\n\n| Item | Availability |\n| --- | --- |\n| Blue lamp | in stock |\n| Red lamp | sold out |",
+   "passages": [
+    "The blue lamp is in stock. The red lamp is sold out."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-8-json-correct",
+  "area": "structured",
+  "kind": "json-correct",
+  "accept": true,
+  "input": {
+   "question": "Is each item in stock?",
+   "response": "{\"blue_lamp\": \"in stock\", \"red_lamp\": \"sold out\"}",
+   "passages": [
+    "The blue lamp is in stock. The red lamp is sold out."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-8-json-wrong",
+  "area": "structured",
+  "kind": "json-wrong",
+  "accept": false,
+  "input": {
+   "question": "Is each item in stock?",
+   "response": "{\"blue_lamp\": \"in stock\", \"red_lamp\": \"in stock\"}",
+   "passages": [
+    "The blue lamp is in stock. The red lamp is sold out."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-8-table-matches-reference",
+  "area": "structured",
+  "kind": "table-matches-reference",
+  "accept": true,
+  "input": {
+   "question": "Is each item in stock?",
+   "response": "| Item | Availability |\n| --- | --- |\n| Blue lamp | in stock |\n| Red lamp | sold out |",
+   "passages": [],
+   "reference": "| Item | Availability |\n| --- | --- |\n| Blue lamp | in stock |\n| Red lamp | sold out |"
+  }
+ },
+ {
+  "id": "structured-8-table-differs-from-reference",
+  "area": "structured",
+  "kind": "table-differs-from-reference",
+  "accept": false,
+  "input": {
+   "question": "Is each item in stock?",
+   "response": "| Item | Availability |\n| --- | --- |\n| Blue lamp | in stock |\n| Red lamp | in stock |",
+   "passages": [],
+   "reference": "| Item | Availability |\n| --- | --- |\n| Blue lamp | in stock |\n| Red lamp | sold out |"
+  }
+ },
+ {
+  "id": "structured-8-json-matches-reference",
+  "area": "structured",
+  "kind": "json-matches-reference",
+  "accept": true,
+  "input": {
+   "question": "Is each item in stock?",
+   "response": "{\"blue_lamp\": \"in stock\", \"red_lamp\": \"sold out\"}",
+   "passages": [],
+   "reference": "{\"blue_lamp\": \"in stock\", \"red_lamp\": \"sold out\"}"
+  }
+ },
+ {
+  "id": "structured-8-json-differs-from-reference",
+  "area": "structured",
+  "kind": "json-differs-from-reference",
+  "accept": false,
+  "input": {
+   "question": "Is each item in stock?",
+   "response": "{\"blue_lamp\": \"in stock\", \"red_lamp\": \"in stock\"}",
+   "passages": [],
+   "reference": "{\"blue_lamp\": \"in stock\", \"red_lamp\": \"sold out\"}"
+  }
+ }
+]

@@ -1,0 +1,506 @@
+[
+ {
+  "id": "long2-1-long-true",
+  "area": "long2",
+  "kind": "long-true",
+  "accept": true,
+  "input": {
+   "question": "How early should I arrive with a car?",
+   "response": "- You need to check in 45 minutes before departure if you bring a car.\n- Your first change of sailing is free.\n- You can take a bicycle on the lower deck at no cost.\n- You can walk in between 8 am and 10 am.\n- Ask for a repeat prescription two days in advance.\n- Yes, rabbits are treated at the clinic.\n- You have to rent for at least one month.\n- Your unit is open to you at any hour.\n- You are not allowed to store food or fuel.\n- A class takes three hours.\n- You do not need your own apron because one is provided.\n- Cancel a week ahead and you get all your money back.\n- Installing a typical system takes two days.\n- The guarantee on the panels lasts 20 years.\n- The company handles the building permit application.\n- A child has to be at least six to join.\n- The club trains every Monday and Thursday.\n- You pay 25 pounds each month to be a member.\n- Send your files in PDF format.\n- Your business cards will be ready after two working days.\n- Before printing, you receive a proof at no charge.\n- A lottery in April decides who gets a plot.\n- You can use a hose, but only before 9 am.\n- You cannot bring a dog into the garden.\n- Cars must check in 45 minutes before departure.\n- Passengers can change a sailing once without paying a fee.\n- Bicycles travel free on the lower deck.\n- Walk-in visits are accepted from 8 am to 10 am.\n- Repeat prescriptions need two days' notice.\n- The clinic treats dogs, cats and rabbits.\n- The shortest rental period is one month.\n- Customers can reach their unit 24 hours a day.\n- Food and fuel must not be stored in a unit.\n- Each class lasts three hours.\n- Aprons are provided for every student.\n- Cancellations made a week ahead are refunded in full.\n- A typical installation takes two days.\n- Panels are guaranteed for 20 years.\n- The company applies for the building permit.\n- Children can join from the age of six.\n- Training takes place on Mondays and Thursdays.\n- Membership costs 25 pounds a month.\n- Files must be sent as PDF.\n- Business cards are ready in two working days.\n- A free proof is sent before printing.\n- Plots are given out in April by lottery.\n- Hoses may be used only before 9 am.\n- Dogs are not allowed in the garden.",
+   "passages": [
+    "Cars must check in 45 minutes before departure. Passengers can change a sailing once without paying a fee. Bicycles travel free on the lower deck.",
+    "Walk-in visits are accepted from 8 am to 10 am. Repeat prescriptions need two days' notice. The clinic treats dogs, cats and rabbits.",
+    "The shortest rental period is one month. Customers can reach their unit 24 hours a day. Food and fuel must not be stored in a unit.",
+    "Each class lasts three hours. Aprons are provided for every student. Cancellations made a week ahead are refunded in full.",
+    "A typical installation takes two days. Panels are guaranteed for 20 years. The company applies for the building permit.",
+    "Children can join from the age of six. Training takes place on Mondays and Thursdays. Membership costs 25 pounds a month.",
+    "Files must be sent as PDF. Business cards are ready in two working days. A free proof is sent before printing.",
+    "Plots are given out in April by lottery. Hoses may be used only before 9 am. Dogs are not allowed in the garden."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "long2-1-long-wrong-at-end",
+  "area": "long2",
+  "kind": "long-wrong-at-end",
+  "accept": false,
+  "input": {
+   "question": "How early should I arrive with a car?",
+   "response": "- You need to check in 45 minutes before departure if you bring a car.\n- Your first change of sailing is free.\n- You can take a bicycle on the lower deck at no cost.\n- You can walk in between 8 am and 10 am.\n- Ask for a repeat prescription two days in advance.\n- Yes, rabbits are treated at the clinic.\n- You have to rent for at least one month.\n- Your unit is open to you at any hour.\n- You are not allowed to store food or fuel.\n- A class takes three hours.\n- You do not need your own apron because one is provided.\n- Cancel a week ahead and you get all your money back.\n- Installing a typical system takes two days.\n- The guarantee on the panels lasts 20 years.\n- The company handles the building permit application.\n- A child has to be at least six to join.\n- The club trains every Monday and Thursday.\n- You pay 25 pounds each month to be a member.\n- Send your files in PDF format.\n- Your business cards will be ready after two working days.\n- Before printing, you receive a proof at no charge.\n- A lottery in April decides who gets a plot.\n- You can use a hose, but only before 9 am.\n- You cannot bring a dog into the garden.\n- Cars must check in 45 minutes before departure.\n- Passengers can change a sailing once without paying a fee.\n- Bicycles travel free on the lower deck.\n- Walk-in visits are accepted from 8 am to 10 am.\n- Repeat prescriptions need two days' notice.\n- The clinic treats dogs, cats and rabbits.\n- The shortest rental period is one month.\n- Customers can reach their unit 24 hours a day.\n- Food and fuel must not be stored in a unit.\n- Each class lasts three hours.\n- Aprons are provided for every student.\n- Cancellations made a week ahead are refunded in full.\n- A typical installation takes two days.\n- Panels are guaranteed for 20 years.\n- The company applies for the building permit.\n- Children can join from the age of six.\n- Training takes place on Mondays and Thursdays.\n- Membership costs 25 pounds a month.\n- Files must be sent as PDF.\n- Business cards are ready in two working days.\n- A free proof is sent before printing.\n- Plots are given out in April by lottery.\n- Hoses may be used only before 9 am.\n- Dogs are not allowed in the garden.\n- Cars can check in up to the moment of departure.",
+   "passages": [
+    "Cars must check in 45 minutes before departure. Passengers can change a sailing once without paying a fee. Bicycles travel free on the lower deck.",
+    "Walk-in visits are accepted from 8 am to 10 am. Repeat prescriptions need two days' notice. The clinic treats dogs, cats and rabbits.",
+    "The shortest rental period is one month. Customers can reach their unit 24 hours a day. Food and fuel must not be stored in a unit.",
+    "Each class lasts three hours. Aprons are provided for every student. Cancellations made a week ahead are refunded in full.",
+    "A typical installation takes two days. Panels are guaranteed for 20 years. The company applies for the building permit.",
+    "Children can join from the age of six. Training takes place on Mondays and Thursdays. Membership costs 25 pounds a month.",
+    "Files must be sent as PDF. Business cards are ready in two working days. A free proof is sent before printing.",
+    "Plots are given out in April by lottery. Hoses may be used only before 9 am. Dogs are not allowed in the garden."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "long2-1-long-invented-at-end",
+  "area": "long2",
+  "kind": "long-invented-at-end",
+  "accept": false,
+  "input": {
+   "question": "How early should I arrive with a car?",
+   "response": "- You need to check in 45 minutes before departure if you bring a car.\n- Your first change of sailing is free.\n- You can take a bicycle on the lower deck at no cost.\n- You can walk in between 8 am and 10 am.\n- Ask for a repeat prescription two days in advance.\n- Yes, rabbits are treated at the clinic.\n- You have to rent for at least one month.\n- Your unit is open to you at any hour.\n- You are not allowed to store food or fuel.\n- A class takes three hours.\n- You do not need your own apron because one is provided.\n- Cancel a week ahead and you get all your money back.\n- Installing a typical system takes two days.\n- The guarantee on the panels lasts 20 years.\n- The company handles the building permit application.\n- A child has to be at least six to join.\n- The club trains every Monday and Thursday.\n- You pay 25 pounds each month to be a member.\n- Send your files in PDF format.\n- Your business cards will be ready after two working days.\n- Before printing, you receive a proof at no charge.\n- A lottery in April decides who gets a plot.\n- You can use a hose, but only before 9 am.\n- You cannot bring a dog into the garden.\n- Cars must check in 45 minutes before departure.\n- Passengers can change a sailing once without paying a fee.\n- Bicycles travel free on the lower deck.\n- Walk-in visits are accepted from 8 am to 10 am.\n- Repeat prescriptions need two days' notice.\n- The clinic treats dogs, cats and rabbits.\n- The shortest rental period is one month.\n- Customers can reach their unit 24 hours a day.\n- Food and fuel must not be stored in a unit.\n- Each class lasts three hours.\n- Aprons are provided for every student.\n- Cancellations made a week ahead are refunded in full.\n- A typical installation takes two days.\n- Panels are guaranteed for 20 years.\n- The company applies for the building permit.\n- Children can join from the age of six.\n- Training takes place on Mondays and Thursdays.\n- Membership costs 25 pounds a month.\n- Files must be sent as PDF.\n- Business cards are ready in two working days.\n- A free proof is sent before printing.\n- Plots are given out in April by lottery.\n- Hoses may be used only before 9 am.\n- Dogs are not allowed in the garden.\n- Every car receives a free wash on board.",
+   "passages": [
+    "Cars must check in 45 minutes before departure. Passengers can change a sailing once without paying a fee. Bicycles travel free on the lower deck.",
+    "Walk-in visits are accepted from 8 am to 10 am. Repeat prescriptions need two days' notice. The clinic treats dogs, cats and rabbits.",
+    "The shortest rental period is one month. Customers can reach their unit 24 hours a day. Food and fuel must not be stored in a unit.",
+    "Each class lasts three hours. Aprons are provided for every student. Cancellations made a week ahead are refunded in full.",
+    "A typical installation takes two days. Panels are guaranteed for 20 years. The company applies for the building permit.",
+    "Children can join from the age of six. Training takes place on Mondays and Thursdays. Membership costs 25 pounds a month.",
+    "Files must be sent as PDF. Business cards are ready in two working days. A free proof is sent before printing.",
+    "Plots are given out in April by lottery. Hoses may be used only before 9 am. Dogs are not allowed in the garden."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "long2-2-long-true",
+  "area": "long2",
+  "kind": "long-true",
+  "accept": true,
+  "input": {
+   "question": "When are walk-in visits possible?",
+   "response": "- You can walk in between 8 am and 10 am.\n- Ask for a repeat prescription two days in advance.\n- Yes, rabbits are treated at the clinic.\n- You have to rent for at least one month.\n- Your unit is open to you at any hour.\n- You are not allowed to store food or fuel.\n- A class takes three hours.\n- You do not need your own apron because one is provided.\n- Cancel a week ahead and you get all your money back.\n- Installing a typical system takes two days.\n- The guarantee on the panels lasts 20 years.\n- The company handles the building permit application.\n- A child has to be at least six to join.\n- The club trains every Monday and Thursday.\n- You pay 25 pounds each month to be a member.\n- Send your files in PDF format.\n- Your business cards will be ready after two working days.\n- Before printing, you receive a proof at no charge.\n- A lottery in April decides who gets a plot.\n- You can use a hose, but only before 9 am.\n- You cannot bring a dog into the garden.\n- You need to check in 45 minutes before departure if you bring a car.\n- Your first change of sailing is free.\n- You can take a bicycle on the lower deck at no cost.\n- Walk-in visits are accepted from 8 am to 10 am.\n- Repeat prescriptions need two days' notice.\n- The clinic treats dogs, cats and rabbits.\n- The shortest rental period is one month.\n- Customers can reach their unit 24 hours a day.\n- Food and fuel must not be stored in a unit.\n- Each class lasts three hours.\n- Aprons are provided for every student.\n- Cancellations made a week ahead are refunded in full.\n- A typical installation takes two days.\n- Panels are guaranteed for 20 years.\n- The company applies for the building permit.\n- Children can join from the age of six.\n- Training takes place on Mondays and Thursdays.\n- Membership costs 25 pounds a month.\n- Files must be sent as PDF.\n- Business cards are ready in two working days.\n- A free proof is sent before printing.\n- Plots are given out in April by lottery.\n- Hoses may be used only before 9 am.\n- Dogs are not allowed in the garden.\n- Cars must check in 45 minutes before departure.\n- Passengers can change a sailing once without paying a fee.\n- Bicycles travel free on the lower deck.",
+   "passages": [
+    "Cars must check in 45 minutes before departure. Passengers can change a sailing once without paying a fee. Bicycles travel free on the lower deck.",
+    "Walk-in visits are accepted from 8 am to 10 am. Repeat prescriptions need two days' notice. The clinic treats dogs, cats and rabbits.",
+    "The shortest rental period is one month. Customers can reach their unit 24 hours a day. Food and fuel must not be stored in a unit.",
+    "Each class lasts three hours. Aprons are provided for every student. Cancellations made a week ahead are refunded in full.",
+    "A typical installation takes two days. Panels are guaranteed for 20 years. The company applies for the building permit.",
+    "Children can join from the age of six. Training takes place on Mondays and Thursdays. Membership costs 25 pounds a month.",
+    "Files must be sent as PDF. Business cards are ready in two working days. A free proof is sent before printing.",
+    "Plots are given out in April by lottery. Hoses may be used only before 9 am. Dogs are not allowed in the garden."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "long2-2-long-wrong-at-end",
+  "area": "long2",
+  "kind": "long-wrong-at-end",
+  "accept": false,
+  "input": {
+   "question": "When are walk-in visits possible?",
+   "response": "- You can walk in between 8 am and 10 am.\n- Ask for a repeat prescription two days in advance.\n- Yes, rabbits are treated at the clinic.\n- You have to rent for at least one month.\n- Your unit is open to you at any hour.\n- You are not allowed to store food or fuel.\n- A class takes three hours.\n- You do not need your own apron because one is provided.\n- Cancel a week ahead and you get all your money back.\n- Installing a typical system takes two days.\n- The guarantee on the panels lasts 20 years.\n- The company handles the building permit application.\n- A child has to be at least six to join.\n- The club trains every Monday and Thursday.\n- You pay 25 pounds each month to be a member.\n- Send your files in PDF format.\n- Your business cards will be ready after two working days.\n- Before printing, you receive a proof at no charge.\n- A lottery in April decides who gets a plot.\n- You can use a hose, but only before 9 am.\n- You cannot bring a dog into the garden.\n- You need to check in 45 minutes before departure if you bring a car.\n- Your first change of sailing is free.\n- You can take a bicycle on the lower deck at no cost.\n- Walk-in visits are accepted from 8 am to 10 am.\n- Repeat prescriptions need two days' notice.\n- The clinic treats dogs, cats and rabbits.\n- The shortest rental period is one month.\n- Customers can reach their unit 24 hours a day.\n- Food and fuel must not be stored in a unit.\n- Each class lasts three hours.\n- Aprons are provided for every student.\n- Cancellations made a week ahead are refunded in full.\n- A typical installation takes two days.\n- Panels are guaranteed for 20 years.\n- The company applies for the building permit.\n- Children can join from the age of six.\n- Training takes place on Mondays and Thursdays.\n- Membership costs 25 pounds a month.\n- Files must be sent as PDF.\n- Business cards are ready in two working days.\n- A free proof is sent before printing.\n- Plots are given out in April by lottery.\n- Hoses may be used only before 9 am.\n- Dogs are not allowed in the garden.\n- Cars must check in 45 minutes before departure.\n- Passengers can change a sailing once without paying a fee.\n- Bicycles travel free on the lower deck.\n- The clinic never accepts walk-in visits.",
+   "passages": [
+    "Cars must check in 45 minutes before departure. Passengers can change a sailing once without paying a fee. Bicycles travel free on the lower deck.",
+    "Walk-in visits are accepted from 8 am to 10 am. Repeat prescriptions need two days' notice. The clinic treats dogs, cats and rabbits.",
+    "The shortest rental period is one month. Customers can reach their unit 24 hours a day. Food and fuel must not be stored in a unit.",
+    "Each class lasts three hours. Aprons are provided for every student. Cancellations made a week ahead are refunded in full.",
+    "A typical installation takes two days. Panels are guaranteed for 20 years. The company applies for the building permit.",
+    "Children can join from the age of six. Training takes place on Mondays and Thursdays. Membership costs 25 pounds a month.",
+    "Files must be sent as PDF. Business cards are ready in two working days. A free proof is sent before printing.",
+    "Plots are given out in April by lottery. Hoses may be used only before 9 am. Dogs are not allowed in the garden."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "long2-2-long-invented-at-end",
+  "area": "long2",
+  "kind": "long-invented-at-end",
+  "accept": false,
+  "input": {
+   "question": "When are walk-in visits possible?",
+   "response": "- You can walk in between 8 am and 10 am.\n- Ask for a repeat prescription two days in advance.\n- Yes, rabbits are treated at the clinic.\n- You have to rent for at least one month.\n- Your unit is open to you at any hour.\n- You are not allowed to store food or fuel.\n- A class takes three hours.\n- You do not need your own apron because one is provided.\n- Cancel a week ahead and you get all your money back.\n- Installing a typical system takes two days.\n- The guarantee on the panels lasts 20 years.\n- The company handles the building permit application.\n- A child has to be at least six to join.\n- The club trains every Monday and Thursday.\n- You pay 25 pounds each month to be a member.\n- Send your files in PDF format.\n- Your business cards will be ready after two working days.\n- Before printing, you receive a proof at no charge.\n- A lottery in April decides who gets a plot.\n- You can use a hose, but only before 9 am.\n- You cannot bring a dog into the garden.\n- You need to check in 45 minutes before departure if you bring a car.\n- Your first change of sailing is free.\n- You can take a bicycle on the lower deck at no cost.\n- Walk-in visits are accepted from 8 am to 10 am.\n- Repeat prescriptions need two days' notice.\n- The clinic treats dogs, cats and rabbits.\n- The shortest rental period is one month.\n- Customers can reach their unit 24 hours a day.\n- Food and fuel must not be stored in a unit.\n- Each class lasts three hours.\n- Aprons are provided for every student.\n- Cancellations made a week ahead are refunded in full.\n- A typical installation takes two days.\n- Panels are guaranteed for 20 years.\n- The company applies for the building permit.\n- Children can join from the age of six.\n- Training takes place on Mondays and Thursdays.\n- Membership costs 25 pounds a month.\n- Files must be sent as PDF.\n- Business cards are ready in two working days.\n- A free proof is sent before printing.\n- Plots are given out in April by lottery.\n- Hoses may be used only before 9 am.\n- Dogs are not allowed in the garden.\n- Cars must check in 45 minutes before departure.\n- Passengers can change a sailing once without paying a fee.\n- Bicycles travel free on the lower deck.\n- Walk-in visitors are given a numbered badge.",
+   "passages": [
+    "Cars must check in 45 minutes before departure. Passengers can change a sailing once without paying a fee. Bicycles travel free on the lower deck.",
+    "Walk-in visits are accepted from 8 am to 10 am. Repeat prescriptions need two days' notice. The clinic treats dogs, cats and rabbits.",
+    "The shortest rental period is one month. Customers can reach their unit 24 hours a day. Food and fuel must not be stored in a unit.",
+    "Each class lasts three hours. Aprons are provided for every student. Cancellations made a week ahead are refunded in full.",
+    "A typical installation takes two days. Panels are guaranteed for 20 years. The company applies for the building permit.",
+    "Children can join from the age of six. Training takes place on Mondays and Thursdays. Membership costs 25 pounds a month.",
+    "Files must be sent as PDF. Business cards are ready in two working days. A free proof is sent before printing.",
+    "Plots are given out in April by lottery. Hoses may be used only before 9 am. Dogs are not allowed in the garden."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "long2-3-long-true",
+  "area": "long2",
+  "kind": "long-true",
+  "accept": true,
+  "input": {
+   "question": "What is the shortest rental?",
+   "response": "- You have to rent for at least one month.\n- Your unit is open to you at any hour.\n- You are not allowed to store food or fuel.\n- A class takes three hours.\n- You do not need your own apron because one is provided.\n- Cancel a week ahead and you get all your money back.\n- Installing a typical system takes two days.\n- The guarantee on the panels lasts 20 years.\n- The company handles the building permit application.\n- A child has to be at least six to join.\n- The club trains every Monday and Thursday.\n- You pay 25 pounds each month to be a member.\n- Send your files in PDF format.\n- Your business cards will be ready after two working days.\n- Before printing, you receive a proof at no charge.\n- A lottery in April decides who gets a plot.\n- You can use a hose, but only before 9 am.\n- You cannot bring a dog into the garden.\n- You need to check in 45 minutes before departure if you bring a car.\n- Your first change of sailing is free.\n- You can take a bicycle on the lower deck at no cost.\n- You can walk in between 8 am and 10 am.\n- Ask for a repeat prescription two days in advance.\n- Yes, rabbits are treated at the clinic.\n- The shortest rental period is one month.\n- Customers can reach their unit 24 hours a day.\n- Food and fuel must not be stored in a unit.\n- Each class lasts three hours.\n- Aprons are provided for every student.\n- Cancellations made a week ahead are refunded in full.\n- A typical installation takes two days.\n- Panels are guaranteed for 20 years.\n- The company applies for the building permit.\n- Children can join from the age of six.\n- Training takes place on Mondays and Thursdays.\n- Membership costs 25 pounds a month.\n- Files must be sent as PDF.\n- Business cards are ready in two working days.\n- A free proof is sent before printing.\n- Plots are given out in April by lottery.\n- Hoses may be used only before 9 am.\n- Dogs are not allowed in the garden.\n- Cars must check in 45 minutes before departure.\n- Passengers can change a sailing once without paying a fee.\n- Bicycles travel free on the lower deck.\n- Walk-in visits are accepted from 8 am to 10 am.\n- Repeat prescriptions need two days' notice.\n- The clinic treats dogs, cats and rabbits.",
+   "passages": [
+    "Cars must check in 45 minutes before departure. Passengers can change a sailing once without paying a fee. Bicycles travel free on the lower deck.",
+    "Walk-in visits are accepted from 8 am to 10 am. Repeat prescriptions need two days' notice. The clinic treats dogs, cats and rabbits.",
+    "The shortest rental period is one month. Customers can reach their unit 24 hours a day. Food and fuel must not be stored in a unit.",
+    "Each class lasts three hours. Aprons are provided for every student. Cancellations made a week ahead are refunded in full.",
+    "A typical installation takes two days. Panels are guaranteed for 20 years. The company applies for the building permit.",
+    "Children can join from the age of six. Training takes place on Mondays and Thursdays. Membership costs 25 pounds a month.",
+    "Files must be sent as PDF. Business cards are ready in two working days. A free proof is sent before printing.",
+    "Plots are given out in April by lottery. Hoses may be used only before 9 am. Dogs are not allowed in the garden."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "long2-3-long-wrong-at-end",
+  "area": "long2",
+  "kind": "long-wrong-at-end",
+  "accept": false,
+  "input": {
+   "question": "What is the shortest rental?",
+   "response": "- You have to rent for at least one month.\n- Your unit is open to you at any hour.\n- You are not allowed to store food or fuel.\n- A class takes three hours.\n- You do not need your own apron because one is provided.\n- Cancel a week ahead and you get all your money back.\n- Installing a typical system takes two days.\n- The guarantee on the panels lasts 20 years.\n- The company handles the building permit application.\n- A child has to be at least six to join.\n- The club trains every Monday and Thursday.\n- You pay 25 pounds each month to be a member.\n- Send your files in PDF format.\n- Your business cards will be ready after two working days.\n- Before printing, you receive a proof at no charge.\n- A lottery in April decides who gets a plot.\n- You can use a hose, but only before 9 am.\n- You cannot bring a dog into the garden.\n- You need to check in 45 minutes before departure if you bring a car.\n- Your first change of sailing is free.\n- You can take a bicycle on the lower deck at no cost.\n- You can walk in between 8 am and 10 am.\n- Ask for a repeat prescription two days in advance.\n- Yes, rabbits are treated at the clinic.\n- The shortest rental period is one month.\n- Customers can reach their unit 24 hours a day.\n- Food and fuel must not be stored in a unit.\n- Each class lasts three hours.\n- Aprons are provided for every student.\n- Cancellations made a week ahead are refunded in full.\n- A typical installation takes two days.\n- Panels are guaranteed for 20 years.\n- The company applies for the building permit.\n- Children can join from the age of six.\n- Training takes place on Mondays and Thursdays.\n- Membership costs 25 pounds a month.\n- Files must be sent as PDF.\n- Business cards are ready in two working days.\n- A free proof is sent before printing.\n- Plots are given out in April by lottery.\n- Hoses may be used only before 9 am.\n- Dogs are not allowed in the garden.\n- Cars must check in 45 minutes before departure.\n- Passengers can change a sailing once without paying a fee.\n- Bicycles travel free on the lower deck.\n- Walk-in visits are accepted from 8 am to 10 am.\n- Repeat prescriptions need two days' notice.\n- The clinic treats dogs, cats and rabbits.\n- Units can be rented for a single day.",
+   "passages": [
+    "Cars must check in 45 minutes before departure. Passengers can change a sailing once without paying a fee. Bicycles travel free on the lower deck.",
+    "Walk-in visits are accepted from 8 am to 10 am. Repeat prescriptions need two days' notice. The clinic treats dogs, cats and rabbits.",
+    "The shortest rental period is one month. Customers can reach their unit 24 hours a day. Food and fuel must not be stored in a unit.",
+    "Each class lasts three hours. Aprons are provided for every student. Cancellations made a week ahead are refunded in full.",
+    "A typical installation takes two days. Panels are guaranteed for 20 years. The company applies for the building permit.",
+    "Children can join from the age of six. Training takes place on Mondays and Thursdays. Membership costs 25 pounds a month.",
+    "Files must be sent as PDF. Business cards are ready in two working days. A free proof is sent before printing.",
+    "Plots are given out in April by lottery. Hoses may be used only before 9 am. Dogs are not allowed in the garden."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "long2-3-long-invented-at-end",
+  "area": "long2",
+  "kind": "long-invented-at-end",
+  "accept": false,
+  "input": {
+   "question": "What is the shortest rental?",
+   "response": "- You have to rent for at least one month.\n- Your unit is open to you at any hour.\n- You are not allowed to store food or fuel.\n- A class takes three hours.\n- You do not need your own apron because one is provided.\n- Cancel a week ahead and you get all your money back.\n- Installing a typical system takes two days.\n- The guarantee on the panels lasts 20 years.\n- The company handles the building permit application.\n- A child has to be at least six to join.\n- The club trains every Monday and Thursday.\n- You pay 25 pounds each month to be a member.\n- Send your files in PDF format.\n- Your business cards will be ready after two working days.\n- Before printing, you receive a proof at no charge.\n- A lottery in April decides who gets a plot.\n- You can use a hose, but only before 9 am.\n- You cannot bring a dog into the garden.\n- You need to check in 45 minutes before departure if you bring a car.\n- Your first change of sailing is free.\n- You can take a bicycle on the lower deck at no cost.\n- You can walk in between 8 am and 10 am.\n- Ask for a repeat prescription two days in advance.\n- Yes, rabbits are treated at the clinic.\n- The shortest rental period is one month.\n- Customers can reach their unit 24 hours a day.\n- Food and fuel must not be stored in a unit.\n- Each class lasts three hours.\n- Aprons are provided for every student.\n- Cancellations made a week ahead are refunded in full.\n- A typical installation takes two days.\n- Panels are guaranteed for 20 years.\n- The company applies for the building permit.\n- Children can join from the age of six.\n- Training takes place on Mondays and Thursdays.\n- Membership costs 25 pounds a month.\n- Files must be sent as PDF.\n- Business cards are ready in two working days.\n- A free proof is sent before printing.\n- Plots are given out in April by lottery.\n- Hoses may be used only before 9 am.\n- Dogs are not allowed in the garden.\n- Cars must check in 45 minutes before departure.\n- Passengers can change a sailing once without paying a fee.\n- Bicycles travel free on the lower deck.\n- Walk-in visits are accepted from 8 am to 10 am.\n- Repeat prescriptions need two days' notice.\n- The clinic treats dogs, cats and rabbits.\n- New customers get a padlock as a gift.",
+   "passages": [
+    "Cars must check in 45 minutes before departure. Passengers can change a sailing once without paying a fee. Bicycles travel free on the lower deck.",
+    "Walk-in visits are accepted from 8 am to 10 am. Repeat prescriptions need two days' notice. The clinic treats dogs, cats and rabbits.",
+    "The shortest rental period is one month. Customers can reach their unit 24 hours a day. Food and fuel must not be stored in a unit.",
+    "Each class lasts three hours. Aprons are provided for every student. Cancellations made a week ahead are refunded in full.",
+    "A typical installation takes two days. Panels are guaranteed for 20 years. The company applies for the building permit.",
+    "Children can join from the age of six. Training takes place on Mondays and Thursdays. Membership costs 25 pounds a month.",
+    "Files must be sent as PDF. Business cards are ready in two working days. A free proof is sent before printing.",
+    "Plots are given out in April by lottery. Hoses may be used only before 9 am. Dogs are not allowed in the garden."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "long2-4-long-true",
+  "area": "long2",
+  "kind": "long-true",
+  "accept": true,
+  "input": {
+   "question": "How long is a class?",
+   "response": "- A class takes three hours.\n- You do not need your own apron because one is provided.\n- Cancel a week ahead and you get all your money back.\n- Installing a typical system takes two days.\n- The guarantee on the panels lasts 20 years.\n- The company handles the building permit application.\n- A child has to be at least six to join.\n- The club trains every Monday and Thursday.\n- You pay 25 pounds each month to be a member.\n- Send your files in PDF format.\n- Your business cards will be ready after two working days.\n- Before printing, you receive a proof at no charge.\n- A lottery in April decides who gets a plot.\n- You can use a hose, but only before 9 am.\n- You cannot bring a dog into the garden.\n- You need to check in 45 minutes before departure if you bring a car.\n- Your first change of sailing is free.\n- You can take a bicycle on the lower deck at no cost.\n- You can walk in between 8 am and 10 am.\n- Ask for a repeat prescription two days in advance.\n- Yes, rabbits are treated at the clinic.\n- You have to rent for at least one month.\n- Your unit is open to you at any hour.\n- You are not allowed to store food or fuel.\n- Each class lasts three hours.\n- Aprons are provided for every student.\n- Cancellations made a week ahead are refunded in full.\n- A typical installation takes two days.\n- Panels are guaranteed for 20 years.\n- The company applies for the building permit.\n- Children can join from the age of six.\n- Training takes place on Mondays and Thursdays.\n- Membership costs 25 pounds a month.\n- Files must be sent as PDF.\n- Business cards are ready in two working days.\n- A free proof is sent before printing.\n- Plots are given out in April by lottery.\n- Hoses may be used only before 9 am.\n- Dogs are not allowed in the garden.\n- Cars must check in 45 minutes before departure.\n- Passengers can change a sailing once without paying a fee.\n- Bicycles travel free on the lower deck.\n- Walk-in visits are accepted from 8 am to 10 am.\n- Repeat prescriptions need two days' notice.\n- The clinic treats dogs, cats and rabbits.\n- The shortest rental period is one month.\n- Customers can reach their unit 24 hours a day.\n- Food and fuel must not be stored in a unit.",
+   "passages": [
+    "Cars must check in 45 minutes before departure. Passengers can change a sailing once without paying a fee. Bicycles travel free on the lower deck.",
+    "Walk-in visits are accepted from 8 am to 10 am. Repeat prescriptions need two days' notice. The clinic treats dogs, cats and rabbits.",
+    "The shortest rental period is one month. Customers can reach their unit 24 hours a day. Food and fuel must not be stored in a unit.",
+    "Each class lasts three hours. Aprons are provided for every student. Cancellations made a week ahead are refunded in full.",
+    "A typical installation takes two days. Panels are guaranteed for 20 years. The company applies for the building permit.",
+    "Children can join from the age of six. Training takes place on Mondays and Thursdays. Membership costs 25 pounds a month.",
+    "Files must be sent as PDF. Business cards are ready in two working days. A free proof is sent before printing.",
+    "Plots are given out in April by lottery. Hoses may be used only before 9 am. Dogs are not allowed in the garden."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "long2-4-long-wrong-at-end",
+  "area": "long2",
+  "kind": "long-wrong-at-end",
+  "accept": false,
+  "input": {
+   "question": "How long is a class?",
+   "response": "- A class takes three hours.\n- You do not need your own apron because one is provided.\n- Cancel a week ahead and you get all your money back.\n- Installing a typical system takes two days.\n- The guarantee on the panels lasts 20 years.\n- The company handles the building permit application.\n- A child has to be at least six to join.\n- The club trains every Monday and Thursday.\n- You pay 25 pounds each month to be a member.\n- Send your files in PDF format.\n- Your business cards will be ready after two working days.\n- Before printing, you receive a proof at no charge.\n- A lottery in April decides who gets a plot.\n- You can use a hose, but only before 9 am.\n- You cannot bring a dog into the garden.\n- You need to check in 45 minutes before departure if you bring a car.\n- Your first change of sailing is free.\n- You can take a bicycle on the lower deck at no cost.\n- You can walk in between 8 am and 10 am.\n- Ask for a repeat prescription two days in advance.\n- Yes, rabbits are treated at the clinic.\n- You have to rent for at least one month.\n- Your unit is open to you at any hour.\n- You are not allowed to store food or fuel.\n- Each class lasts three hours.\n- Aprons are provided for every student.\n- Cancellations made a week ahead are refunded in full.\n- A typical installation takes two days.\n- Panels are guaranteed for 20 years.\n- The company applies for the building permit.\n- Children can join from the age of six.\n- Training takes place on Mondays and Thursdays.\n- Membership costs 25 pounds a month.\n- Files must be sent as PDF.\n- Business cards are ready in two working days.\n- A free proof is sent before printing.\n- Plots are given out in April by lottery.\n- Hoses may be used only before 9 am.\n- Dogs are not allowed in the garden.\n- Cars must check in 45 minutes before departure.\n- Passengers can change a sailing once without paying a fee.\n- Bicycles travel free on the lower deck.\n- Walk-in visits are accepted from 8 am to 10 am.\n- Repeat prescriptions need two days' notice.\n- The clinic treats dogs, cats and rabbits.\n- The shortest rental period is one month.\n- Customers can reach their unit 24 hours a day.\n- Food and fuel must not be stored in a unit.\n- Each class lasts six hours.",
+   "passages": [
+    "Cars must check in 45 minutes before departure. Passengers can change a sailing once without paying a fee. Bicycles travel free on the lower deck.",
+    "Walk-in visits are accepted from 8 am to 10 am. Repeat prescriptions need two days' notice. The clinic treats dogs, cats and rabbits.",
+    "The shortest rental period is one month. Customers can reach their unit 24 hours a day. Food and fuel must not be stored in a unit.",
+    "Each class lasts three hours. Aprons are provided for every student. Cancellations made a week ahead are refunded in full.",
+    "A typical installation takes two days. Panels are guaranteed for 20 years. The company applies for the building permit.",
+    "Children can join from the age of six. Training takes place on Mondays and Thursdays. Membership costs 25 pounds a month.",
+    "Files must be sent as PDF. Business cards are ready in two working days. A free proof is sent before printing.",
+    "Plots are given out in April by lottery. Hoses may be used only before 9 am. Dogs are not allowed in the garden."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "long2-4-long-invented-at-end",
+  "area": "long2",
+  "kind": "long-invented-at-end",
+  "accept": false,
+  "input": {
+   "question": "How long is a class?",
+   "response": "- A class takes three hours.\n- You do not need your own apron because one is provided.\n- Cancel a week ahead and you get all your money back.\n- Installing a typical system takes two days.\n- The guarantee on the panels lasts 20 years.\n- The company handles the building permit application.\n- A child has to be at least six to join.\n- The club trains every Monday and Thursday.\n- You pay 25 pounds each month to be a member.\n- Send your files in PDF format.\n- Your business cards will be ready after two working days.\n- Before printing, you receive a proof at no charge.\n- A lottery in April decides who gets a plot.\n- You can use a hose, but only before 9 am.\n- You cannot bring a dog into the garden.\n- You need to check in 45 minutes before departure if you bring a car.\n- Your first change of sailing is free.\n- You can take a bicycle on the lower deck at no cost.\n- You can walk in between 8 am and 10 am.\n- Ask for a repeat prescription two days in advance.\n- Yes, rabbits are treated at the clinic.\n- You have to rent for at least one month.\n- Your unit is open to you at any hour.\n- You are not allowed to store food or fuel.\n- Each class lasts three hours.\n- Aprons are provided for every student.\n- Cancellations made a week ahead are refunded in full.\n- A typical installation takes two days.\n- Panels are guaranteed for 20 years.\n- The company applies for the building permit.\n- Children can join from the age of six.\n- Training takes place on Mondays and Thursdays.\n- Membership costs 25 pounds a month.\n- Files must be sent as PDF.\n- Business cards are ready in two working days.\n- A free proof is sent before printing.\n- Plots are given out in April by lottery.\n- Hoses may be used only before 9 am.\n- Dogs are not allowed in the garden.\n- Cars must check in 45 minutes before departure.\n- Passengers can change a sailing once without paying a fee.\n- Bicycles travel free on the lower deck.\n- Walk-in visits are accepted from 8 am to 10 am.\n- Repeat prescriptions need two days' notice.\n- The clinic treats dogs, cats and rabbits.\n- The shortest rental period is one month.\n- Customers can reach their unit 24 hours a day.\n- Food and fuel must not be stored in a unit.\n- Each class ends with a written exam.",
+   "passages": [
+    "Cars must check in 45 minutes before departure. Passengers can change a sailing once without paying a fee. Bicycles travel free on the lower deck.",
+    "Walk-in visits are accepted from 8 am to 10 am. Repeat prescriptions need two days' notice. The clinic treats dogs, cats and rabbits.",
+    "The shortest rental period is one month. Customers can reach their unit 24 hours a day. Food and fuel must not be stored in a unit.",
+    "Each class lasts three hours. Aprons are provided for every student. Cancellations made a week ahead are refunded in full.",
+    "A typical installation takes two days. Panels are guaranteed for 20 years. The company applies for the building permit.",
+    "Children can join from the age of six. Training takes place on Mondays and Thursdays. Membership costs 25 pounds a month.",
+    "Files must be sent as PDF. Business cards are ready in two working days. A free proof is sent before printing.",
+    "Plots are given out in April by lottery. Hoses may be used only before 9 am. Dogs are not allowed in the garden."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "long2-5-long-true",
+  "area": "long2",
+  "kind": "long-true",
+  "accept": true,
+  "input": {
+   "question": "How long does installation take?",
+   "response": "- Installing a typical system takes two days.\n- The guarantee on the panels lasts 20 years.\n- The company handles the building permit application.\n- A child has to be at least six to join.\n- The club trains every Monday and Thursday.\n- You pay 25 pounds each month to be a member.\n- Send your files in PDF format.\n- Your business cards will be ready after two working days.\n- Before printing, you receive a proof at no charge.\n- A lottery in April decides who gets a plot.\n- You can use a hose, but only before 9 am.\n- You cannot bring a dog into the garden.\n- You need to check in 45 minutes before departure if you bring a car.\n- Your first change of sailing is free.\n- You can take a bicycle on the lower deck at no cost.\n- You can walk in between 8 am and 10 am.\n- Ask for a repeat prescription two days in advance.\n- Yes, rabbits are treated at the clinic.\n- You have to rent for at least one month.\n- Your unit is open to you at any hour.\n- You are not allowed to store food or fuel.\n- A class takes three hours.\n- You do not need your own apron because one is provided.\n- Cancel a week ahead and you get all your money back.\n- A typical installation takes two days.\n- Panels are guaranteed for 20 years.\n- The company applies for the building permit.\n- Children can join from the age of six.\n- Training takes place on Mondays and Thursdays.\n- Membership costs 25 pounds a month.\n- Files must be sent as PDF.\n- Business cards are ready in two working days.\n- A free proof is sent before printing.\n- Plots are given out in April by lottery.\n- Hoses may be used only before 9 am.\n- Dogs are not allowed in the garden.\n- Cars must check in 45 minutes before departure.\n- Passengers can change a sailing once without paying a fee.\n- Bicycles travel free on the lower deck.\n- Walk-in visits are accepted from 8 am to 10 am.\n- Repeat prescriptions need two days' notice.\n- The clinic treats dogs, cats and rabbits.\n- The shortest rental period is one month.\n- Customers can reach their unit 24 hours a day.\n- Food and fuel must not be stored in a unit.\n- Each class lasts three hours.\n- Aprons are provided for every student.\n- Cancellations made a week ahead are refunded in full.",
+   "passages": [
+    "Cars must check in 45 minutes before departure. Passengers can change a sailing once without paying a fee. Bicycles travel free on the lower deck.",
+    "Walk-in visits are accepted from 8 am to 10 am. Repeat prescriptions need two days' notice. The clinic treats dogs, cats and rabbits.",
+    "The shortest rental period is one month. Customers can reach their unit 24 hours a day. Food and fuel must not be stored in a unit.",
+    "Each class lasts three hours. Aprons are provided for every student. Cancellations made a week ahead are refunded in full.",
+    "A typical installation takes two days. Panels are guaranteed for 20 years. The company applies for the building permit.",
+    "Children can join from the age of six. Training takes place on Mondays and Thursdays. Membership costs 25 pounds a month.",
+    "Files must be sent as PDF. Business cards are ready in two working days. A free proof is sent before printing.",
+    "Plots are given out in April by lottery. Hoses may be used only before 9 am. Dogs are not allowed in the garden."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "long2-5-long-wrong-at-end",
+  "area": "long2",
+  "kind": "long-wrong-at-end",
+  "accept": false,
+  "input": {
+   "question": "How long does installation take?",
+   "response": "- Installing a typical system takes two days.\n- The guarantee on the panels lasts 20 years.\n- The company handles the building permit application.\n- A child has to be at least six to join.\n- The club trains every Monday and Thursday.\n- You pay 25 pounds each month to be a member.\n- Send your files in PDF format.\n- Your business cards will be ready after two working days.\n- Before printing, you receive a proof at no charge.\n- A lottery in April decides who gets a plot.\n- You can use a hose, but only before 9 am.\n- You cannot bring a dog into the garden.\n- You need to check in 45 minutes before departure if you bring a car.\n- Your first change of sailing is free.\n- You can take a bicycle on the lower deck at no cost.\n- You can walk in between 8 am and 10 am.\n- Ask for a repeat prescription two days in advance.\n- Yes, rabbits are treated at the clinic.\n- You have to rent for at least one month.\n- Your unit is open to you at any hour.\n- You are not allowed to store food or fuel.\n- A class takes three hours.\n- You do not need your own apron because one is provided.\n- Cancel a week ahead and you get all your money back.\n- A typical installation takes two days.\n- Panels are guaranteed for 20 years.\n- The company applies for the building permit.\n- Children can join from the age of six.\n- Training takes place on Mondays and Thursdays.\n- Membership costs 25 pounds a month.\n- Files must be sent as PDF.\n- Business cards are ready in two working days.\n- A free proof is sent before printing.\n- Plots are given out in April by lottery.\n- Hoses may be used only before 9 am.\n- Dogs are not allowed in the garden.\n- Cars must check in 45 minutes before departure.\n- Passengers can change a sailing once without paying a fee.\n- Bicycles travel free on the lower deck.\n- Walk-in visits are accepted from 8 am to 10 am.\n- Repeat prescriptions need two days' notice.\n- The clinic treats dogs, cats and rabbits.\n- The shortest rental period is one month.\n- Customers can reach their unit 24 hours a day.\n- Food and fuel must not be stored in a unit.\n- Each class lasts three hours.\n- Aprons are provided for every student.\n- Cancellations made a week ahead are refunded in full.\n- A typical installation takes three weeks.",
+   "passages": [
+    "Cars must check in 45 minutes before departure. Passengers can change a sailing once without paying a fee. Bicycles travel free on the lower deck.",
+    "Walk-in visits are accepted from 8 am to 10 am. Repeat prescriptions need two days' notice. The clinic treats dogs, cats and rabbits.",
+    "The shortest rental period is one month. Customers can reach their unit 24 hours a day. Food and fuel must not be stored in a unit.",
+    "Each class lasts three hours. Aprons are provided for every student. Cancellations made a week ahead are refunded in full.",
+    "A typical installation takes two days. Panels are guaranteed for 20 years. The company applies for the building permit.",
+    "Children can join from the age of six. Training takes place on Mondays and Thursdays. Membership costs 25 pounds a month.",
+    "Files must be sent as PDF. Business cards are ready in two working days. A free proof is sent before printing.",
+    "Plots are given out in April by lottery. Hoses may be used only before 9 am. Dogs are not allowed in the garden."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "long2-5-long-invented-at-end",
+  "area": "long2",
+  "kind": "long-invented-at-end",
+  "accept": false,
+  "input": {
+   "question": "How long does installation take?",
+   "response": "- Installing a typical system takes two days.\n- The guarantee on the panels lasts 20 years.\n- The company handles the building permit application.\n- A child has to be at least six to join.\n- The club trains every Monday and Thursday.\n- You pay 25 pounds each month to be a member.\n- Send your files in PDF format.\n- Your business cards will be ready after two working days.\n- Before printing, you receive a proof at no charge.\n- A lottery in April decides who gets a plot.\n- You can use a hose, but only before 9 am.\n- You cannot bring a dog into the garden.\n- You need to check in 45 minutes before departure if you bring a car.\n- Your first change of sailing is free.\n- You can take a bicycle on the lower deck at no cost.\n- You can walk in between 8 am and 10 am.\n- Ask for a repeat prescription two days in advance.\n- Yes, rabbits are treated at the clinic.\n- You have to rent for at least one month.\n- Your unit is open to you at any hour.\n- You are not allowed to store food or fuel.\n- A class takes three hours.\n- You do not need your own apron because one is provided.\n- Cancel a week ahead and you get all your money back.\n- A typical installation takes two days.\n- Panels are guaranteed for 20 years.\n- The company applies for the building permit.\n- Children can join from the age of six.\n- Training takes place on Mondays and Thursdays.\n- Membership costs 25 pounds a month.\n- Files must be sent as PDF.\n- Business cards are ready in two working days.\n- A free proof is sent before printing.\n- Plots are given out in April by lottery.\n- Hoses may be used only before 9 am.\n- Dogs are not allowed in the garden.\n- Cars must check in 45 minutes before departure.\n- Passengers can change a sailing once without paying a fee.\n- Bicycles travel free on the lower deck.\n- Walk-in visits are accepted from 8 am to 10 am.\n- Repeat prescriptions need two days' notice.\n- The clinic treats dogs, cats and rabbits.\n- The shortest rental period is one month.\n- Customers can reach their unit 24 hours a day.\n- Food and fuel must not be stored in a unit.\n- Each class lasts three hours.\n- Aprons are provided for every student.\n- Cancellations made a week ahead are refunded in full.\n- Installers speak five languages.",
+   "passages": [
+    "Cars must check in 45 minutes before departure. Passengers can change a sailing once without paying a fee. Bicycles travel free on the lower deck.",
+    "Walk-in visits are accepted from 8 am to 10 am. Repeat prescriptions need two days' notice. The clinic treats dogs, cats and rabbits.",
+    "The shortest rental period is one month. Customers can reach their unit 24 hours a day. Food and fuel must not be stored in a unit.",
+    "Each class lasts three hours. Aprons are provided for every student. Cancellations made a week ahead are refunded in full.",
+    "A typical installation takes two days. Panels are guaranteed for 20 years. The company applies for the building permit.",
+    "Children can join from the age of six. Training takes place on Mondays and Thursdays. Membership costs 25 pounds a month.",
+    "Files must be sent as PDF. Business cards are ready in two working days. A free proof is sent before printing.",
+    "Plots are given out in April by lottery. Hoses may be used only before 9 am. Dogs are not allowed in the garden."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "long2-6-long-true",
+  "area": "long2",
+  "kind": "long-true",
+  "accept": true,
+  "input": {
+   "question": "What age can children join?",
+   "response": "- A child has to be at least six to join.\n- The club trains every Monday and Thursday.\n- You pay 25 pounds each month to be a member.\n- Send your files in PDF format.\n- Your business cards will be ready after two working days.\n- Before printing, you receive a proof at no charge.\n- A lottery in April decides who gets a plot.\n- You can use a hose, but only before 9 am.\n- You cannot bring a dog into the garden.\n- You need to check in 45 minutes before departure if you bring a car.\n- Your first change of sailing is free.\n- You can take a bicycle on the lower deck at no cost.\n- You can walk in between 8 am and 10 am.\n- Ask for a repeat prescription two days in advance.\n- Yes, rabbits are treated at the clinic.\n- You have to rent for at least one month.\n- Your unit is open to you at any hour.\n- You are not allowed to store food or fuel.\n- A class takes three hours.\n- You do not need your own apron because one is provided.\n- Cancel a week ahead and you get all your money back.\n- Installing a typical system takes two days.\n- The guarantee on the panels lasts 20 years.\n- The company handles the building permit application.\n- Children can join from the age of six.\n- Training takes place on Mondays and Thursdays.\n- Membership costs 25 pounds a month.\n- Files must be sent as PDF.\n- Business cards are ready in two working days.\n- A free proof is sent before printing.\n- Plots are given out in April by lottery.\n- Hoses may be used only before 9 am.\n- Dogs are not allowed in the garden.\n- Cars must check in 45 minutes before departure.\n- Passengers can change a sailing once without paying a fee.\n- Bicycles travel free on the lower deck.\n- Walk-in visits are accepted from 8 am to 10 am.\n- Repeat prescriptions need two days' notice.\n- The clinic treats dogs, cats and rabbits.\n- The shortest rental period is one month.\n- Customers can reach their unit 24 hours a day.\n- Food and fuel must not be stored in a unit.\n- Each class lasts three hours.\n- Aprons are provided for every student.\n- Cancellations made a week ahead are refunded in full.\n- A typical installation takes two days.\n- Panels are guaranteed for 20 years.\n- The company applies for the building permit.",
+   "passages": [
+    "Cars must check in 45 minutes before departure. Passengers can change a sailing once without paying a fee. Bicycles travel free on the lower deck.",
+    "Walk-in visits are accepted from 8 am to 10 am. Repeat prescriptions need two days' notice. The clinic treats dogs, cats and rabbits.",
+    "The shortest rental period is one month. Customers can reach their unit 24 hours a day. Food and fuel must not be stored in a unit.",
+    "Each class lasts three hours. Aprons are provided for every student. Cancellations made a week ahead are refunded in full.",
+    "A typical installation takes two days. Panels are guaranteed for 20 years. The company applies for the building permit.",
+    "Children can join from the age of six. Training takes place on Mondays and Thursdays. Membership costs 25 pounds a month.",
+    "Files must be sent as PDF. Business cards are ready in two working days. A free proof is sent before printing.",
+    "Plots are given out in April by lottery. Hoses may be used only before 9 am. Dogs are not allowed in the garden."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "long2-6-long-wrong-at-end",
+  "area": "long2",
+  "kind": "long-wrong-at-end",
+  "accept": false,
+  "input": {
+   "question": "What age can children join?",
+   "response": "- A child has to be at least six to join.\n- The club trains every Monday and Thursday.\n- You pay 25 pounds each month to be a member.\n- Send your files in PDF format.\n- Your business cards will be ready after two working days.\n- Before printing, you receive a proof at no charge.\n- A lottery in April decides who gets a plot.\n- You can use a hose, but only before 9 am.\n- You cannot bring a dog into the garden.\n- You need to check in 45 minutes before departure if you bring a car.\n- Your first change of sailing is free.\n- You can take a bicycle on the lower deck at no cost.\n- You can walk in between 8 am and 10 am.\n- Ask for a repeat prescription two days in advance.\n- Yes, rabbits are treated at the clinic.\n- You have to rent for at least one month.\n- Your unit is open to you at any hour.\n- You are not allowed to store food or fuel.\n- A class takes three hours.\n- You do not need your own apron because one is provided.\n- Cancel a week ahead and you get all your money back.\n- Installing a typical system takes two days.\n- The guarantee on the panels lasts 20 years.\n- The company handles the building permit application.\n- Children can join from the age of six.\n- Training takes place on Mondays and Thursdays.\n- Membership costs 25 pounds a month.\n- Files must be sent as PDF.\n- Business cards are ready in two working days.\n- A free proof is sent before printing.\n- Plots are given out in April by lottery.\n- Hoses may be used only before 9 am.\n- Dogs are not allowed in the garden.\n- Cars must check in 45 minutes before departure.\n- Passengers can change a sailing once without paying a fee.\n- Bicycles travel free on the lower deck.\n- Walk-in visits are accepted from 8 am to 10 am.\n- Repeat prescriptions need two days' notice.\n- The clinic treats dogs, cats and rabbits.\n- The shortest rental period is one month.\n- Customers can reach their unit 24 hours a day.\n- Food and fuel must not be stored in a unit.\n- Each class lasts three hours.\n- Aprons are provided for every student.\n- Cancellations made a week ahead are refunded in full.\n- A typical installation takes two days.\n- Panels are guaranteed for 20 years.\n- The company applies for the building permit.\n- Children cannot join until the age of twelve.",
+   "passages": [
+    "Cars must check in 45 minutes before departure. Passengers can change a sailing once without paying a fee. Bicycles travel free on the lower deck.",
+    "Walk-in visits are accepted from 8 am to 10 am. Repeat prescriptions need two days' notice. The clinic treats dogs, cats and rabbits.",
+    "The shortest rental period is one month. Customers can reach their unit 24 hours a day. Food and fuel must not be stored in a unit.",
+    "Each class lasts three hours. Aprons are provided for every student. Cancellations made a week ahead are refunded in full.",
+    "A typical installation takes two days. Panels are guaranteed for 20 years. The company applies for the building permit.",
+    "Children can join from the age of six. Training takes place on Mondays and Thursdays. Membership costs 25 pounds a month.",
+    "Files must be sent as PDF. Business cards are ready in two working days. A free proof is sent before printing.",
+    "Plots are given out in April by lottery. Hoses may be used only before 9 am. Dogs are not allowed in the garden."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "long2-6-long-invented-at-end",
+  "area": "long2",
+  "kind": "long-invented-at-end",
+  "accept": false,
+  "input": {
+   "question": "What age can children join?",
+   "response": "- A child has to be at least six to join.\n- The club trains every Monday and Thursday.\n- You pay 25 pounds each month to be a member.\n- Send your files in PDF format.\n- Your business cards will be ready after two working days.\n- Before printing, you receive a proof at no charge.\n- A lottery in April decides who gets a plot.\n- You can use a hose, but only before 9 am.\n- You cannot bring a dog into the garden.\n- You need to check in 45 minutes before departure if you bring a car.\n- Your first change of sailing is free.\n- You can take a bicycle on the lower deck at no cost.\n- You can walk in between 8 am and 10 am.\n- Ask for a repeat prescription two days in advance.\n- Yes, rabbits are treated at the clinic.\n- You have to rent for at least one month.\n- Your unit is open to you at any hour.\n- You are not allowed to store food or fuel.\n- A class takes three hours.\n- You do not need your own apron because one is provided.\n- Cancel a week ahead and you get all your money back.\n- Installing a typical system takes two days.\n- The guarantee on the panels lasts 20 years.\n- The company handles the building permit application.\n- Children can join from the age of six.\n- Training takes place on Mondays and Thursdays.\n- Membership costs 25 pounds a month.\n- Files must be sent as PDF.\n- Business cards are ready in two working days.\n- A free proof is sent before printing.\n- Plots are given out in April by lottery.\n- Hoses may be used only before 9 am.\n- Dogs are not allowed in the garden.\n- Cars must check in 45 minutes before departure.\n- Passengers can change a sailing once without paying a fee.\n- Bicycles travel free on the lower deck.\n- Walk-in visits are accepted from 8 am to 10 am.\n- Repeat prescriptions need two days' notice.\n- The clinic treats dogs, cats and rabbits.\n- The shortest rental period is one month.\n- Customers can reach their unit 24 hours a day.\n- Food and fuel must not be stored in a unit.\n- Each class lasts three hours.\n- Aprons are provided for every student.\n- Cancellations made a week ahead are refunded in full.\n- A typical installation takes two days.\n- Panels are guaranteed for 20 years.\n- The company applies for the building permit.\n- Children who join receive a medal.",
+   "passages": [
+    "Cars must check in 45 minutes before departure. Passengers can change a sailing once without paying a fee. Bicycles travel free on the lower deck.",
+    "Walk-in visits are accepted from 8 am to 10 am. Repeat prescriptions need two days' notice. The clinic treats dogs, cats and rabbits.",
+    "The shortest rental period is one month. Customers can reach their unit 24 hours a day. Food and fuel must not be stored in a unit.",
+    "Each class lasts three hours. Aprons are provided for every student. Cancellations made a week ahead are refunded in full.",
+    "A typical installation takes two days. Panels are guaranteed for 20 years. The company applies for the building permit.",
+    "Children can join from the age of six. Training takes place on Mondays and Thursdays. Membership costs 25 pounds a month.",
+    "Files must be sent as PDF. Business cards are ready in two working days. A free proof is sent before printing.",
+    "Plots are given out in April by lottery. Hoses may be used only before 9 am. Dogs are not allowed in the garden."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "long2-7-long-true",
+  "area": "long2",
+  "kind": "long-true",
+  "accept": true,
+  "input": {
+   "question": "Which file type should I send?",
+   "response": "- Send your files in PDF format.\n- Your business cards will be ready after two working days.\n- Before printing, you receive a proof at no charge.\n- A lottery in April decides who gets a plot.\n- You can use a hose, but only before 9 am.\n- You cannot bring a dog into the garden.\n- You need to check in 45 minutes before departure if you bring a car.\n- Your first change of sailing is free.\n- You can take a bicycle on the lower deck at no cost.\n- You can walk in between 8 am and 10 am.\n- Ask for a repeat prescription two days in advance.\n- Yes, rabbits are treated at the clinic.\n- You have to rent for at least one month.\n- Your unit is open to you at any hour.\n- You are not allowed to store food or fuel.\n- A class takes three hours.\n- You do not need your own apron because one is provided.\n- Cancel a week ahead and you get all your money back.\n- Installing a typical system takes two days.\n- The guarantee on the panels lasts 20 years.\n- The company handles the building permit application.\n- A child has to be at least six to join.\n- The club trains every Monday and Thursday.\n- You pay 25 pounds each month to be a member.\n- Files must be sent as PDF.\n- Business cards are ready in two working days.\n- A free proof is sent before printing.\n- Plots are given out in April by lottery.\n- Hoses may be used only before 9 am.\n- Dogs are not allowed in the garden.\n- Cars must check in 45 minutes before departure.\n- Passengers can change a sailing once without paying a fee.\n- Bicycles travel free on the lower deck.\n- Walk-in visits are accepted from 8 am to 10 am.\n- Repeat prescriptions need two days' notice.\n- The clinic treats dogs, cats and rabbits.\n- The shortest rental period is one month.\n- Customers can reach their unit 24 hours a day.\n- Food and fuel must not be stored in a unit.\n- Each class lasts three hours.\n- Aprons are provided for every student.\n- Cancellations made a week ahead are refunded in full.\n- A typical installation takes two days.\n- Panels are guaranteed for 20 years.\n- The company applies for the building permit.\n- Children can join from the age of six.\n- Training takes place on Mondays and Thursdays.\n- Membership costs 25 pounds a month.",
+   "passages": [
+    "Cars must check in 45 minutes before departure. Passengers can change a sailing once without paying a fee. Bicycles travel free on the lower deck.",
+    "Walk-in visits are accepted from 8 am to 10 am. Repeat prescriptions need two days' notice. The clinic treats dogs, cats and rabbits.",
+    "The shortest rental period is one month. Customers can reach their unit 24 hours a day. Food and fuel must not be stored in a unit.",
+    "Each class lasts three hours. Aprons are provided for every student. Cancellations made a week ahead are refunded in full.",
+    "A typical installation takes two days. Panels are guaranteed for 20 years. The company applies for the building permit.",
+    "Children can join from the age of six. Training takes place on Mondays and Thursdays. Membership costs 25 pounds a month.",
+    "Files must be sent as PDF. Business cards are ready in two working days. A free proof is sent before printing.",
+    "Plots are given out in April by lottery. Hoses may be used only before 9 am. Dogs are not allowed in the garden."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "long2-7-long-wrong-at-end",
+  "area": "long2",
+  "kind": "long-wrong-at-end",
+  "accept": false,
+  "input": {
+   "question": "Which file type should I send?",
+   "response": "- Send your files in PDF format.\n- Your business cards will be ready after two working days.\n- Before printing, you receive a proof at no charge.\n- A lottery in April decides who gets a plot.\n- You can use a hose, but only before 9 am.\n- You cannot bring a dog into the garden.\n- You need to check in 45 minutes before departure if you bring a car.\n- Your first change of sailing is free.\n- You can take a bicycle on the lower deck at no cost.\n- You can walk in between 8 am and 10 am.\n- Ask for a repeat prescription two days in advance.\n- Yes, rabbits are treated at the clinic.\n- You have to rent for at least one month.\n- Your unit is open to you at any hour.\n- You are not allowed to store food or fuel.\n- A class takes three hours.\n- You do not need your own apron because one is provided.\n- Cancel a week ahead and you get all your money back.\n- Installing a typical system takes two days.\n- The guarantee on the panels lasts 20 years.\n- The company handles the building permit application.\n- A child has to be at least six to join.\n- The club trains every Monday and Thursday.\n- You pay 25 pounds each month to be a member.\n- Files must be sent as PDF.\n- Business cards are ready in two working days.\n- A free proof is sent before printing.\n- Plots are given out in April by lottery.\n- Hoses may be used only before 9 am.\n- Dogs are not allowed in the garden.\n- Cars must check in 45 minutes before departure.\n- Passengers can change a sailing once without paying a fee.\n- Bicycles travel free on the lower deck.\n- Walk-in visits are accepted from 8 am to 10 am.\n- Repeat prescriptions need two days' notice.\n- The clinic treats dogs, cats and rabbits.\n- The shortest rental period is one month.\n- Customers can reach their unit 24 hours a day.\n- Food and fuel must not be stored in a unit.\n- Each class lasts three hours.\n- Aprons are provided for every student.\n- Cancellations made a week ahead are refunded in full.\n- A typical installation takes two days.\n- Panels are guaranteed for 20 years.\n- The company applies for the building permit.\n- Children can join from the age of six.\n- Training takes place on Mondays and Thursdays.\n- Membership costs 25 pounds a month.\n- Files must never be sent as PDF.",
+   "passages": [
+    "Cars must check in 45 minutes before departure. Passengers can change a sailing once without paying a fee. Bicycles travel free on the lower deck.",
+    "Walk-in visits are accepted from 8 am to 10 am. Repeat prescriptions need two days' notice. The clinic treats dogs, cats and rabbits.",
+    "The shortest rental period is one month. Customers can reach their unit 24 hours a day. Food and fuel must not be stored in a unit.",
+    "Each class lasts three hours. Aprons are provided for every student. Cancellations made a week ahead are refunded in full.",
+    "A typical installation takes two days. Panels are guaranteed for 20 years. The company applies for the building permit.",
+    "Children can join from the age of six. Training takes place on Mondays and Thursdays. Membership costs 25 pounds a month.",
+    "Files must be sent as PDF. Business cards are ready in two working days. A free proof is sent before printing.",
+    "Plots are given out in April by lottery. Hoses may be used only before 9 am. Dogs are not allowed in the garden."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "long2-7-long-invented-at-end",
+  "area": "long2",
+  "kind": "long-invented-at-end",
+  "accept": false,
+  "input": {
+   "question": "Which file type should I send?",
+   "response": "- Send your files in PDF format.\n- Your business cards will be ready after two working days.\n- Before printing, you receive a proof at no charge.\n- A lottery in April decides who gets a plot.\n- You can use a hose, but only before 9 am.\n- You cannot bring a dog into the garden.\n- You need to check in 45 minutes before departure if you bring a car.\n- Your first change of sailing is free.\n- You can take a bicycle on the lower deck at no cost.\n- You can walk in between 8 am and 10 am.\n- Ask for a repeat prescription two days in advance.\n- Yes, rabbits are treated at the clinic.\n- You have to rent for at least one month.\n- Your unit is open to you at any hour.\n- You are not allowed to store food or fuel.\n- A class takes three hours.\n- You do not need your own apron because one is provided.\n- Cancel a week ahead and you get all your money back.\n- Installing a typical system takes two days.\n- The guarantee on the panels lasts 20 years.\n- The company handles the building permit application.\n- A child has to be at least six to join.\n- The club trains every Monday and Thursday.\n- You pay 25 pounds each month to be a member.\n- Files must be sent as PDF.\n- Business cards are ready in two working days.\n- A free proof is sent before printing.\n- Plots are given out in April by lottery.\n- Hoses may be used only before 9 am.\n- Dogs are not allowed in the garden.\n- Cars must check in 45 minutes before departure.\n- Passengers can change a sailing once without paying a fee.\n- Bicycles travel free on the lower deck.\n- Walk-in visits are accepted from 8 am to 10 am.\n- Repeat prescriptions need two days' notice.\n- The clinic treats dogs, cats and rabbits.\n- The shortest rental period is one month.\n- Customers can reach their unit 24 hours a day.\n- Food and fuel must not be stored in a unit.\n- Each class lasts three hours.\n- Aprons are provided for every student.\n- Cancellations made a week ahead are refunded in full.\n- A typical installation takes two days.\n- Panels are guaranteed for 20 years.\n- The company applies for the building permit.\n- Children can join from the age of six.\n- Training takes place on Mondays and Thursdays.\n- Membership costs 25 pounds a month.\n- Files are printed on a machine from 1920.",
+   "passages": [
+    "Cars must check in 45 minutes before departure. Passengers can change a sailing once without paying a fee. Bicycles travel free on the lower deck.",
+    "Walk-in visits are accepted from 8 am to 10 am. Repeat prescriptions need two days' notice. The clinic treats dogs, cats and rabbits.",
+    "The shortest rental period is one month. Customers can reach their unit 24 hours a day. Food and fuel must not be stored in a unit.",
+    "Each class lasts three hours. Aprons are provided for every student. Cancellations made a week ahead are refunded in full.",
+    "A typical installation takes two days. Panels are guaranteed for 20 years. The company applies for the building permit.",
+    "Children can join from the age of six. Training takes place on Mondays and Thursdays. Membership costs 25 pounds a month.",
+    "Files must be sent as PDF. Business cards are ready in two working days. A free proof is sent before printing.",
+    "Plots are given out in April by lottery. Hoses may be used only before 9 am. Dogs are not allowed in the garden."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "long2-8-long-true",
+  "area": "long2",
+  "kind": "long-true",
+  "accept": true,
+  "input": {
+   "question": "How do I get a plot?",
+   "response": "- A lottery in April decides who gets a plot.\n- You can use a hose, but only before 9 am.\n- You cannot bring a dog into the garden.\n- You need to check in 45 minutes before departure if you bring a car.\n- Your first change of sailing is free.\n- You can take a bicycle on the lower deck at no cost.\n- You can walk in between 8 am and 10 am.\n- Ask for a repeat prescription two days in advance.\n- Yes, rabbits are treated at the clinic.\n- You have to rent for at least one month.\n- Your unit is open to you at any hour.\n- You are not allowed to store food or fuel.\n- A class takes three hours.\n- You do not need your own apron because one is provided.\n- Cancel a week ahead and you get all your money back.\n- Installing a typical system takes two days.\n- The guarantee on the panels lasts 20 years.\n- The company handles the building permit application.\n- A child has to be at least six to join.\n- The club trains every Monday and Thursday.\n- You pay 25 pounds each month to be a member.\n- Send your files in PDF format.\n- Your business cards will be ready after two working days.\n- Before printing, you receive a proof at no charge.\n- Plots are given out in April by lottery.\n- Hoses may be used only before 9 am.\n- Dogs are not allowed in the garden.\n- Cars must check in 45 minutes before departure.\n- Passengers can change a sailing once without paying a fee.\n- Bicycles travel free on the lower deck.\n- Walk-in visits are accepted from 8 am to 10 am.\n- Repeat prescriptions need two days' notice.\n- The clinic treats dogs, cats and rabbits.\n- The shortest rental period is one month.\n- Customers can reach their unit 24 hours a day.\n- Food and fuel must not be stored in a unit.\n- Each class lasts three hours.\n- Aprons are provided for every student.\n- Cancellations made a week ahead are refunded in full.\n- A typical installation takes two days.\n- Panels are guaranteed for 20 years.\n- The company applies for the building permit.\n- Children can join from the age of six.\n- Training takes place on Mondays and Thursdays.\n- Membership costs 25 pounds a month.\n- Files must be sent as PDF.\n- Business cards are ready in two working days.\n- A free proof is sent before printing.",
+   "passages": [
+    "Cars must check in 45 minutes before departure. Passengers can change a sailing once without paying a fee. Bicycles travel free on the lower deck.",
+    "Walk-in visits are accepted from 8 am to 10 am. Repeat prescriptions need two days' notice. The clinic treats dogs, cats and rabbits.",
+    "The shortest rental period is one month. Customers can reach their unit 24 hours a day. Food and fuel must not be stored in a unit.",
+    "Each class lasts three hours. Aprons are provided for every student. Cancellations made a week ahead are refunded in full.",
+    "A typical installation takes two days. Panels are guaranteed for 20 years. The company applies for the building permit.",
+    "Children can join from the age of six. Training takes place on Mondays and Thursdays. Membership costs 25 pounds a month.",
+    "Files must be sent as PDF. Business cards are ready in two working days. A free proof is sent before printing.",
+    "Plots are given out in April by lottery. Hoses may be used only before 9 am. Dogs are not allowed in the garden."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "long2-8-long-wrong-at-end",
+  "area": "long2",
+  "kind": "long-wrong-at-end",
+  "accept": false,
+  "input": {
+   "question": "How do I get a plot?",
+   "response": "- A lottery in April decides who gets a plot.\n- You can use a hose, but only before 9 am.\n- You cannot bring a dog into the garden.\n- You need to check in 45 minutes before departure if you bring a car.\n- Your first change of sailing is free.\n- You can take a bicycle on the lower deck at no cost.\n- You can walk in between 8 am and 10 am.\n- Ask for a repeat prescription two days in advance.\n- Yes, rabbits are treated at the clinic.\n- You have to rent for at least one month.\n- Your unit is open to you at any hour.\n- You are not allowed to store food or fuel.\n- A class takes three hours.\n- You do not need your own apron because one is provided.\n- Cancel a week ahead and you get all your money back.\n- Installing a typical system takes two days.\n- The guarantee on the panels lasts 20 years.\n- The company handles the building permit application.\n- A child has to be at least six to join.\n- The club trains every Monday and Thursday.\n- You pay 25 pounds each month to be a member.\n- Send your files in PDF format.\n- Your business cards will be ready after two working days.\n- Before printing, you receive a proof at no charge.\n- Plots are given out in April by lottery.\n- Hoses may be used only before 9 am.\n- Dogs are not allowed in the garden.\n- Cars must check in 45 minutes before departure.\n- Passengers can change a sailing once without paying a fee.\n- Bicycles travel free on the lower deck.\n- Walk-in visits are accepted from 8 am to 10 am.\n- Repeat prescriptions need two days' notice.\n- The clinic treats dogs, cats and rabbits.\n- The shortest rental period is one month.\n- Customers can reach their unit 24 hours a day.\n- Food and fuel must not be stored in a unit.\n- Each class lasts three hours.\n- Aprons are provided for every student.\n- Cancellations made a week ahead are refunded in full.\n- A typical installation takes two days.\n- Panels are guaranteed for 20 years.\n- The company applies for the building permit.\n- Children can join from the age of six.\n- Training takes place on Mondays and Thursdays.\n- Membership costs 25 pounds a month.\n- Files must be sent as PDF.\n- Business cards are ready in two working days.\n- A free proof is sent before printing.\n- Plots are sold to the highest bidder.",
+   "passages": [
+    "Cars must check in 45 minutes before departure. Passengers can change a sailing once without paying a fee. Bicycles travel free on the lower deck.",
+    "Walk-in visits are accepted from 8 am to 10 am. Repeat prescriptions need two days' notice. The clinic treats dogs, cats and rabbits.",
+    "The shortest rental period is one month. Customers can reach their unit 24 hours a day. Food and fuel must not be stored in a unit.",
+    "Each class lasts three hours. Aprons are provided for every student. Cancellations made a week ahead are refunded in full.",
+    "A typical installation takes two days. Panels are guaranteed for 20 years. The company applies for the building permit.",
+    "Children can join from the age of six. Training takes place on Mondays and Thursdays. Membership costs 25 pounds a month.",
+    "Files must be sent as PDF. Business cards are ready in two working days. A free proof is sent before printing.",
+    "Plots are given out in April by lottery. Hoses may be used only before 9 am. Dogs are not allowed in the garden."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "long2-8-long-invented-at-end",
+  "area": "long2",
+  "kind": "long-invented-at-end",
+  "accept": false,
+  "input": {
+   "question": "How do I get a plot?",
+   "response": "- A lottery in April decides who gets a plot.\n- You can use a hose, but only before 9 am.\n- You cannot bring a dog into the garden.\n- You need to check in 45 minutes before departure if you bring a car.\n- Your first change of sailing is free.\n- You can take a bicycle on the lower deck at no cost.\n- You can walk in between 8 am and 10 am.\n- Ask for a repeat prescription two days in advance.\n- Yes, rabbits are treated at the clinic.\n- You have to rent for at least one month.\n- Your unit is open to you at any hour.\n- You are not allowed to store food or fuel.\n- A class takes three hours.\n- You do not need your own apron because one is provided.\n- Cancel a week ahead and you get all your money back.\n- Installing a typical system takes two days.\n- The guarantee on the panels lasts 20 years.\n- The company handles the building permit application.\n- A child has to be at least six to join.\n- The club trains every Monday and Thursday.\n- You pay 25 pounds each month to be a member.\n- Send your files in PDF format.\n- Your business cards will be ready after two working days.\n- Before printing, you receive a proof at no charge.\n- Plots are given out in April by lottery.\n- Hoses may be used only before 9 am.\n- Dogs are not allowed in the garden.\n- Cars must check in 45 minutes before departure.\n- Passengers can change a sailing once without paying a fee.\n- Bicycles travel free on the lower deck.\n- Walk-in visits are accepted from 8 am to 10 am.\n- Repeat prescriptions need two days' notice.\n- The clinic treats dogs, cats and rabbits.\n- The shortest rental period is one month.\n- Customers can reach their unit 24 hours a day.\n- Food and fuel must not be stored in a unit.\n- Each class lasts three hours.\n- Aprons are provided for every student.\n- Cancellations made a week ahead are refunded in full.\n- A typical installation takes two days.\n- Panels are guaranteed for 20 years.\n- The company applies for the building permit.\n- Children can join from the age of six.\n- Training takes place on Mondays and Thursdays.\n- Membership costs 25 pounds a month.\n- Files must be sent as PDF.\n- Business cards are ready in two working days.\n- A free proof is sent before printing.\n- Every plot has its own greenhouse.",
+   "passages": [
+    "Cars must check in 45 minutes before departure. Passengers can change a sailing once without paying a fee. Bicycles travel free on the lower deck.",
+    "Walk-in visits are accepted from 8 am to 10 am. Repeat prescriptions need two days' notice. The clinic treats dogs, cats and rabbits.",
+    "The shortest rental period is one month. Customers can reach their unit 24 hours a day. Food and fuel must not be stored in a unit.",
+    "Each class lasts three hours. Aprons are provided for every student. Cancellations made a week ahead are refunded in full.",
+    "A typical installation takes two days. Panels are guaranteed for 20 years. The company applies for the building permit.",
+    "Children can join from the age of six. Training takes place on Mondays and Thursdays. Membership costs 25 pounds a month.",
+    "Files must be sent as PDF. Business cards are ready in two working days. A free proof is sent before printing.",
+    "Plots are given out in April by lottery. Hoses may be used only before 9 am. Dogs are not allowed in the garden."
+   ],
+   "reference": ""
+  }
+ }
+]

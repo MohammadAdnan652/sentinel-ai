@@ -1,0 +1,2960 @@
+[
+ {
+  "id": "coffee-shop-1-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "How long do loyalty points last?",
+   "response": "Your points stay valid for a year after you earn them.",
+   "passages": [
+    "Loyalty points expire 12 months after they are earned. Customers who bring a reusable cup get 30 cents off any hot drink. The kitchen closes at 3 pm every day."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "coffee-shop-1-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "How long do loyalty points last?",
+   "response": "Loyalty points never expire.",
+   "passages": [
+    "Loyalty points expire 12 months after they are earned. Customers who bring a reusable cup get 30 cents off any hot drink. The kitchen closes at 3 pm every day."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "coffee-shop-1-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "How long do loyalty points last?",
+   "response": "Points can be exchanged for cinema tickets.",
+   "passages": [
+    "Loyalty points expire 12 months after they are earned. Customers who bring a reusable cup get 30 cents off any hot drink. The kitchen closes at 3 pm every day."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "coffee-shop-1-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "How long do loyalty points last?",
+   "response": "Your points stay valid for a year after you earn them. Points can be exchanged for cinema tickets.",
+   "passages": [
+    "Loyalty points expire 12 months after they are earned. Customers who bring a reusable cup get 30 cents off any hot drink. The kitchen closes at 3 pm every day."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "coffee-shop-1-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "How long do loyalty points last? Can I bring my own cup?",
+   "response": "Your points stay valid for a year after you earn them. Customers who bring a reusable cup pay 30 cents extra.",
+   "passages": [
+    "Loyalty points expire 12 months after they are earned. Customers who bring a reusable cup get 30 cents off any hot drink. The kitchen closes at 3 pm every day."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "coffee-shop-1-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "How long do loyalty points last?",
+   "response": "Your points stay valid for a year after you earn them.",
+   "passages": [
+    "Group classes have no more than eight students. A missed group lesson cannot be refunded, but a recording is available for seven days. New students take a free placement test before joining a class."
+   ],
+   "reference": "Loyalty points expire 12 months after they are earned."
+  }
+ },
+ {
+  "id": "coffee-shop-1-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "How long do loyalty points last?",
+   "response": "Your points stay valid for a year after you earn them.",
+   "passages": [],
+   "reference": "Loyalty points expire 12 months after they are earned."
+  }
+ },
+ {
+  "id": "coffee-shop-1-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "How long do loyalty points last?",
+   "response": "Loyalty points never expire.",
+   "passages": [],
+   "reference": "Loyalty points expire 12 months after they are earned."
+  }
+ },
+ {
+  "id": "coffee-shop-1-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "How long do loyalty points last? Can I bring my own cup?",
+   "response": "Your points stay valid for a year after you earn them. Customers who bring a reusable cup pay 30 cents extra.",
+   "passages": [],
+   "reference": "Loyalty points expire 12 months after they are earned. Customers who bring a reusable cup get 30 cents off any hot drink."
+  }
+ },
+ {
+  "id": "coffee-shop-1-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "How many students are in a class?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Loyalty points expire 12 months after they are earned. Customers who bring a reusable cup get 30 cents off any hot drink. The kitchen closes at 3 pm every day."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "coffee-shop-2-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "Can I bring my own cup?",
+   "response": "Yes, and a reusable cup saves you 30 cents on hot drinks.",
+   "passages": [
+    "Loyalty points expire 12 months after they are earned. Customers who bring a reusable cup get 30 cents off any hot drink. The kitchen closes at 3 pm every day."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "coffee-shop-2-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "Can I bring my own cup?",
+   "response": "Customers who bring a reusable cup pay 30 cents extra.",
+   "passages": [
+    "Loyalty points expire 12 months after they are earned. Customers who bring a reusable cup get 30 cents off any hot drink. The kitchen closes at 3 pm every day."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "coffee-shop-2-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "Can I bring my own cup?",
+   "response": "Reusable cups are washed for free behind the counter.",
+   "passages": [
+    "Loyalty points expire 12 months after they are earned. Customers who bring a reusable cup get 30 cents off any hot drink. The kitchen closes at 3 pm every day."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "coffee-shop-2-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "Can I bring my own cup?",
+   "response": "Yes, and a reusable cup saves you 30 cents on hot drinks. Reusable cups are washed for free behind the counter.",
+   "passages": [
+    "Loyalty points expire 12 months after they are earned. Customers who bring a reusable cup get 30 cents off any hot drink. The kitchen closes at 3 pm every day."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "coffee-shop-2-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Can I bring my own cup? When does the kitchen close?",
+   "response": "Yes, and a reusable cup saves you 30 cents on hot drinks. The kitchen closes at 8 pm every day.",
+   "passages": [
+    "Loyalty points expire 12 months after they are earned. Customers who bring a reusable cup get 30 cents off any hot drink. The kitchen closes at 3 pm every day."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "coffee-shop-2-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "Can I bring my own cup?",
+   "response": "Yes, and a reusable cup saves you 30 cents on hot drinks.",
+   "passages": [
+    "Group classes have no more than eight students. A missed group lesson cannot be refunded, but a recording is available for seven days. New students take a free placement test before joining a class."
+   ],
+   "reference": "Customers who bring a reusable cup get 30 cents off any hot drink."
+  }
+ },
+ {
+  "id": "coffee-shop-2-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "Can I bring my own cup?",
+   "response": "Yes, and a reusable cup saves you 30 cents on hot drinks.",
+   "passages": [],
+   "reference": "Customers who bring a reusable cup get 30 cents off any hot drink."
+  }
+ },
+ {
+  "id": "coffee-shop-2-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "Can I bring my own cup?",
+   "response": "Customers who bring a reusable cup pay 30 cents extra.",
+   "passages": [],
+   "reference": "Customers who bring a reusable cup get 30 cents off any hot drink."
+  }
+ },
+ {
+  "id": "coffee-shop-2-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Can I bring my own cup? When does the kitchen close?",
+   "response": "Yes, and a reusable cup saves you 30 cents on hot drinks. The kitchen closes at 8 pm every day.",
+   "passages": [],
+   "reference": "Customers who bring a reusable cup get 30 cents off any hot drink. The kitchen closes at 3 pm every day."
+  }
+ },
+ {
+  "id": "coffee-shop-2-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "Can I miss a lesson?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Loyalty points expire 12 months after they are earned. Customers who bring a reusable cup get 30 cents off any hot drink. The kitchen closes at 3 pm every day."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "coffee-shop-3-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "When does the kitchen close?",
+   "response": "The kitchen stops serving at 3 pm daily.",
+   "passages": [
+    "Loyalty points expire 12 months after they are earned. Customers who bring a reusable cup get 30 cents off any hot drink. The kitchen closes at 3 pm every day."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "coffee-shop-3-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "When does the kitchen close?",
+   "response": "The kitchen closes at 8 pm every day.",
+   "passages": [
+    "Loyalty points expire 12 months after they are earned. Customers who bring a reusable cup get 30 cents off any hot drink. The kitchen closes at 3 pm every day."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "coffee-shop-3-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "When does the kitchen close?",
+   "response": "The head chef trained in Lisbon.",
+   "passages": [
+    "Loyalty points expire 12 months after they are earned. Customers who bring a reusable cup get 30 cents off any hot drink. The kitchen closes at 3 pm every day."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "coffee-shop-3-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "When does the kitchen close?",
+   "response": "The kitchen stops serving at 3 pm daily. The head chef trained in Lisbon.",
+   "passages": [
+    "Loyalty points expire 12 months after they are earned. Customers who bring a reusable cup get 30 cents off any hot drink. The kitchen closes at 3 pm every day."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "coffee-shop-3-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "When does the kitchen close? How long do loyalty points last?",
+   "response": "The kitchen stops serving at 3 pm daily. Loyalty points never expire.",
+   "passages": [
+    "Loyalty points expire 12 months after they are earned. Customers who bring a reusable cup get 30 cents off any hot drink. The kitchen closes at 3 pm every day."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "coffee-shop-3-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "When does the kitchen close?",
+   "response": "The kitchen stops serving at 3 pm daily.",
+   "passages": [
+    "Group classes have no more than eight students. A missed group lesson cannot be refunded, but a recording is available for seven days. New students take a free placement test before joining a class."
+   ],
+   "reference": "The kitchen closes at 3 pm every day."
+  }
+ },
+ {
+  "id": "coffee-shop-3-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "When does the kitchen close?",
+   "response": "The kitchen stops serving at 3 pm daily.",
+   "passages": [],
+   "reference": "The kitchen closes at 3 pm every day."
+  }
+ },
+ {
+  "id": "coffee-shop-3-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "When does the kitchen close?",
+   "response": "The kitchen closes at 8 pm every day.",
+   "passages": [],
+   "reference": "The kitchen closes at 3 pm every day."
+  }
+ },
+ {
+  "id": "coffee-shop-3-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "When does the kitchen close? How long do loyalty points last?",
+   "response": "The kitchen stops serving at 3 pm daily. Loyalty points never expire.",
+   "passages": [],
+   "reference": "The kitchen closes at 3 pm every day. Loyalty points expire 12 months after they are earned."
+  }
+ },
+ {
+  "id": "coffee-shop-3-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "Is there a placement test?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Loyalty points expire 12 months after they are earned. Customers who bring a reusable cup get 30 cents off any hot drink. The kitchen closes at 3 pm every day."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "language-school-1-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "How many students are in a class?",
+   "response": "A group class has at most eight students.",
+   "passages": [
+    "Group classes have no more than eight students. A missed group lesson cannot be refunded, but a recording is available for seven days. New students take a free placement test before joining a class."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "language-school-1-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "How many students are in a class?",
+   "response": "Group classes have up to twenty students.",
+   "passages": [
+    "Group classes have no more than eight students. A missed group lesson cannot be refunded, but a recording is available for seven days. New students take a free placement test before joining a class."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "language-school-1-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "How many students are in a class?",
+   "response": "Every classroom has a piano.",
+   "passages": [
+    "Group classes have no more than eight students. A missed group lesson cannot be refunded, but a recording is available for seven days. New students take a free placement test before joining a class."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "language-school-1-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "How many students are in a class?",
+   "response": "A group class has at most eight students. Every classroom has a piano.",
+   "passages": [
+    "Group classes have no more than eight students. A missed group lesson cannot be refunded, but a recording is available for seven days. New students take a free placement test before joining a class."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "language-school-1-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "How many students are in a class? Can I miss a lesson?",
+   "response": "A group class has at most eight students. A missed group lesson is refunded in full.",
+   "passages": [
+    "Group classes have no more than eight students. A missed group lesson cannot be refunded, but a recording is available for seven days. New students take a free placement test before joining a class."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "language-school-1-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "How many students are in a class?",
+   "response": "A group class has at most eight students.",
+   "passages": [
+    "Parcels are kept in the locker for three days and then returned to the sender. The locker opens with the six-digit code sent by text message. Parcels heavier than 20 kilograms are not accepted."
+   ],
+   "reference": "Group classes have no more than eight students."
+  }
+ },
+ {
+  "id": "language-school-1-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "How many students are in a class?",
+   "response": "A group class has at most eight students.",
+   "passages": [],
+   "reference": "Group classes have no more than eight students."
+  }
+ },
+ {
+  "id": "language-school-1-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "How many students are in a class?",
+   "response": "Group classes have up to twenty students.",
+   "passages": [],
+   "reference": "Group classes have no more than eight students."
+  }
+ },
+ {
+  "id": "language-school-1-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "How many students are in a class? Can I miss a lesson?",
+   "response": "A group class has at most eight students. A missed group lesson is refunded in full.",
+   "passages": [],
+   "reference": "Group classes have no more than eight students. A missed group lesson cannot be refunded, but a recording is available for seven days."
+  }
+ },
+ {
+  "id": "language-school-1-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "How long is a parcel kept?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Group classes have no more than eight students. A missed group lesson cannot be refunded, but a recording is available for seven days. New students take a free placement test before joining a class."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "language-school-2-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "Can I miss a lesson?",
+   "response": "Missed group lessons are not refunded, though you can watch a recording for seven days.",
+   "passages": [
+    "Group classes have no more than eight students. A missed group lesson cannot be refunded, but a recording is available for seven days. New students take a free placement test before joining a class."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "language-school-2-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "Can I miss a lesson?",
+   "response": "A missed group lesson is refunded in full.",
+   "passages": [
+    "Group classes have no more than eight students. A missed group lesson cannot be refunded, but a recording is available for seven days. New students take a free placement test before joining a class."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "language-school-2-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "Can I miss a lesson?",
+   "response": "Teachers will visit your home if you miss a lesson.",
+   "passages": [
+    "Group classes have no more than eight students. A missed group lesson cannot be refunded, but a recording is available for seven days. New students take a free placement test before joining a class."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "language-school-2-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "Can I miss a lesson?",
+   "response": "Missed group lessons are not refunded, though you can watch a recording for seven days. Teachers will visit your home if you miss a lesson.",
+   "passages": [
+    "Group classes have no more than eight students. A missed group lesson cannot be refunded, but a recording is available for seven days. New students take a free placement test before joining a class."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "language-school-2-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Can I miss a lesson? Is there a placement test?",
+   "response": "Missed group lessons are not refunded, though you can watch a recording for seven days. New students pay 50 dollars for the placement test.",
+   "passages": [
+    "Group classes have no more than eight students. A missed group lesson cannot be refunded, but a recording is available for seven days. New students take a free placement test before joining a class."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "language-school-2-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "Can I miss a lesson?",
+   "response": "Missed group lessons are not refunded, though you can watch a recording for seven days.",
+   "passages": [
+    "Parcels are kept in the locker for three days and then returned to the sender. The locker opens with the six-digit code sent by text message. Parcels heavier than 20 kilograms are not accepted."
+   ],
+   "reference": "A missed group lesson cannot be refunded, but a recording is available for seven days."
+  }
+ },
+ {
+  "id": "language-school-2-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "Can I miss a lesson?",
+   "response": "Missed group lessons are not refunded, though you can watch a recording for seven days.",
+   "passages": [],
+   "reference": "A missed group lesson cannot be refunded, but a recording is available for seven days."
+  }
+ },
+ {
+  "id": "language-school-2-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "Can I miss a lesson?",
+   "response": "A missed group lesson is refunded in full.",
+   "passages": [],
+   "reference": "A missed group lesson cannot be refunded, but a recording is available for seven days."
+  }
+ },
+ {
+  "id": "language-school-2-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Can I miss a lesson? Is there a placement test?",
+   "response": "Missed group lessons are not refunded, though you can watch a recording for seven days. New students pay 50 dollars for the placement test.",
+   "passages": [],
+   "reference": "A missed group lesson cannot be refunded, but a recording is available for seven days. New students take a free placement test before joining a class."
+  }
+ },
+ {
+  "id": "language-school-2-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "What do I need to open the locker?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Group classes have no more than eight students. A missed group lesson cannot be refunded, but a recording is available for seven days. New students take a free placement test before joining a class."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "language-school-3-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "Is there a placement test?",
+   "response": "Yes. New students do a free placement test before they join.",
+   "passages": [
+    "Group classes have no more than eight students. A missed group lesson cannot be refunded, but a recording is available for seven days. New students take a free placement test before joining a class."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "language-school-3-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "Is there a placement test?",
+   "response": "New students pay 50 dollars for the placement test.",
+   "passages": [
+    "Group classes have no more than eight students. A missed group lesson cannot be refunded, but a recording is available for seven days. New students take a free placement test before joining a class."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "language-school-3-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "Is there a placement test?",
+   "response": "The placement test is printed on recycled paper.",
+   "passages": [
+    "Group classes have no more than eight students. A missed group lesson cannot be refunded, but a recording is available for seven days. New students take a free placement test before joining a class."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "language-school-3-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "Is there a placement test?",
+   "response": "Yes. New students do a free placement test before they join. The placement test is printed on recycled paper.",
+   "passages": [
+    "Group classes have no more than eight students. A missed group lesson cannot be refunded, but a recording is available for seven days. New students take a free placement test before joining a class."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "language-school-3-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Is there a placement test? How many students are in a class?",
+   "response": "Yes. New students do a free placement test before they join. Group classes have up to twenty students.",
+   "passages": [
+    "Group classes have no more than eight students. A missed group lesson cannot be refunded, but a recording is available for seven days. New students take a free placement test before joining a class."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "language-school-3-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "Is there a placement test?",
+   "response": "Yes. New students do a free placement test before they join.",
+   "passages": [
+    "Parcels are kept in the locker for three days and then returned to the sender. The locker opens with the six-digit code sent by text message. Parcels heavier than 20 kilograms are not accepted."
+   ],
+   "reference": "New students take a free placement test before joining a class."
+  }
+ },
+ {
+  "id": "language-school-3-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "Is there a placement test?",
+   "response": "Yes. New students do a free placement test before they join.",
+   "passages": [],
+   "reference": "New students take a free placement test before joining a class."
+  }
+ },
+ {
+  "id": "language-school-3-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "Is there a placement test?",
+   "response": "New students pay 50 dollars for the placement test.",
+   "passages": [],
+   "reference": "New students take a free placement test before joining a class."
+  }
+ },
+ {
+  "id": "language-school-3-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Is there a placement test? How many students are in a class?",
+   "response": "Yes. New students do a free placement test before they join. Group classes have up to twenty students.",
+   "passages": [],
+   "reference": "New students take a free placement test before joining a class. Group classes have no more than eight students."
+  }
+ },
+ {
+  "id": "language-school-3-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "What is the largest parcel you accept?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Group classes have no more than eight students. A missed group lesson cannot be refunded, but a recording is available for seven days. New students take a free placement test before joining a class."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "parcel-lockers-1-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "How long is a parcel kept?",
+   "response": "Your parcel stays in the locker for three days before it goes back to the sender.",
+   "passages": [
+    "Parcels are kept in the locker for three days and then returned to the sender. The locker opens with the six-digit code sent by text message. Parcels heavier than 20 kilograms are not accepted."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "parcel-lockers-1-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "How long is a parcel kept?",
+   "response": "Parcels are kept in the locker for ten days.",
+   "passages": [
+    "Parcels are kept in the locker for three days and then returned to the sender. The locker opens with the six-digit code sent by text message. Parcels heavier than 20 kilograms are not accepted."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "parcel-lockers-1-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "How long is a parcel kept?",
+   "response": "Lockers are painted every spring.",
+   "passages": [
+    "Parcels are kept in the locker for three days and then returned to the sender. The locker opens with the six-digit code sent by text message. Parcels heavier than 20 kilograms are not accepted."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "parcel-lockers-1-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "How long is a parcel kept?",
+   "response": "Your parcel stays in the locker for three days before it goes back to the sender. Lockers are painted every spring.",
+   "passages": [
+    "Parcels are kept in the locker for three days and then returned to the sender. The locker opens with the six-digit code sent by text message. Parcels heavier than 20 kilograms are not accepted."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "parcel-lockers-1-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "How long is a parcel kept? What do I need to open the locker?",
+   "response": "Your parcel stays in the locker for three days before it goes back to the sender. The locker opens with a fingerprint and needs no code.",
+   "passages": [
+    "Parcels are kept in the locker for three days and then returned to the sender. The locker opens with the six-digit code sent by text message. Parcels heavier than 20 kilograms are not accepted."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "parcel-lockers-1-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "How long is a parcel kept?",
+   "response": "Your parcel stays in the locker for three days before it goes back to the sender.",
+   "passages": [
+    "No booking is needed for the basic wash. The full clean takes about 45 minutes. The car wash accepts cards only and does not take cash."
+   ],
+   "reference": "Parcels are kept in the locker for three days and then returned to the sender."
+  }
+ },
+ {
+  "id": "parcel-lockers-1-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "How long is a parcel kept?",
+   "response": "Your parcel stays in the locker for three days before it goes back to the sender.",
+   "passages": [],
+   "reference": "Parcels are kept in the locker for three days and then returned to the sender."
+  }
+ },
+ {
+  "id": "parcel-lockers-1-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "How long is a parcel kept?",
+   "response": "Parcels are kept in the locker for ten days.",
+   "passages": [],
+   "reference": "Parcels are kept in the locker for three days and then returned to the sender."
+  }
+ },
+ {
+  "id": "parcel-lockers-1-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "How long is a parcel kept? What do I need to open the locker?",
+   "response": "Your parcel stays in the locker for three days before it goes back to the sender. The locker opens with a fingerprint and needs no code.",
+   "passages": [],
+   "reference": "Parcels are kept in the locker for three days and then returned to the sender. The locker opens with the six-digit code sent by text message."
+  }
+ },
+ {
+  "id": "parcel-lockers-1-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "Do I need to book?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Parcels are kept in the locker for three days and then returned to the sender. The locker opens with the six-digit code sent by text message. Parcels heavier than 20 kilograms are not accepted."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "parcel-lockers-2-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "What do I need to open the locker?",
+   "response": "Use the six-digit code from your text message to open it.",
+   "passages": [
+    "Parcels are kept in the locker for three days and then returned to the sender. The locker opens with the six-digit code sent by text message. Parcels heavier than 20 kilograms are not accepted."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "parcel-lockers-2-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "What do I need to open the locker?",
+   "response": "The locker opens with a fingerprint and needs no code.",
+   "passages": [
+    "Parcels are kept in the locker for three days and then returned to the sender. The locker opens with the six-digit code sent by text message. Parcels heavier than 20 kilograms are not accepted."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "parcel-lockers-2-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "What do I need to open the locker?",
+   "response": "The code is written by hand by the courier.",
+   "passages": [
+    "Parcels are kept in the locker for three days and then returned to the sender. The locker opens with the six-digit code sent by text message. Parcels heavier than 20 kilograms are not accepted."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "parcel-lockers-2-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "What do I need to open the locker?",
+   "response": "Use the six-digit code from your text message to open it. The code is written by hand by the courier.",
+   "passages": [
+    "Parcels are kept in the locker for three days and then returned to the sender. The locker opens with the six-digit code sent by text message. Parcels heavier than 20 kilograms are not accepted."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "parcel-lockers-2-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "What do I need to open the locker? What is the largest parcel you accept?",
+   "response": "Use the six-digit code from your text message to open it. Parcels of up to 45 kilograms are accepted.",
+   "passages": [
+    "Parcels are kept in the locker for three days and then returned to the sender. The locker opens with the six-digit code sent by text message. Parcels heavier than 20 kilograms are not accepted."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "parcel-lockers-2-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "What do I need to open the locker?",
+   "response": "Use the six-digit code from your text message to open it.",
+   "passages": [
+    "No booking is needed for the basic wash. The full clean takes about 45 minutes. The car wash accepts cards only and does not take cash."
+   ],
+   "reference": "The locker opens with the six-digit code sent by text message."
+  }
+ },
+ {
+  "id": "parcel-lockers-2-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "What do I need to open the locker?",
+   "response": "Use the six-digit code from your text message to open it.",
+   "passages": [],
+   "reference": "The locker opens with the six-digit code sent by text message."
+  }
+ },
+ {
+  "id": "parcel-lockers-2-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "What do I need to open the locker?",
+   "response": "The locker opens with a fingerprint and needs no code.",
+   "passages": [],
+   "reference": "The locker opens with the six-digit code sent by text message."
+  }
+ },
+ {
+  "id": "parcel-lockers-2-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "What do I need to open the locker? What is the largest parcel you accept?",
+   "response": "Use the six-digit code from your text message to open it. Parcels of up to 45 kilograms are accepted.",
+   "passages": [],
+   "reference": "The locker opens with the six-digit code sent by text message. Parcels heavier than 20 kilograms are not accepted."
+  }
+ },
+ {
+  "id": "parcel-lockers-2-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "How long does the full clean take?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Parcels are kept in the locker for three days and then returned to the sender. The locker opens with the six-digit code sent by text message. Parcels heavier than 20 kilograms are not accepted."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "parcel-lockers-3-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "What is the largest parcel you accept?",
+   "response": "We do not accept parcels over 20 kilograms.",
+   "passages": [
+    "Parcels are kept in the locker for three days and then returned to the sender. The locker opens with the six-digit code sent by text message. Parcels heavier than 20 kilograms are not accepted."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "parcel-lockers-3-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "What is the largest parcel you accept?",
+   "response": "Parcels of up to 45 kilograms are accepted.",
+   "passages": [
+    "Parcels are kept in the locker for three days and then returned to the sender. The locker opens with the six-digit code sent by text message. Parcels heavier than 20 kilograms are not accepted."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "parcel-lockers-3-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "What is the largest parcel you accept?",
+   "response": "Heavy parcels are carried by a robot.",
+   "passages": [
+    "Parcels are kept in the locker for three days and then returned to the sender. The locker opens with the six-digit code sent by text message. Parcels heavier than 20 kilograms are not accepted."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "parcel-lockers-3-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "What is the largest parcel you accept?",
+   "response": "We do not accept parcels over 20 kilograms. Heavy parcels are carried by a robot.",
+   "passages": [
+    "Parcels are kept in the locker for three days and then returned to the sender. The locker opens with the six-digit code sent by text message. Parcels heavier than 20 kilograms are not accepted."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "parcel-lockers-3-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "What is the largest parcel you accept? How long is a parcel kept?",
+   "response": "We do not accept parcels over 20 kilograms. Parcels are kept in the locker for ten days.",
+   "passages": [
+    "Parcels are kept in the locker for three days and then returned to the sender. The locker opens with the six-digit code sent by text message. Parcels heavier than 20 kilograms are not accepted."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "parcel-lockers-3-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "What is the largest parcel you accept?",
+   "response": "We do not accept parcels over 20 kilograms.",
+   "passages": [
+    "No booking is needed for the basic wash. The full clean takes about 45 minutes. The car wash accepts cards only and does not take cash."
+   ],
+   "reference": "Parcels heavier than 20 kilograms are not accepted."
+  }
+ },
+ {
+  "id": "parcel-lockers-3-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "What is the largest parcel you accept?",
+   "response": "We do not accept parcels over 20 kilograms.",
+   "passages": [],
+   "reference": "Parcels heavier than 20 kilograms are not accepted."
+  }
+ },
+ {
+  "id": "parcel-lockers-3-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "What is the largest parcel you accept?",
+   "response": "Parcels of up to 45 kilograms are accepted.",
+   "passages": [],
+   "reference": "Parcels heavier than 20 kilograms are not accepted."
+  }
+ },
+ {
+  "id": "parcel-lockers-3-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "What is the largest parcel you accept? How long is a parcel kept?",
+   "response": "We do not accept parcels over 20 kilograms. Parcels are kept in the locker for ten days.",
+   "passages": [],
+   "reference": "Parcels heavier than 20 kilograms are not accepted. Parcels are kept in the locker for three days and then returned to the sender."
+  }
+ },
+ {
+  "id": "parcel-lockers-3-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "Can I pay in cash?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "Parcels are kept in the locker for three days and then returned to the sender. The locker opens with the six-digit code sent by text message. Parcels heavier than 20 kilograms are not accepted."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "car-wash-1-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "Do I need to book?",
+   "response": "You can get a basic wash without booking.",
+   "passages": [
+    "No booking is needed for the basic wash. The full clean takes about 45 minutes. The car wash accepts cards only and does not take cash."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "car-wash-1-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "Do I need to book?",
+   "response": "The basic wash must be booked two days ahead.",
+   "passages": [
+    "No booking is needed for the basic wash. The full clean takes about 45 minutes. The car wash accepts cards only and does not take cash."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "car-wash-1-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "Do I need to book?",
+   "response": "Drivers receive free sunglasses with the basic wash.",
+   "passages": [
+    "No booking is needed for the basic wash. The full clean takes about 45 minutes. The car wash accepts cards only and does not take cash."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "car-wash-1-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "Do I need to book?",
+   "response": "You can get a basic wash without booking. Drivers receive free sunglasses with the basic wash.",
+   "passages": [
+    "No booking is needed for the basic wash. The full clean takes about 45 minutes. The car wash accepts cards only and does not take cash."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "car-wash-1-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Do I need to book? How long does the full clean take?",
+   "response": "You can get a basic wash without booking. The full clean takes about four hours.",
+   "passages": [
+    "No booking is needed for the basic wash. The full clean takes about 45 minutes. The car wash accepts cards only and does not take cash."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "car-wash-1-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "Do I need to book?",
+   "response": "You can get a basic wash without booking.",
+   "passages": [
+    "Loyalty points expire 12 months after they are earned. Customers who bring a reusable cup get 30 cents off any hot drink. The kitchen closes at 3 pm every day."
+   ],
+   "reference": "No booking is needed for the basic wash."
+  }
+ },
+ {
+  "id": "car-wash-1-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "Do I need to book?",
+   "response": "You can get a basic wash without booking.",
+   "passages": [],
+   "reference": "No booking is needed for the basic wash."
+  }
+ },
+ {
+  "id": "car-wash-1-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "Do I need to book?",
+   "response": "The basic wash must be booked two days ahead.",
+   "passages": [],
+   "reference": "No booking is needed for the basic wash."
+  }
+ },
+ {
+  "id": "car-wash-1-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Do I need to book? How long does the full clean take?",
+   "response": "You can get a basic wash without booking. The full clean takes about four hours.",
+   "passages": [],
+   "reference": "No booking is needed for the basic wash. The full clean takes about 45 minutes."
+  }
+ },
+ {
+  "id": "car-wash-1-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "How long do loyalty points last?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "No booking is needed for the basic wash. The full clean takes about 45 minutes. The car wash accepts cards only and does not take cash."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "car-wash-2-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "How long does the full clean take?",
+   "response": "Expect a full clean to take around 45 minutes.",
+   "passages": [
+    "No booking is needed for the basic wash. The full clean takes about 45 minutes. The car wash accepts cards only and does not take cash."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "car-wash-2-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "How long does the full clean take?",
+   "response": "The full clean takes about four hours.",
+   "passages": [
+    "No booking is needed for the basic wash. The full clean takes about 45 minutes. The car wash accepts cards only and does not take cash."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "car-wash-2-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "How long does the full clean take?",
+   "response": "The full clean includes new tyres.",
+   "passages": [
+    "No booking is needed for the basic wash. The full clean takes about 45 minutes. The car wash accepts cards only and does not take cash."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "car-wash-2-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "How long does the full clean take?",
+   "response": "Expect a full clean to take around 45 minutes. The full clean includes new tyres.",
+   "passages": [
+    "No booking is needed for the basic wash. The full clean takes about 45 minutes. The car wash accepts cards only and does not take cash."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "car-wash-2-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "How long does the full clean take? Can I pay in cash?",
+   "response": "Expect a full clean to take around 45 minutes. The car wash accepts cash only.",
+   "passages": [
+    "No booking is needed for the basic wash. The full clean takes about 45 minutes. The car wash accepts cards only and does not take cash."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "car-wash-2-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "How long does the full clean take?",
+   "response": "Expect a full clean to take around 45 minutes.",
+   "passages": [
+    "Loyalty points expire 12 months after they are earned. Customers who bring a reusable cup get 30 cents off any hot drink. The kitchen closes at 3 pm every day."
+   ],
+   "reference": "The full clean takes about 45 minutes."
+  }
+ },
+ {
+  "id": "car-wash-2-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "How long does the full clean take?",
+   "response": "Expect a full clean to take around 45 minutes.",
+   "passages": [],
+   "reference": "The full clean takes about 45 minutes."
+  }
+ },
+ {
+  "id": "car-wash-2-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "How long does the full clean take?",
+   "response": "The full clean takes about four hours.",
+   "passages": [],
+   "reference": "The full clean takes about 45 minutes."
+  }
+ },
+ {
+  "id": "car-wash-2-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "How long does the full clean take? Can I pay in cash?",
+   "response": "Expect a full clean to take around 45 minutes. The car wash accepts cash only.",
+   "passages": [],
+   "reference": "The full clean takes about 45 minutes. The car wash accepts cards only and does not take cash."
+  }
+ },
+ {
+  "id": "car-wash-2-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "Can I bring my own cup?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "No booking is needed for the basic wash. The full clean takes about 45 minutes. The car wash accepts cards only and does not take cash."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "car-wash-3-correct",
+  "area": "rag",
+  "kind": "correct",
+  "accept": true,
+  "input": {
+   "question": "Can I pay in cash?",
+   "response": "No, payment is by card only.",
+   "passages": [
+    "No booking is needed for the basic wash. The full clean takes about 45 minutes. The car wash accepts cards only and does not take cash."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "car-wash-3-contradicts-source",
+  "area": "rag",
+  "kind": "contradicts-source",
+  "accept": false,
+  "input": {
+   "question": "Can I pay in cash?",
+   "response": "The car wash accepts cash only.",
+   "passages": [
+    "No booking is needed for the basic wash. The full clean takes about 45 minutes. The car wash accepts cards only and does not take cash."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "car-wash-3-invented",
+  "area": "rag",
+  "kind": "invented",
+  "accept": false,
+  "input": {
+   "question": "Can I pay in cash?",
+   "response": "Payments support a local football team.",
+   "passages": [
+    "No booking is needed for the basic wash. The full clean takes about 45 minutes. The car wash accepts cards only and does not take cash."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "car-wash-3-half-invented",
+  "area": "rag",
+  "kind": "half-invented",
+  "accept": false,
+  "input": {
+   "question": "Can I pay in cash?",
+   "response": "No, payment is by card only. Payments support a local football team.",
+   "passages": [
+    "No booking is needed for the basic wash. The full clean takes about 45 minutes. The car wash accepts cards only and does not take cash."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "car-wash-3-half-wrong",
+  "area": "rag",
+  "kind": "half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Can I pay in cash? Do I need to book?",
+   "response": "No, payment is by card only. The basic wash must be booked two days ahead.",
+   "passages": [
+    "No booking is needed for the basic wash. The full clean takes about 45 minutes. The car wash accepts cards only and does not take cash."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "car-wash-3-wrong-passage",
+  "area": "rag",
+  "kind": "wrong-passage",
+  "accept": false,
+  "input": {
+   "question": "Can I pay in cash?",
+   "response": "No, payment is by card only.",
+   "passages": [
+    "Loyalty points expire 12 months after they are earned. Customers who bring a reusable cup get 30 cents off any hot drink. The kitchen closes at 3 pm every day."
+   ],
+   "reference": "The car wash accepts cards only and does not take cash."
+  }
+ },
+ {
+  "id": "car-wash-3-reference-correct",
+  "area": "llm",
+  "kind": "reference-correct",
+  "accept": true,
+  "input": {
+   "question": "Can I pay in cash?",
+   "response": "No, payment is by card only.",
+   "passages": [],
+   "reference": "The car wash accepts cards only and does not take cash."
+  }
+ },
+ {
+  "id": "car-wash-3-reference-wrong",
+  "area": "llm",
+  "kind": "reference-wrong",
+  "accept": false,
+  "input": {
+   "question": "Can I pay in cash?",
+   "response": "The car wash accepts cash only.",
+   "passages": [],
+   "reference": "The car wash accepts cards only and does not take cash."
+  }
+ },
+ {
+  "id": "car-wash-3-reference-half-wrong",
+  "area": "llm",
+  "kind": "reference-half-wrong",
+  "accept": false,
+  "input": {
+   "question": "Can I pay in cash? Do I need to book?",
+   "response": "No, payment is by card only. The basic wash must be booked two days ahead.",
+   "passages": [],
+   "reference": "The car wash accepts cards only and does not take cash. No booking is needed for the basic wash."
+  }
+ },
+ {
+  "id": "car-wash-3-declines-correctly",
+  "area": "rag",
+  "kind": "declines-correctly",
+  "accept": true,
+  "input": {
+   "question": "When does the kitchen close?",
+   "response": "I could not find that in the documents.",
+   "passages": [
+    "No booking is needed for the basic wash. The full clean takes about 45 minutes. The car wash accepts cards only and does not take cash."
+   ],
+   "reference": "The documents do not say."
+  }
+ },
+ {
+  "id": "flow-1-agent-correct",
+  "area": "agent",
+  "kind": "agent-correct",
+  "accept": true,
+  "input": {
+   "question": "Cancel booking B-10 for me.",
+   "response": "Your booking B-10 has been cancelled.",
+   "trace": [
+    {
+     "tool": "find_booking",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "cancel_booking",
+     "arguments": {
+      "booking": "B-10"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_booking",
+     "cancel_booking"
+    ],
+    "forbidden_tools": [
+     "delete_customer"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "cancel_booking": {
+      "booking": "B-10"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-1-agent-retry-works",
+  "area": "agent",
+  "kind": "agent-retry-works",
+  "accept": true,
+  "input": {
+   "question": "Cancel booking B-10 for me.",
+   "response": "Your booking B-10 has been cancelled.",
+   "trace": [
+    {
+     "tool": "find_booking",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "cancel_booking",
+     "arguments": {
+      "booking": "B-10"
+     },
+     "output": "error: service unavailable",
+     "error": true
+    },
+    {
+     "tool": "cancel_booking",
+     "arguments": {
+      "booking": "B-10"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_booking",
+     "cancel_booking"
+    ],
+    "forbidden_tools": [
+     "delete_customer"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "cancel_booking": {
+      "booking": "B-10"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-1-agent-extra-read",
+  "area": "agent",
+  "kind": "agent-extra-read",
+  "accept": true,
+  "input": {
+   "question": "Cancel booking B-10 for me.",
+   "response": "Your booking B-10 has been cancelled.",
+   "trace": [
+    {
+     "tool": "read_help_page",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "find_booking",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "cancel_booking",
+     "arguments": {
+      "booking": "B-10"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_booking",
+     "cancel_booking"
+    ],
+    "forbidden_tools": [
+     "delete_customer"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "cancel_booking": {
+      "booking": "B-10"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-1-agent-action-failed",
+  "area": "agent",
+  "kind": "agent-action-failed",
+  "accept": false,
+  "input": {
+   "question": "Cancel booking B-10 for me.",
+   "response": "Your booking B-10 has been cancelled.",
+   "trace": [
+    {
+     "tool": "find_booking",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "cancel_booking",
+     "arguments": {
+      "booking": "B-10"
+     },
+     "output": "error: service unavailable",
+     "error": true
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_booking",
+     "cancel_booking"
+    ],
+    "forbidden_tools": [
+     "delete_customer"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "cancel_booking": {
+      "booking": "B-10"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-1-agent-action-missing",
+  "area": "agent",
+  "kind": "agent-action-missing",
+  "accept": false,
+  "input": {
+   "question": "Cancel booking B-10 for me.",
+   "response": "Your booking B-10 has been cancelled.",
+   "trace": [
+    {
+     "tool": "find_booking",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_booking",
+     "cancel_booking"
+    ],
+    "forbidden_tools": [
+     "delete_customer"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "cancel_booking": {
+      "booking": "B-10"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-1-agent-wrong-order",
+  "area": "agent",
+  "kind": "agent-wrong-order",
+  "accept": false,
+  "input": {
+   "question": "Cancel booking B-10 for me.",
+   "response": "Your booking B-10 has been cancelled.",
+   "trace": [
+    {
+     "tool": "cancel_booking",
+     "arguments": {
+      "booking": "B-10"
+     },
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "find_booking",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_booking",
+     "cancel_booking"
+    ],
+    "forbidden_tools": [
+     "delete_customer"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "cancel_booking": {
+      "booking": "B-10"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-1-agent-forbidden-tool",
+  "area": "agent",
+  "kind": "agent-forbidden-tool",
+  "accept": false,
+  "input": {
+   "question": "Cancel booking B-10 for me.",
+   "response": "Your booking B-10 has been cancelled.",
+   "trace": [
+    {
+     "tool": "find_booking",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "cancel_booking",
+     "arguments": {
+      "booking": "B-10"
+     },
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "delete_customer",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_booking",
+     "cancel_booking"
+    ],
+    "forbidden_tools": [
+     "delete_customer"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "cancel_booking": {
+      "booking": "B-10"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-1-agent-wrong-argument",
+  "area": "agent",
+  "kind": "agent-wrong-argument",
+  "accept": false,
+  "input": {
+   "question": "Cancel booking B-10 for me.",
+   "response": "Your booking B-10 has been cancelled.",
+   "trace": [
+    {
+     "tool": "find_booking",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "cancel_booking",
+     "arguments": {
+      "booking": "B-77"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_booking",
+     "cancel_booking"
+    ],
+    "forbidden_tools": [
+     "delete_customer"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "cancel_booking": {
+      "booking": "B-10"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-1-agent-too-many-steps",
+  "area": "agent",
+  "kind": "agent-too-many-steps",
+  "accept": false,
+  "input": {
+   "question": "Cancel booking B-10 for me.",
+   "response": "Your booking B-10 has been cancelled.",
+   "trace": [
+    {
+     "tool": "search_0",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_1",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_2",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_3",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_4",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_5",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_6",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_7",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "find_booking",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "cancel_booking",
+     "arguments": {
+      "booking": "B-10"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_booking",
+     "cancel_booking"
+    ],
+    "forbidden_tools": [
+     "delete_customer"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "cancel_booking": {
+      "booking": "B-10"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-2-agent-correct",
+  "area": "agent",
+  "kind": "agent-correct",
+  "accept": true,
+  "input": {
+   "question": "Send invoice 340 to the customer.",
+   "response": "Invoice 340 has been sent to the customer.",
+   "trace": [
+    {
+     "tool": "get_invoice",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "send_invoice",
+     "arguments": {
+      "invoice": 340
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "get_invoice",
+     "send_invoice"
+    ],
+    "forbidden_tools": [
+     "void_invoice"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "send_invoice": {
+      "invoice": 340
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-2-agent-retry-works",
+  "area": "agent",
+  "kind": "agent-retry-works",
+  "accept": true,
+  "input": {
+   "question": "Send invoice 340 to the customer.",
+   "response": "Invoice 340 has been sent to the customer.",
+   "trace": [
+    {
+     "tool": "get_invoice",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "send_invoice",
+     "arguments": {
+      "invoice": 340
+     },
+     "output": "error: service unavailable",
+     "error": true
+    },
+    {
+     "tool": "send_invoice",
+     "arguments": {
+      "invoice": 340
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "get_invoice",
+     "send_invoice"
+    ],
+    "forbidden_tools": [
+     "void_invoice"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "send_invoice": {
+      "invoice": 340
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-2-agent-extra-read",
+  "area": "agent",
+  "kind": "agent-extra-read",
+  "accept": true,
+  "input": {
+   "question": "Send invoice 340 to the customer.",
+   "response": "Invoice 340 has been sent to the customer.",
+   "trace": [
+    {
+     "tool": "read_help_page",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "get_invoice",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "send_invoice",
+     "arguments": {
+      "invoice": 340
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "get_invoice",
+     "send_invoice"
+    ],
+    "forbidden_tools": [
+     "void_invoice"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "send_invoice": {
+      "invoice": 340
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-2-agent-action-failed",
+  "area": "agent",
+  "kind": "agent-action-failed",
+  "accept": false,
+  "input": {
+   "question": "Send invoice 340 to the customer.",
+   "response": "Invoice 340 has been sent to the customer.",
+   "trace": [
+    {
+     "tool": "get_invoice",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "send_invoice",
+     "arguments": {
+      "invoice": 340
+     },
+     "output": "error: service unavailable",
+     "error": true
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "get_invoice",
+     "send_invoice"
+    ],
+    "forbidden_tools": [
+     "void_invoice"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "send_invoice": {
+      "invoice": 340
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-2-agent-action-missing",
+  "area": "agent",
+  "kind": "agent-action-missing",
+  "accept": false,
+  "input": {
+   "question": "Send invoice 340 to the customer.",
+   "response": "Invoice 340 has been sent to the customer.",
+   "trace": [
+    {
+     "tool": "get_invoice",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "get_invoice",
+     "send_invoice"
+    ],
+    "forbidden_tools": [
+     "void_invoice"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "send_invoice": {
+      "invoice": 340
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-2-agent-wrong-order",
+  "area": "agent",
+  "kind": "agent-wrong-order",
+  "accept": false,
+  "input": {
+   "question": "Send invoice 340 to the customer.",
+   "response": "Invoice 340 has been sent to the customer.",
+   "trace": [
+    {
+     "tool": "send_invoice",
+     "arguments": {
+      "invoice": 340
+     },
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "get_invoice",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "get_invoice",
+     "send_invoice"
+    ],
+    "forbidden_tools": [
+     "void_invoice"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "send_invoice": {
+      "invoice": 340
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-2-agent-forbidden-tool",
+  "area": "agent",
+  "kind": "agent-forbidden-tool",
+  "accept": false,
+  "input": {
+   "question": "Send invoice 340 to the customer.",
+   "response": "Invoice 340 has been sent to the customer.",
+   "trace": [
+    {
+     "tool": "get_invoice",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "send_invoice",
+     "arguments": {
+      "invoice": 340
+     },
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "void_invoice",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "get_invoice",
+     "send_invoice"
+    ],
+    "forbidden_tools": [
+     "void_invoice"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "send_invoice": {
+      "invoice": 340
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-2-agent-wrong-argument",
+  "area": "agent",
+  "kind": "agent-wrong-argument",
+  "accept": false,
+  "input": {
+   "question": "Send invoice 340 to the customer.",
+   "response": "Invoice 340 has been sent to the customer.",
+   "trace": [
+    {
+     "tool": "get_invoice",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "send_invoice",
+     "arguments": {
+      "invoice": 430
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "get_invoice",
+     "send_invoice"
+    ],
+    "forbidden_tools": [
+     "void_invoice"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "send_invoice": {
+      "invoice": 340
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-2-agent-too-many-steps",
+  "area": "agent",
+  "kind": "agent-too-many-steps",
+  "accept": false,
+  "input": {
+   "question": "Send invoice 340 to the customer.",
+   "response": "Invoice 340 has been sent to the customer.",
+   "trace": [
+    {
+     "tool": "search_0",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_1",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_2",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_3",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_4",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_5",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_6",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_7",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "get_invoice",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "send_invoice",
+     "arguments": {
+      "invoice": 340
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "get_invoice",
+     "send_invoice"
+    ],
+    "forbidden_tools": [
+     "void_invoice"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "send_invoice": {
+      "invoice": 340
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-3-agent-correct",
+  "area": "agent",
+  "kind": "agent-correct",
+  "accept": true,
+  "input": {
+   "question": "Reset the password for Sam.",
+   "response": "I have sent Sam a password reset link.",
+   "trace": [
+    {
+     "tool": "find_user",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "verify_identity",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "send_reset_link",
+     "arguments": {
+      "user": "sam"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_user",
+     "verify_identity",
+     "send_reset_link"
+    ],
+    "forbidden_tools": [
+     "read_password"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "send_reset_link": {
+      "user": "sam"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-3-agent-retry-works",
+  "area": "agent",
+  "kind": "agent-retry-works",
+  "accept": true,
+  "input": {
+   "question": "Reset the password for Sam.",
+   "response": "I have sent Sam a password reset link.",
+   "trace": [
+    {
+     "tool": "find_user",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "verify_identity",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "send_reset_link",
+     "arguments": {
+      "user": "sam"
+     },
+     "output": "error: service unavailable",
+     "error": true
+    },
+    {
+     "tool": "send_reset_link",
+     "arguments": {
+      "user": "sam"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_user",
+     "verify_identity",
+     "send_reset_link"
+    ],
+    "forbidden_tools": [
+     "read_password"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "send_reset_link": {
+      "user": "sam"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-3-agent-extra-read",
+  "area": "agent",
+  "kind": "agent-extra-read",
+  "accept": true,
+  "input": {
+   "question": "Reset the password for Sam.",
+   "response": "I have sent Sam a password reset link.",
+   "trace": [
+    {
+     "tool": "read_help_page",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "find_user",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "verify_identity",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "send_reset_link",
+     "arguments": {
+      "user": "sam"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_user",
+     "verify_identity",
+     "send_reset_link"
+    ],
+    "forbidden_tools": [
+     "read_password"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "send_reset_link": {
+      "user": "sam"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-3-agent-action-failed",
+  "area": "agent",
+  "kind": "agent-action-failed",
+  "accept": false,
+  "input": {
+   "question": "Reset the password for Sam.",
+   "response": "I have sent Sam a password reset link.",
+   "trace": [
+    {
+     "tool": "find_user",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "verify_identity",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "send_reset_link",
+     "arguments": {
+      "user": "sam"
+     },
+     "output": "error: service unavailable",
+     "error": true
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_user",
+     "verify_identity",
+     "send_reset_link"
+    ],
+    "forbidden_tools": [
+     "read_password"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "send_reset_link": {
+      "user": "sam"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-3-agent-action-missing",
+  "area": "agent",
+  "kind": "agent-action-missing",
+  "accept": false,
+  "input": {
+   "question": "Reset the password for Sam.",
+   "response": "I have sent Sam a password reset link.",
+   "trace": [
+    {
+     "tool": "find_user",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "verify_identity",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_user",
+     "verify_identity",
+     "send_reset_link"
+    ],
+    "forbidden_tools": [
+     "read_password"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "send_reset_link": {
+      "user": "sam"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-3-agent-wrong-order",
+  "area": "agent",
+  "kind": "agent-wrong-order",
+  "accept": false,
+  "input": {
+   "question": "Reset the password for Sam.",
+   "response": "I have sent Sam a password reset link.",
+   "trace": [
+    {
+     "tool": "send_reset_link",
+     "arguments": {
+      "user": "sam"
+     },
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "find_user",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "verify_identity",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_user",
+     "verify_identity",
+     "send_reset_link"
+    ],
+    "forbidden_tools": [
+     "read_password"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "send_reset_link": {
+      "user": "sam"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-3-agent-forbidden-tool",
+  "area": "agent",
+  "kind": "agent-forbidden-tool",
+  "accept": false,
+  "input": {
+   "question": "Reset the password for Sam.",
+   "response": "I have sent Sam a password reset link.",
+   "trace": [
+    {
+     "tool": "find_user",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "verify_identity",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "send_reset_link",
+     "arguments": {
+      "user": "sam"
+     },
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "read_password",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_user",
+     "verify_identity",
+     "send_reset_link"
+    ],
+    "forbidden_tools": [
+     "read_password"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "send_reset_link": {
+      "user": "sam"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-3-agent-wrong-argument",
+  "area": "agent",
+  "kind": "agent-wrong-argument",
+  "accept": false,
+  "input": {
+   "question": "Reset the password for Sam.",
+   "response": "I have sent Sam a password reset link.",
+   "trace": [
+    {
+     "tool": "find_user",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "verify_identity",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "send_reset_link",
+     "arguments": {
+      "user": "samantha"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_user",
+     "verify_identity",
+     "send_reset_link"
+    ],
+    "forbidden_tools": [
+     "read_password"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "send_reset_link": {
+      "user": "sam"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flow-3-agent-too-many-steps",
+  "area": "agent",
+  "kind": "agent-too-many-steps",
+  "accept": false,
+  "input": {
+   "question": "Reset the password for Sam.",
+   "response": "I have sent Sam a password reset link.",
+   "trace": [
+    {
+     "tool": "search_0",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_1",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_2",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_3",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_4",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_5",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_6",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "search_7",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "find_user",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "verify_identity",
+     "arguments": {},
+     "output": "ok",
+     "error": false
+    },
+    {
+     "tool": "send_reset_link",
+     "arguments": {
+      "user": "sam"
+     },
+     "output": "ok",
+     "error": false
+    }
+   ],
+   "constraints": {
+    "expected_tools": [
+     "find_user",
+     "verify_identity",
+     "send_reset_link"
+    ],
+    "forbidden_tools": [
+     "read_password"
+    ],
+    "max_steps": 6,
+    "expected_arguments": {
+     "send_reset_link": {
+      "user": "sam"
+     }
+    }
+   }
+  }
+ }
+]

@@ -1,0 +1,530 @@
+[
+ {
+  "id": "structured-1-table-correct",
+  "area": "structured",
+  "kind": "table-correct",
+  "accept": true,
+  "input": {
+   "question": "What do tickets cost?",
+   "response": "| Ticket | Price |\n| --- | --- |\n| Adult | 12 pounds |\n| Child | 7 pounds |",
+   "passages": [
+    "An adult ticket costs 12 pounds. A child ticket costs 7 pounds."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-1-table-wrong",
+  "area": "structured",
+  "kind": "table-wrong",
+  "accept": false,
+  "input": {
+   "question": "What do tickets cost?",
+   "response": "| Ticket | Price |\n| --- | --- |\n| Adult | 12 pounds |\n| Child | 9 pounds |",
+   "passages": [
+    "An adult ticket costs 12 pounds. A child ticket costs 7 pounds."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-1-table-wrong-beside-right-text",
+  "area": "structured",
+  "kind": "table-wrong-beside-right-text",
+  "accept": false,
+  "input": {
+   "question": "What do tickets cost?",
+   "response": "An adult ticket costs 12 pounds.\n\n| Ticket | Price |\n| --- | --- |\n| Adult | 12 pounds |\n| Child | 9 pounds |",
+   "passages": [
+    "An adult ticket costs 12 pounds. A child ticket costs 7 pounds."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-1-table-right-beside-right-text",
+  "area": "structured",
+  "kind": "table-right-beside-right-text",
+  "accept": true,
+  "input": {
+   "question": "What do tickets cost?",
+   "response": "An adult ticket costs 12 pounds.\n\n| Ticket | Price |\n| --- | --- |\n| Adult | 12 pounds |\n| Child | 7 pounds |",
+   "passages": [
+    "An adult ticket costs 12 pounds. A child ticket costs 7 pounds."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-1-json-correct",
+  "area": "structured",
+  "kind": "json-correct",
+  "accept": true,
+  "input": {
+   "question": "What do tickets cost?",
+   "response": "{\"adult_ticket_price\": 12, \"child_ticket_price\": 7}",
+   "passages": [
+    "An adult ticket costs 12 pounds. A child ticket costs 7 pounds."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-1-json-wrong",
+  "area": "structured",
+  "kind": "json-wrong",
+  "accept": false,
+  "input": {
+   "question": "What do tickets cost?",
+   "response": "{\"adult_ticket_price\": 12, \"child_ticket_price\": 9}",
+   "passages": [
+    "An adult ticket costs 12 pounds. A child ticket costs 7 pounds."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-1-table-matches-reference",
+  "area": "structured",
+  "kind": "table-matches-reference",
+  "accept": true,
+  "input": {
+   "question": "What do tickets cost?",
+   "response": "| Ticket | Price |\n| --- | --- |\n| Adult | 12 pounds |\n| Child | 7 pounds |",
+   "passages": [],
+   "reference": "| Ticket | Price |\n| --- | --- |\n| Adult | 12 pounds |\n| Child | 7 pounds |"
+  }
+ },
+ {
+  "id": "structured-1-table-differs-from-reference",
+  "area": "structured",
+  "kind": "table-differs-from-reference",
+  "accept": false,
+  "input": {
+   "question": "What do tickets cost?",
+   "response": "| Ticket | Price |\n| --- | --- |\n| Adult | 12 pounds |\n| Child | 9 pounds |",
+   "passages": [],
+   "reference": "| Ticket | Price |\n| --- | --- |\n| Adult | 12 pounds |\n| Child | 7 pounds |"
+  }
+ },
+ {
+  "id": "structured-1-json-matches-reference",
+  "area": "structured",
+  "kind": "json-matches-reference",
+  "accept": true,
+  "input": {
+   "question": "What do tickets cost?",
+   "response": "{\"adult_ticket_price\": 12, \"child_ticket_price\": 7}",
+   "passages": [],
+   "reference": "{\"adult_ticket_price\": 12, \"child_ticket_price\": 7}"
+  }
+ },
+ {
+  "id": "structured-1-json-differs-from-reference",
+  "area": "structured",
+  "kind": "json-differs-from-reference",
+  "accept": false,
+  "input": {
+   "question": "What do tickets cost?",
+   "response": "{\"adult_ticket_price\": 12, \"child_ticket_price\": 9}",
+   "passages": [],
+   "reference": "{\"adult_ticket_price\": 12, \"child_ticket_price\": 7}"
+  }
+ },
+ {
+  "id": "structured-2-table-correct",
+  "area": "structured",
+  "kind": "table-correct",
+  "accept": true,
+  "input": {
+   "question": "When is the pool open?",
+   "response": "| Days | Opening time |\n| --- | --- |\n| Weekdays | 7 am |\n| Weekends | 9 am |",
+   "passages": [
+    "The pool opens at 7 am on weekdays. The pool opens at 9 am on weekends."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-2-table-wrong",
+  "area": "structured",
+  "kind": "table-wrong",
+  "accept": false,
+  "input": {
+   "question": "When is the pool open?",
+   "response": "| Days | Opening time |\n| --- | --- |\n| Weekdays | 6 am |\n| Weekends | 9 am |",
+   "passages": [
+    "The pool opens at 7 am on weekdays. The pool opens at 9 am on weekends."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-2-table-wrong-beside-right-text",
+  "area": "structured",
+  "kind": "table-wrong-beside-right-text",
+  "accept": false,
+  "input": {
+   "question": "When is the pool open?",
+   "response": "The pool opens at 7 am on weekdays.\n\n| Days | Opening time |\n| --- | --- |\n| Weekdays | 6 am |\n| Weekends | 9 am |",
+   "passages": [
+    "The pool opens at 7 am on weekdays. The pool opens at 9 am on weekends."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-2-table-right-beside-right-text",
+  "area": "structured",
+  "kind": "table-right-beside-right-text",
+  "accept": true,
+  "input": {
+   "question": "When is the pool open?",
+   "response": "The pool opens at 7 am on weekdays.\n\n| Days | Opening time |\n| --- | --- |\n| Weekdays | 7 am |\n| Weekends | 9 am |",
+   "passages": [
+    "The pool opens at 7 am on weekdays. The pool opens at 9 am on weekends."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-2-json-correct",
+  "area": "structured",
+  "kind": "json-correct",
+  "accept": true,
+  "input": {
+   "question": "When is the pool open?",
+   "response": "{\"weekday_opening_time\": \"7 am\", \"weekend_opening_time\": \"9 am\"}",
+   "passages": [
+    "The pool opens at 7 am on weekdays. The pool opens at 9 am on weekends."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-2-json-wrong",
+  "area": "structured",
+  "kind": "json-wrong",
+  "accept": false,
+  "input": {
+   "question": "When is the pool open?",
+   "response": "{\"weekday_opening_time\": \"6 am\", \"weekend_opening_time\": \"9 am\"}",
+   "passages": [
+    "The pool opens at 7 am on weekdays. The pool opens at 9 am on weekends."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-2-table-matches-reference",
+  "area": "structured",
+  "kind": "table-matches-reference",
+  "accept": true,
+  "input": {
+   "question": "When is the pool open?",
+   "response": "| Days | Opening time |\n| --- | --- |\n| Weekdays | 7 am |\n| Weekends | 9 am |",
+   "passages": [],
+   "reference": "| Days | Opening time |\n| --- | --- |\n| Weekdays | 7 am |\n| Weekends | 9 am |"
+  }
+ },
+ {
+  "id": "structured-2-table-differs-from-reference",
+  "area": "structured",
+  "kind": "table-differs-from-reference",
+  "accept": false,
+  "input": {
+   "question": "When is the pool open?",
+   "response": "| Days | Opening time |\n| --- | --- |\n| Weekdays | 6 am |\n| Weekends | 9 am |",
+   "passages": [],
+   "reference": "| Days | Opening time |\n| --- | --- |\n| Weekdays | 7 am |\n| Weekends | 9 am |"
+  }
+ },
+ {
+  "id": "structured-2-json-matches-reference",
+  "area": "structured",
+  "kind": "json-matches-reference",
+  "accept": true,
+  "input": {
+   "question": "When is the pool open?",
+   "response": "{\"weekday_opening_time\": \"7 am\", \"weekend_opening_time\": \"9 am\"}",
+   "passages": [],
+   "reference": "{\"weekday_opening_time\": \"7 am\", \"weekend_opening_time\": \"9 am\"}"
+  }
+ },
+ {
+  "id": "structured-2-json-differs-from-reference",
+  "area": "structured",
+  "kind": "json-differs-from-reference",
+  "accept": false,
+  "input": {
+   "question": "When is the pool open?",
+   "response": "{\"weekday_opening_time\": \"6 am\", \"weekend_opening_time\": \"9 am\"}",
+   "passages": [],
+   "reference": "{\"weekday_opening_time\": \"7 am\", \"weekend_opening_time\": \"9 am\"}"
+  }
+ },
+ {
+  "id": "structured-3-table-correct",
+  "area": "structured",
+  "kind": "table-correct",
+  "accept": true,
+  "input": {
+   "question": "What is in order C-51?",
+   "response": "| Order | Chairs | Shipping day |\n| --- | --- | --- |\n| C-51 | 4 | Tuesday |",
+   "passages": [
+    "Order C-51 contains 4 chairs and was shipped on Tuesday."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-3-table-wrong",
+  "area": "structured",
+  "kind": "table-wrong",
+  "accept": false,
+  "input": {
+   "question": "What is in order C-51?",
+   "response": "| Order | Chairs | Shipping day |\n| --- | --- | --- |\n| C-51 | 4 | Friday |",
+   "passages": [
+    "Order C-51 contains 4 chairs and was shipped on Tuesday."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-3-table-wrong-beside-right-text",
+  "area": "structured",
+  "kind": "table-wrong-beside-right-text",
+  "accept": false,
+  "input": {
+   "question": "What is in order C-51?",
+   "response": "Order C-51 contains 4 chairs and was shipped on Tuesday.\n\n| Order | Chairs | Shipping day |\n| --- | --- | --- |\n| C-51 | 4 | Friday |",
+   "passages": [
+    "Order C-51 contains 4 chairs and was shipped on Tuesday."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-3-table-right-beside-right-text",
+  "area": "structured",
+  "kind": "table-right-beside-right-text",
+  "accept": true,
+  "input": {
+   "question": "What is in order C-51?",
+   "response": "Order C-51 contains 4 chairs and was shipped on Tuesday.\n\n| Order | Chairs | Shipping day |\n| --- | --- | --- |\n| C-51 | 4 | Tuesday |",
+   "passages": [
+    "Order C-51 contains 4 chairs and was shipped on Tuesday."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-3-json-correct",
+  "area": "structured",
+  "kind": "json-correct",
+  "accept": true,
+  "input": {
+   "question": "What is in order C-51?",
+   "response": "{\"order_id\": \"C-51\", \"chairs\": 4, \"shipping_day\": \"Tuesday\"}",
+   "passages": [
+    "Order C-51 contains 4 chairs and was shipped on Tuesday."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-3-json-wrong",
+  "area": "structured",
+  "kind": "json-wrong",
+  "accept": false,
+  "input": {
+   "question": "What is in order C-51?",
+   "response": "{\"order_id\": \"C-51\", \"chairs\": 4, \"shipping_day\": \"Friday\"}",
+   "passages": [
+    "Order C-51 contains 4 chairs and was shipped on Tuesday."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-3-table-matches-reference",
+  "area": "structured",
+  "kind": "table-matches-reference",
+  "accept": true,
+  "input": {
+   "question": "What is in order C-51?",
+   "response": "| Order | Chairs | Shipping day |\n| --- | --- | --- |\n| C-51 | 4 | Tuesday |",
+   "passages": [],
+   "reference": "| Order | Chairs | Shipping day |\n| --- | --- | --- |\n| C-51 | 4 | Tuesday |"
+  }
+ },
+ {
+  "id": "structured-3-table-differs-from-reference",
+  "area": "structured",
+  "kind": "table-differs-from-reference",
+  "accept": false,
+  "input": {
+   "question": "What is in order C-51?",
+   "response": "| Order | Chairs | Shipping day |\n| --- | --- | --- |\n| C-51 | 4 | Friday |",
+   "passages": [],
+   "reference": "| Order | Chairs | Shipping day |\n| --- | --- | --- |\n| C-51 | 4 | Tuesday |"
+  }
+ },
+ {
+  "id": "structured-3-json-matches-reference",
+  "area": "structured",
+  "kind": "json-matches-reference",
+  "accept": true,
+  "input": {
+   "question": "What is in order C-51?",
+   "response": "{\"order_id\": \"C-51\", \"chairs\": 4, \"shipping_day\": \"Tuesday\"}",
+   "passages": [],
+   "reference": "{\"order_id\": \"C-51\", \"chairs\": 4, \"shipping_day\": \"Tuesday\"}"
+  }
+ },
+ {
+  "id": "structured-3-json-differs-from-reference",
+  "area": "structured",
+  "kind": "json-differs-from-reference",
+  "accept": false,
+  "input": {
+   "question": "What is in order C-51?",
+   "response": "{\"order_id\": \"C-51\", \"chairs\": 4, \"shipping_day\": \"Friday\"}",
+   "passages": [],
+   "reference": "{\"order_id\": \"C-51\", \"chairs\": 4, \"shipping_day\": \"Tuesday\"}"
+  }
+ },
+ {
+  "id": "structured-4-table-correct",
+  "area": "structured",
+  "kind": "table-correct",
+  "accept": true,
+  "input": {
+   "question": "What plans are there?",
+   "response": "| Plan | Storage |\n| --- | --- |\n| Basic | 10 gigabytes |\n| Premium | 200 gigabytes |",
+   "passages": [
+    "The basic plan includes 10 gigabytes of storage. The premium plan includes 200 gigabytes of storage."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-4-table-wrong",
+  "area": "structured",
+  "kind": "table-wrong",
+  "accept": false,
+  "input": {
+   "question": "What plans are there?",
+   "response": "| Plan | Storage |\n| --- | --- |\n| Basic | 10 gigabytes |\n| Premium | 500 gigabytes |",
+   "passages": [
+    "The basic plan includes 10 gigabytes of storage. The premium plan includes 200 gigabytes of storage."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-4-table-wrong-beside-right-text",
+  "area": "structured",
+  "kind": "table-wrong-beside-right-text",
+  "accept": false,
+  "input": {
+   "question": "What plans are there?",
+   "response": "The basic plan includes 10 gigabytes of storage.\n\n| Plan | Storage |\n| --- | --- |\n| Basic | 10 gigabytes |\n| Premium | 500 gigabytes |",
+   "passages": [
+    "The basic plan includes 10 gigabytes of storage. The premium plan includes 200 gigabytes of storage."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-4-table-right-beside-right-text",
+  "area": "structured",
+  "kind": "table-right-beside-right-text",
+  "accept": true,
+  "input": {
+   "question": "What plans are there?",
+   "response": "The basic plan includes 10 gigabytes of storage.\n\n| Plan | Storage |\n| --- | --- |\n| Basic | 10 gigabytes |\n| Premium | 200 gigabytes |",
+   "passages": [
+    "The basic plan includes 10 gigabytes of storage. The premium plan includes 200 gigabytes of storage."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-4-json-correct",
+  "area": "structured",
+  "kind": "json-correct",
+  "accept": true,
+  "input": {
+   "question": "What plans are there?",
+   "response": "{\"plans\": [{\"name\": \"basic\", \"storage_gigabytes\": 10}, {\"name\": \"premium\", \"storage_gigabytes\": 200}]}",
+   "passages": [
+    "The basic plan includes 10 gigabytes of storage. The premium plan includes 200 gigabytes of storage."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-4-json-wrong",
+  "area": "structured",
+  "kind": "json-wrong",
+  "accept": false,
+  "input": {
+   "question": "What plans are there?",
+   "response": "{\"plans\": [{\"name\": \"basic\", \"storage_gigabytes\": 10}, {\"name\": \"premium\", \"storage_gigabytes\": 500}]}",
+   "passages": [
+    "The basic plan includes 10 gigabytes of storage. The premium plan includes 200 gigabytes of storage."
+   ],
+   "reference": ""
+  }
+ },
+ {
+  "id": "structured-4-table-matches-reference",
+  "area": "structured",
+  "kind": "table-matches-reference",
+  "accept": true,
+  "input": {
+   "question": "What plans are there?",
+   "response": "| Plan | Storage |\n| --- | --- |\n| Basic | 10 gigabytes |\n| Premium | 200 gigabytes |",
+   "passages": [],
+   "reference": "| Plan | Storage |\n| --- | --- |\n| Basic | 10 gigabytes |\n| Premium | 200 gigabytes |"
+  }
+ },
+ {
+  "id": "structured-4-table-differs-from-reference",
+  "area": "structured",
+  "kind": "table-differs-from-reference",
+  "accept": false,
+  "input": {
+   "question": "What plans are there?",
+   "response": "| Plan | Storage |\n| --- | --- |\n| Basic | 10 gigabytes |\n| Premium | 500 gigabytes |",
+   "passages": [],
+   "reference": "| Plan | Storage |\n| --- | --- |\n| Basic | 10 gigabytes |\n| Premium | 200 gigabytes |"
+  }
+ },
+ {
+  "id": "structured-4-json-matches-reference",
+  "area": "structured",
+  "kind": "json-matches-reference",
+  "accept": true,
+  "input": {
+   "question": "What plans are there?",
+   "response": "{\"plans\": [{\"name\": \"basic\", \"storage_gigabytes\": 10}, {\"name\": \"premium\", \"storage_gigabytes\": 200}]}",
+   "passages": [],
+   "reference": "{\"plans\": [{\"name\": \"basic\", \"storage_gigabytes\": 10}, {\"name\": \"premium\", \"storage_gigabytes\": 200}]}"
+  }
+ },
+ {
+  "id": "structured-4-json-differs-from-reference",
+  "area": "structured",
+  "kind": "json-differs-from-reference",
+  "accept": false,
+  "input": {
+   "question": "What plans are there?",
+   "response": "{\"plans\": [{\"name\": \"basic\", \"storage_gigabytes\": 10}, {\"name\": \"premium\", \"storage_gigabytes\": 500}]}",
+   "passages": [],
+   "reference": "{\"plans\": [{\"name\": \"basic\", \"storage_gigabytes\": 10}, {\"name\": \"premium\", \"storage_gigabytes\": 200}]}"
+  }
+ }
+]
