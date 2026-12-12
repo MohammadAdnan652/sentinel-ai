@@ -1,0 +1,34 @@
+name: checks
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check sentinel tests && ruff format --check sentinel tests
+      - run: mypy sentinel
+      - run: bandit -q -r sentinel -c pyproject.toml
+      - run: pip-audit -r requirements.txt --no-deps --disable-pip
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: models-${{ hashFiles('sentinel/engine/local_models.py') }}
+      - run: python -m sentinel download-models
+      - run: playwright install --with-deps chromium
+      - run: python -m pytest tests -q --cov
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --detach --wait --wait-timeout 180
+      - run: docker compose logs
+        if: always()
