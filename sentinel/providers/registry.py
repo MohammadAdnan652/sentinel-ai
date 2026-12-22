@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from typing import Any
+from urllib.parse import urlsplit
 
 from sentinel.config import Settings, get_settings, load_pricing, split_csv
 from sentinel.providers.base import Completion, Provider, ProviderError
@@ -63,6 +64,12 @@ def available_targets() -> list[tuple[str, str, str]]:
     ]
 
 
+def stays_here(provider: str) -> bool:
+    """Whether text sent to this provider stays on this machine."""
+    host = urlsplit(get_settings().compat_base_url).hostname or ""
+    return provider == "compatible" and host in ("localhost", "127.0.0.1", "::1")
+
+
 def parse_target(value: str) -> tuple[str, str]:
     """Turn `provider/model` into its parts. Only configured models are accepted."""
     provider, _, model = value.partition("/")
@@ -92,7 +99,13 @@ def get_provider(name: str) -> Provider:
     if name == "openai" and s.openai_api_key:
         return OpenAIProvider(s.openai_api_key.get_secret_value(), **limits)
     key = s.compat_api_key.get_secret_value() if s.compat_api_key else "not-needed"
-    return OpenAIProvider(key, base_url=s.compat_base_url, name="compatible", **limits)
+    return OpenAIProvider(
+        key,
+        base_url=s.compat_base_url,
+        name="compatible",
+        reasoning_effort=s.compat_reasoning_effort,
+        **limits,
+    )
 
 
 def estimate_cost(provider: str, model: str, completion: Completion) -> float | None:

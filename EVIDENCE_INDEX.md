@@ -29,6 +29,7 @@ All examples are invented. AI assistants wrote them or helped, and no expert has
 | [harmful_advice.json](benchmarks/harmful_advice.json) | See file | Experiment to detect harmful advice, which failed |
 | [stakes_examples.json](sentinel/engine/stakes_examples.json) | 165 | Built into the detector |
 | [audit_scenarios.py](benchmarks/audit_scenarios.py) | 29 | Audit examples, including example 29 |
+| [company_brain](benchmarks/company_brain/RESULTS.md) | 38 | Company Brain on two live open models. Every prompt and reply is kept |
 
 ## Test evidence
 

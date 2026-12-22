@@ -60,6 +60,8 @@ These controls exist in the code and have automated tests unless marked otherwis
 
 Offline evaluation keeps all text on your machine. If you configure a provider and choose it for a run, the question, passages, response and reference for that run are sent to that provider. Check its data terms before using client material.
 
+The Company Brain sends a document's text to the model you choose when it looks for connections, and the question with its sources when you ask. With a model server on the same machine, the page says "stays on this server" and nothing leaves it. Questions are not written to the audit log. AI agents that connect at `/mcp` need an API token and see only what its owner can see. **An agent passes what it reads to its own AI provider**, so give tokens only to agents that may do that.
+
 ## Known gaps
 
 - No multi-factor authentication or single sign-on.
@@ -77,7 +79,7 @@ Offline evaluation keeps all text on your machine. If you configure a provider a
 | Check | Result on 12 December 2026 |
 |---|---|
 | Bandit on `sentinel/` | No issues. Rule B107 is switched off: it flagged empty defaults on password form fields |
-| pip-audit on `requirements.txt` | No known vulnerabilities |
+| pip-audit on `requirements.txt` | No known vulnerabilities. On 22 December 2026: one in Pillow (CVE-2026-137940) with no fixed release yet. It needs a part of Pillow that nothing here calls, so the check skips it until a fix is out |
 | Search for keys and tokens in the source | Only the fake values used by tests |
 | Security tests in `tests/` | All passed |
 

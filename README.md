@@ -4,7 +4,9 @@
 
 SENTINEL AI tests the answers that AI assistants give. It finds claims the source documents do not support, checks whether retrieval found the right text, checks which tools an agent called, and turns the result into a report. People review the failures before anything counts as a finding.
 
-It runs offline on an ordinary computer. No paid API is needed.
+It also holds a **Company Brain**: it reads who decided what, who owns it and what it depends on from a company's documents, answers questions with sources, and checks every sentence of the answer.
+
+It runs offline on an ordinary computer. No paid API is needed. With a free open model on the same machine, no company text leaves it.
 
 ![Dashboard with the synthetic sample project](docs/screenshots/01-dashboard.png)
 
@@ -15,6 +17,7 @@ It runs offline on an ordinary computer. No paid API is needed.
 | Module | What it does |
 |---|---|
 | Dashboard | Pass rate, quality trend, risk distribution and comparison, filtered by project, response set, outcome and date |
+| Company Brain | Links people, decisions and projects, each with the sentence it came from. Answers questions with sources and marks what a newer decision replaced |
 | Evaluation lab | Scores one response on up to 10 metrics, with the evidence behind each score |
 | Knowledge base | Reads PDF, Word, text and Markdown files, shows what a question retrieves, and scores answers against it |
 | Playground | Chats with a configured model. Shows real responses only, or the real error |
@@ -24,7 +27,7 @@ It runs offline on an ordinary computer. No paid API is needed.
 | Runs and reports | PDF and CSV, with the method and limitations included |
 | Audit log | Who did what and when. The database refuses edits and deletions |
 
-There is also a [JSON API](API_DOCUMENTATION.md) for evaluating responses from your own scripts.
+There is also a [JSON API](API_DOCUMENTATION.md) for your own scripts, and an [MCP endpoint](API_DOCUMENTATION.md#connect-an-ai-agent-mcp) so that Claude Code, Cursor and other AI agents can use the Company Brain.
 
 ## Quick start
 
@@ -46,6 +49,14 @@ Open <http://127.0.0.1:8000>, choose **Create account**, then **Add sample data*
 **Add sample data** (or the `seed-demo` command) adds a fictional smart-home shop with four policy documents and 12 customer questions. Each question has two scripted answers: a flawed first version and a corrected one. They cover a correct answer, wrong facts, invented claims, a retrieval failure, an irrelevant answer, a missing answer, a self-contradiction, leaked personal data, a wrong format and an agent that issues a refund it must not issue.
 
 The evaluator scores both versions when you add it: 1 of 12 flawed answers pass and 11 of 12 corrected ones do. The answers were written to show the checks at work, so this is **not** a measured improvement of any AI system. The [demo guide](CLIENT_DEMO_GUIDE.md) has a five-minute walkthrough.
+
+## Company Brain
+
+![Company Brain with a made-up company](docs/screenshots/28-company-brain.png)
+
+Open **Company Brain** and choose **Add the example company**. The map works without a model. To ask questions, set up a model: `.env.example` shows how to use a free one on your own computer.
+
+A model proposes the connections, and code keeps only those whose quote and names are really in the text. In a test of 38 questions about a second made-up company, two free 4B-class models answered 95 to 97% correctly by a fixed rule, and 87 to 97% by Claude's stricter reading. **Following connections gave no clear gain over ordinary search on that small set**, and the checker held back more than a third of the right answers. The set was written with AI help and is easy. Read the [results and limits](benchmarks/company_brain/RESULTS.md) before relying on it.
 
 ## How scoring works
 
@@ -78,7 +89,7 @@ Copy `.env.example` to `.env`. Every setting is optional. To generate answers or
 .venv\Scripts\python -m sentinel benchmark
 ```
 
-The suite has 479 tests. 476 pass, and 3 are expected failures that record [one unsolved example](FAILED_EXAMPLE_INVESTIGATION.md). They cover scoring, uploads, the database, permissions, security, accounts and password resets, complete workflows, the high-stakes safeguard, the faults found in the [final audit](FINAL_QA_AUDIT.md) and four journeys in a real browser. Provider tests use a local stand-in server, so **no live OpenAI or Anthropic call has been verified yet**. The run of 12 December 2026 after the scoring change covered 93% of the code. An earlier run is described in [FINAL_ENGINEERING_REPORT.md](FINAL_ENGINEERING_REPORT.md).
+The suite has 502 tests. 499 pass, and 3 are expected failures that record [one unsolved example](FAILED_EXAMPLE_INVESTIGATION.md). They cover scoring, uploads, the database, permissions, security, accounts and password resets, complete workflows, the high-stakes safeguard, the faults found in the [final audit](FINAL_QA_AUDIT.md) and four journeys in a real browser. Provider tests use a local stand-in server. Live calls were verified on 22 December 2026 with two open models through the OpenAI-compatible connection. **No live OpenAI or Anthropic call has been verified yet.** The run of 12 December 2026 after the scoring change covered 93% of the code. An earlier run is described in [FINAL_ENGINEERING_REPORT.md](FINAL_ENGINEERING_REPORT.md).
 
 ## Security
 
@@ -91,6 +102,7 @@ Argon2 password hashing, hashed session, reset and API tokens, CSRF protection, 
 - The local models read English. They miss some paraphrases and arithmetic.
 - Harmful advice, bias and toxicity are not detected by the offline checks. Dangerous advice can score 1.00 if the source agrees with it. See [the investigation](FAILED_EXAMPLE_INVESTIGATION.md).
 - The offline safety checks do not reliably detect harmful medical advice. High-stakes outputs require independent human or qualified specialist review. The app marks these topics and holds the answer, but it can miss a topic. Measured results are in the [release report](RELEASE_READINESS_REPORT.md).
+- The Company Brain knows only what the documents say in plain words. It can miss connections, and one name written in two ways counts as two things.
 - Agent tests check a recorded trace. SENTINEL AI does not run agents.
 - The Docker image builds and starts in GitHub's automatic checks, but has not been used for real work.
 
