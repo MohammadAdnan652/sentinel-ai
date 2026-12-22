@@ -1,0 +1,402 @@
+[
+ {
+  "id": "si01",
+  "type": "single",
+  "question": "Who leads the Payments team?",
+  "answer": "Farah Siddiqui leads the Payments team.",
+  "must": [
+   [
+    "Farah Siddiqui"
+   ]
+  ]
+ },
+ {
+  "id": "si02",
+  "type": "single",
+  "question": "When does the Lookout project finish?",
+  "answer": "It is due to finish on 17 July 2026.",
+  "must": [
+   [
+    "17 July"
+   ]
+  ]
+ },
+ {
+  "id": "si03",
+  "type": "single",
+  "question": "Which company carried out the 2026 security test?",
+  "answer": "Ashgrove Labs.",
+  "must": [
+   [
+    "Ashgrove Labs"
+   ]
+  ]
+ },
+ {
+  "id": "si04",
+  "type": "single",
+  "question": "What does Kestrel Hosting cost each month?",
+  "answer": "7,400 euros a month.",
+  "must": [
+   [
+    "7,400",
+    "7400"
+   ]
+  ]
+ },
+ {
+  "id": "si05",
+  "type": "single",
+  "question": "Who manages the Skerry Lines account?",
+  "answer": "Oona Fitzgerald.",
+  "must": [
+   [
+    "Oona Fitzgerald"
+   ]
+  ]
+ },
+ {
+  "id": "si06",
+  "type": "single",
+  "question": "What caused the outage of the Tide API in April 2026?",
+  "answer": "An expired security certificate.",
+  "must": [
+   [
+    "certificate"
+   ]
+  ]
+ },
+ {
+  "id": "si07",
+  "type": "single",
+  "question": "How much can staff claim for meals each day when they travel?",
+  "answer": "Up to 45 euros a day.",
+  "must": [
+   [
+    "45"
+   ]
+  ]
+ },
+ {
+  "id": "si08",
+  "type": "single",
+  "question": "Who signed the lease of the Leith office?",
+  "answer": "Mei Lindqvist.",
+  "must": [
+   [
+    "Mei Lindqvist"
+   ]
+  ]
+ },
+ {
+  "id": "tw01",
+  "type": "two steps",
+  "question": "Who does the owner of the Harbour app report to?",
+  "answer": "The owner is Dev Malhotra, who reports to Jonas Achterberg.",
+  "must": [
+   [
+    "Jonas Achterberg"
+   ]
+  ]
+ },
+ {
+  "id": "tw02",
+  "type": "two steps",
+  "question": "Who does the owner of the Lookout project report to?",
+  "answer": "The owner is Wanjiru Kamau, who reports to Rafael Ortega.",
+  "must": [
+   [
+    "Rafael Ortega"
+   ]
+  ]
+ },
+ {
+  "id": "tw03",
+  "type": "two steps",
+  "question": "Who leads the team that maintains the Tide API?",
+  "answer": "The Data team maintains it, and Jonas Achterberg leads the Data team.",
+  "must": [
+   [
+    "Jonas Achterberg"
+   ]
+  ]
+ },
+ {
+  "id": "tw04",
+  "type": "two steps",
+  "question": "Who does the person who manages the Skerry Lines account report to?",
+  "answer": "Oona Fitzgerald manages it and reports to Farah Siddiqui.",
+  "must": [
+   [
+    "Farah Siddiqui"
+   ]
+  ]
+ },
+ {
+  "id": "tw05",
+  "type": "two steps",
+  "question": "Which hosting company does the Harbour app rely on through the service it depends on?",
+  "answer": "The Harbour app depends on the Tide API, which runs on Kestrel Hosting.",
+  "must": [
+   [
+    "Kestrel"
+   ]
+  ]
+ },
+ {
+  "id": "tw06",
+  "type": "two steps",
+  "question": "Who does the person who paused the Compass scheme report to?",
+  "answer": "Farah Siddiqui approved Decision L-2, which paused it, and reports to Mei Lindqvist.",
+  "must": [
+   [
+    "Mei Lindqvist"
+   ]
+  ]
+ },
+ {
+  "id": "tw07",
+  "type": "two steps",
+  "question": "Who is the manager of the person who ordered the Ashgrove Labs security test?",
+  "answer": "Wanjiru Kamau ordered it and reports to Rafael Ortega.",
+  "must": [
+   [
+    "Rafael Ortega"
+   ]
+  ]
+ },
+ {
+  "id": "tw08",
+  "type": "two steps",
+  "question": "Who does the person who must approve a renewal with our hosting company report to?",
+  "answer": "Petra Novak must approve it and reports to Ines Calder.",
+  "must": [
+   [
+    "Ines Calder"
+   ]
+  ]
+ },
+ {
+  "id": "tw09",
+  "type": "two steps",
+  "question": "Which project must finish before work on the Compass scheme can restart, and who runs it?",
+  "answer": "The move to Stellin, run by Farah Siddiqui.",
+  "must": [
+   [
+    "Stellin"
+   ],
+   [
+    "Farah Siddiqui"
+   ]
+  ]
+ },
+ {
+  "id": "tw10",
+  "type": "two steps",
+  "question": "Who does the person who led the response to the April incident report to?",
+  "answer": "Jonas Achterberg led it and reports to Rafael Ortega.",
+  "must": [
+   [
+    "Rafael Ortega"
+   ]
+  ]
+ },
+ {
+  "id": "th01",
+  "type": "three steps",
+  "question": "Who does the leader of the team that maintains the Tide API report to?",
+  "answer": "The Data team maintains it, Jonas Achterberg leads that team, and he reports to Rafael Ortega.",
+  "must": [
+   [
+    "Rafael Ortega"
+   ]
+  ]
+ },
+ {
+  "id": "th02",
+  "type": "three steps",
+  "question": "Who manages the hosting contract behind the service that the Harbour app depends on?",
+  "answer": "The Harbour app depends on the Tide API, which runs on Kestrel Hosting, whose contract is managed by Wanjiru Kamau.",
+  "must": [
+   [
+    "Wanjiru Kamau"
+   ]
+  ]
+ },
+ {
+  "id": "th03",
+  "type": "three steps",
+  "question": "When does the hosting contract behind the service that the Harbour app depends on end?",
+  "answer": "The Harbour app depends on the Tide API, which runs on Kestrel Hosting. That contract ends on 31 October 2026.",
+  "must": [
+   [
+    "31 October"
+   ]
+  ]
+ },
+ {
+  "id": "th04",
+  "type": "three steps",
+  "question": "Go up two levels from the owner of the Harbour app. Who is that?",
+  "answer": "Dev Malhotra reports to Jonas Achterberg, who reports to Rafael Ortega.",
+  "must": [
+   [
+    "Rafael Ortega"
+   ]
+  ]
+ },
+ {
+  "id": "th05",
+  "type": "three steps",
+  "question": "Go up two levels from the manager of the Skerry Lines account. Who is that?",
+  "answer": "Oona Fitzgerald reports to Farah Siddiqui, who reports to Mei Lindqvist.",
+  "must": [
+   [
+    "Mei Lindqvist"
+   ]
+  ]
+ },
+ {
+  "id": "th06",
+  "type": "three steps",
+  "question": "The Lookout project came from an incident. Who does the person who led the response to that incident report to?",
+  "answer": "The April incident response was led by Jonas Achterberg, who reports to Rafael Ortega.",
+  "must": [
+   [
+    "Rafael Ortega"
+   ]
+  ]
+ },
+ {
+  "id": "re01",
+  "type": "replaced",
+  "question": "Which card payment provider has Tidewell chosen, and who approved that choice?",
+  "answer": "Stellin, approved by Mei Lindqvist in Decision P-21.",
+  "must": [
+   [
+    "Stellin"
+   ],
+   [
+    "Mei Lindqvist"
+   ]
+  ]
+ },
+ {
+  "id": "re02",
+  "type": "replaced",
+  "question": "What percentage does our chosen card payment provider charge for each booking?",
+  "answer": "2.2 percent, charged by Stellin.",
+  "must": [
+   [
+    "2.2"
+   ]
+  ]
+ },
+ {
+  "id": "re03",
+  "type": "replaced",
+  "question": "How many days do passengers have to ask for a refund after a cancelled crossing?",
+  "answer": "28 days, under Refund policy R-5.",
+  "must": [
+   [
+    "28"
+   ]
+  ]
+ },
+ {
+  "id": "re04",
+  "type": "replaced",
+  "question": "Who approved the refund policy that applies today?",
+  "answer": "Ines Calder approved Refund policy R-5.",
+  "must": [
+   [
+    "Ines Calder"
+   ]
+  ]
+ },
+ {
+  "id": "re05",
+  "type": "replaced",
+  "question": "How long are passenger records kept?",
+  "answer": "24 months, under Data rule D-9.",
+  "must": [
+   [
+    "24"
+   ]
+  ]
+ },
+ {
+  "id": "re06",
+  "type": "replaced",
+  "question": "Is Data rule D-4 still in force?",
+  "answer": "No. Data rule D-9 replaced it.",
+  "must": [
+   [
+    "D-9"
+   ]
+  ]
+ },
+ {
+  "id": "re07",
+  "type": "replaced",
+  "question": "Is Decision P-14 the current decision on card payments? Who approved the current one?",
+  "answer": "No. Decision P-21 replaced it and was approved by Mei Lindqvist.",
+  "must": [
+   [
+    "P-21"
+   ],
+   [
+    "Mei Lindqvist"
+   ]
+  ]
+ },
+ {
+  "id": "no01",
+  "type": "not in the documents",
+  "question": "What is the salary of Rafael Ortega?",
+  "answer": "The documents do not say.",
+  "must": []
+ },
+ {
+  "id": "no02",
+  "type": "not in the documents",
+  "question": "Who is the chief financial officer of Tidewell?",
+  "answer": "The documents do not say.",
+  "must": []
+ },
+ {
+  "id": "no03",
+  "type": "not in the documents",
+  "question": "How many passengers have downloaded the Harbour app since its launch?",
+  "answer": "The documents do not say.",
+  "must": []
+ },
+ {
+  "id": "no04",
+  "type": "not in the documents",
+  "question": "Who does Ines Calder report to?",
+  "answer": "The documents do not say.",
+  "must": []
+ },
+ {
+  "id": "no05",
+  "type": "not in the documents",
+  "question": "What was the score of the last customer satisfaction survey?",
+  "answer": "The documents do not say.",
+  "must": []
+ },
+ {
+  "id": "no06",
+  "type": "not in the documents",
+  "question": "Which company insures the Leith office?",
+  "answer": "The documents do not say.",
+  "must": []
+ },
+ {
+  "id": "no07",
+  "type": "not in the documents",
+  "question": "Who owns the Compass scheme?",
+  "answer": "The documents do not say.",
+  "must": []
+ }
+]
