@@ -226,6 +226,7 @@ def recheck(label: str) -> None:
 def compare(label: str) -> None:
     """The checker's figures before and after, against both scores."""
     grades = load(RESULTS / "grades.json", {})
+    false = set(load(RESULTS / "false_statements.json", []))
     wanted = {q["id"]: q for q in questions()}
     rows = []
     for name, state in results().items():
@@ -236,12 +237,23 @@ def compare(label: str) -> None:
             q = wanted[k.rsplit("/", 1)[1]]
             fine = {"supported"} if q["must"] else {"supported", "not_found"}
             by_rule, by_claude = is_right(q, entry["reply"]), grades.get(f"{name}|{k}")
-            rows.append((by_rule, by_claude, before[k]["status"] in fine, new["status"] in fine))
+            rows.append(
+                (
+                    by_rule,
+                    by_claude,
+                    before[k]["status"] in fine,
+                    new["status"] in fine,
+                    f"{name}|{k}" in false,
+                )
+            )
             if by_claude is not None and (not by_claude and new["status"] == "supported"):
                 print("WRONG BUT SUPPORTED:", name, k, "|", entry["reply"][:300])
             if by_claude and new["status"] not in fine:
                 bad = [c for c in new["checked"] if c["verdict"] != "supported"]
                 print("held:", name, k, [(c["verdict"], c["text"][:160], c["note"]) for c in bad])
+    for version, passed in (("old", 2), ("new", 3)):
+        through = [r for r in rows if r[4] and r[passed]]
+        print(f"{version}: false answers passed {share(len(through), len(false))}")
     for score, which in (("fixed rule", 0), ("Claude", 1)):
         for version, passed in (("before", 2), ("after", 3)):
             wrong = [r[passed] for r in rows if r[which] is False]
@@ -278,7 +290,7 @@ Reply with one JSON object and nothing else: {"right": {"1": true, "2": false}}"
 
 
 def results() -> dict[str, Json]:
-    return {p.stem: load(p) for p in sorted(RESULTS.glob("*.json")) if p.stem != "grades"}
+    return {p.stem: load(p) for p in sorted(RESULTS.glob("*.json")) if p.stem not in ("grades", "false_statements")}
 
 
 def grading() -> dict[str, tuple[str, str, list[str]]]:
@@ -295,6 +307,8 @@ def grading() -> dict[str, tuple[str, str, list[str]]]:
         body = "\n".join(f'<answer n="{i}">\n{t}\n</answer>' for i, (_, t) in enumerate(entries, 1))
         prompt = f"<question>{q['question']}</question>\n<expected>{q['answer']}</expected>\n{body}"
         out[f"question/{q['id']}"] = (GRADE_ANSWERS, prompt, [k for k, _ in entries])
+    if not load(SET / "connections.json"):
+        return out  # round 2 tests the checker, not the reading of connections
     for name, state in found.items():
         by_document: dict[str, list[tuple[str, Json]]] = {}
         for i, fact in enumerate(state["facts"]):

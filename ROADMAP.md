@@ -10,8 +10,8 @@ Ideas in order of value. None of these exist yet.
 3. Measure the LLM judge against human labels.
 
 **Then: better evidence**
-4. Test the Company Brain on hundreds of long documents, where ordinary search should struggle, with questions written by a person.
-5. Fix the checker's two known mistakes: it held back right answers that join two facts in one sentence, and it accepted a sentence with a name that its source does not hold.
+4. Give the Company Brain connections together with more passages, and test that on hundreds of long documents with questions written by a person.
+5. Tell the reader when an answer is true but does not answer the question. Hold back fewer right answers: still about one in four.
 6. Enlarge the benchmark with real, permitted, independently labelled examples.
 7. Let two reviewers grade the same result and report their agreement.
 8. Import test cases from CSV.
