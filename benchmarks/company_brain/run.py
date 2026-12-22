@@ -205,6 +205,51 @@ def answer(name: str, target: str | None) -> None:
     print(f"{len(calls)} calls, {len(pending)} waiting for a reply")
 
 
+def recheck(label: str) -> None:
+    """Check the recorded answers again with the current checker. The answers do not change."""
+    from sentinel.services import brain
+
+    for name, state in results().items():
+        out = {}
+        for k, entry in state["calls"].items():
+            if k.startswith("answer/"):
+                checked = brain.check(entry["reply"], [brain.Source(**s) for s in entry["sources"]])
+                out[k] = {
+                    "status": brain.status_of(entry["reply"], checked),
+                    "checked": [asdict(c) for c in checked],
+                }
+        save(RESULTS / f"{name}.{label}.checks", out)
+        print(name, Counter(v["status"] for v in out.values()))
+
+
+def compare(label: str) -> None:
+    """The checker's figures before and after, against both scores."""
+    grades = load(RESULTS / "grades.json", {})
+    wanted = {q["id"]: q for q in questions()}
+    rows = []
+    for name, state in results().items():
+        after = load(RESULTS / f"{name}.{label}.checks")
+        for k, new in after.items():
+            entry = state["calls"][k]
+            q = wanted[k.rsplit("/", 1)[1]]
+            fine = {"supported"} if q["must"] else {"supported", "not_found"}
+            by_rule, by_claude = is_right(q, entry["reply"]), grades.get(f"{name}|{k}")
+            rows.append((by_rule, by_claude, entry["status"] in fine, new["status"] in fine))
+            if by_claude is not None and (not by_claude and new["status"] == "supported"):
+                print("WRONG BUT SUPPORTED:", name, k, "|", entry["reply"][:300])
+            if by_claude and new["status"] not in fine:
+                bad = [c for c in new["checked"] if c["verdict"] != "supported"]
+                print("held:", name, k, [(c["verdict"], c["text"][:160], c["note"]) for c in bad])
+    for score, which in (("fixed rule", 0), ("Claude", 1)):
+        for version, passed in (("before", 2), ("after", 3)):
+            wrong = [r[passed] for r in rows if r[which] is False]
+            right = [r[passed] for r in rows if r[which]]
+            print(
+                f"{score}, {version}: wrong answers stopped {share(wrong.count(False), len(wrong))}"
+                f"; right answers held back {share(right.count(False), len(right))}"
+            )
+
+
 # --- Second score -------------------------------------------------------------------------
 
 GRADE_ANSWERS = """You check answers about a made-up company. You are given a question, the \
@@ -338,12 +383,16 @@ def report() -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("step", choices=["answer", "grade", "report", "lock"])
+    parser.add_argument("step", choices=["answer", "recheck", "compare", "grade", "report", "lock"])
     parser.add_argument("name", nargs="?")
     parser.add_argument("--target")
     args = parser.parse_args()
     if args.step == "answer":
         answer(args.name, args.target)
+    elif args.step == "recheck":
+        recheck(args.name)
+    elif args.step == "compare":
+        compare(args.name)
     elif args.step == "lock":
         (HERE / "tidewell.sha256").write_text(digest() + "\n")
     else:
