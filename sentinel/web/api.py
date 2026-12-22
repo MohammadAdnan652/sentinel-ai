@@ -2,19 +2,21 @@
 
 from __future__ import annotations
 
+from dataclasses import asdict
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, Header
 from pydantic import BaseModel, ConfigDict, Field
 
 from sentinel.config import get_settings
-from sentinel.db.models import Result, Run, User
+from sentinel.db.models import Fact, Result, Run, User
+from sentinel.engine import connections
 from sentinel.engine.agent import Step
 from sentinel.engine.constraints import Constraints
 from sentinel.engine.evaluator import METRICS
 from sentinel.errors import AppError
 from sentinel.security import find_api_user, limiter
-from sentinel.services import documents, projects, runs, safeguard, stats
+from sentinel.services import brain, documents, projects, runs, safeguard, stats
 from sentinel.web.deps import DbDep, Page
 
 
@@ -194,6 +196,55 @@ def list_runs(
 @router.get("/runs/{run_id}")
 def get_run(run_id: str, user: ApiUser, db: DbDep) -> dict[str, Any]:
     return run_json(runs.get(db, user, run_id), results=True)
+
+
+class Question(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    project_id: str
+    question: str = Field(min_length=1, max_length=4_000)
+    model: str = Field(description="A configured model, as provider/model")
+
+
+@router.post("/ask")
+def ask(body: Question, user: ApiUser, db: DbDep) -> dict[str, Any]:
+    """Answer from the project's documents and connections. Every sentence is checked."""
+    db.commit()  # no transaction stays open while the model answers
+    return answer_json(brain.ask(user, body.project_id, body.question, body.model))
+
+
+def answer_json(answer: brain.Answer) -> dict[str, Any]:
+    out = asdict(answer)
+    for source in out["sources"]:
+        del source["passage"]  # the quote or text is enough to show where it came from
+    return out
+
+
+@router.get("/connections")
+def list_connections(
+    project_id: str, user: ApiUser, db: DbDep, about: str = "", hops: int = 1
+) -> list[dict[str, Any]]:
+    """What the documents say is connected, all of it or around one name."""
+    return connections_json(brain.facts(db, user, project_id), about, hops)
+
+
+def connections_json(found: list[Fact], about: str, hops: int) -> list[dict[str, Any]]:
+    old = connections.outdated(found)
+    if about.strip():
+        links = connections.connected(found, {connections.key(about)}, hops=min(max(hops, 1), 3))
+        found = [fact for fact, _ in links]
+    return [
+        {
+            "subject": f.subject,
+            "relation": f.relation,
+            "object": f.object,
+            "quote": f.quote,
+            "document": f.document.filename,
+            "outdated": f.relation != connections.REPLACES
+            and bool({connections.key(f.subject), connections.key(f.object)} & old),
+        }
+        for f in found
+    ]
 
 
 @router.get("/search")

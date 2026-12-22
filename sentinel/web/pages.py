@@ -14,10 +14,11 @@ from sqlalchemy import select
 from sentinel import mail
 from sentinel.config import BASE_DIR, get_settings
 from sentinel.db.models import ApiToken, Result, Role, Run, User
+from sentinel.engine import connections as cx
 from sentinel.engine import local_models as lm
 from sentinel.engine.evaluator import DEFAULT_THRESHOLD, METRICS
 from sentinel.errors import AppError, Invalid, NotFound
-from sentinel.providers.registry import available_targets, describe_providers
+from sentinel.providers.registry import available_targets, describe_providers, stays_here
 from sentinel.security import (
     authenticate,
     can,
@@ -34,6 +35,7 @@ from sentinel.security import (
 )
 from sentinel.services import (
     audit,
+    brain,
     documents,
     password_reset,
     playground,
@@ -941,6 +943,116 @@ def knowledge_evaluate(
     db.commit()
     runs.submit(run.id)
     return redirect(f"/runs/{run.id}")
+
+
+# --- Company brain ------------------------------------------------------------------------
+
+
+def _brain_page(
+    request: Request, user: User, db: DbDep, project: str, error: str = "", **extra: Any
+) -> Response:
+    visible = [p for p in projects.visible(db, user) if not p.is_sample]
+    chosen = next((p for p in visible if p.id == project), visible[0] if visible else None)
+    found = brain.facts(db, user, chosen.id) if chosen else []
+    listed = brain.entities(found)
+    wanted = cx.key(extra.pop("entity", ""))
+    focus = next((e for e in listed if e.key == wanted), None)
+    focus = focus or (listed[0] if listed else None)
+    links = cx.connected(found, {focus.key}) if focus else []
+    return render(
+        request,
+        "brain.html",
+        status_code=422 if error else 200,
+        page="brain",
+        projects=visible,
+        project=chosen,
+        documents=documents.listing(db, user, chosen.id) if chosen else [],
+        entities=listed,
+        focus=focus,
+        links=links,
+        old=cx.outdated(found),
+        fact_count=len(found),
+        error=error,
+        targets=[(p, label, m, stays_here(p)) for p, label, m in available_targets()],
+        models_ready=all(lm.installed_status().values()),
+        example=brain.EXAMPLE,
+        example_exists=any(p.name == brain.EXAMPLE for p in visible),
+        address=f"{str(request.base_url).rstrip('/')}/mcp",
+        **({"question": "", "target": "", "answer": None} | extra),
+    )
+
+
+@router.get("/brain")
+def brain_page(
+    request: Request, user: UserDep, db: DbDep, project: str = "", entity: str = ""
+) -> Response:
+    return _brain_page(request, user, db, project, entity=entity)
+
+
+@router.post("/brain/example")
+def brain_example(request: Request, user: FormUser, db: DbDep) -> Response:
+    try:
+        project = brain.add_example(db, user)
+    except (Invalid, lm.ModelUnavailable) as exc:
+        db.rollback()
+        return _brain_page(request, user, db, "", str(exc))
+    return redirect(f"/brain?project={project.id}", "Added the example company.")
+
+
+@router.post("/brain/map")
+def brain_map(
+    request: Request,
+    user: FormUser,
+    db: DbDep,
+    project_id: Text = "",
+    document_id: Text = "",
+    target: Text = "",
+) -> Response:
+    try:
+        db.commit()
+        done = brain.map_document(user, document_id, target)
+    except AppError as exc:
+        return _brain_page(request, user, db, project_id, str(exc), target=target)
+    message = f"Found {done.kept} connections in “{done.filename}”."
+    if done.dropped:
+        message += f" Left out {done.dropped} that the text did not back up."
+    return redirect(f"/brain?project={done.project_id}", message)
+
+
+@router.post("/brain/ask")
+def brain_ask(
+    request: Request,
+    user: FormUser,
+    db: DbDep,
+    project_id: Text = "",
+    question: Text = "",
+    target: Text = "",
+) -> Response:
+    values = {"question": question, "target": target}
+    try:
+        db.commit()
+        answer = brain.ask(user, project_id, question, target)
+    except (AppError, lm.ModelUnavailable) as exc:
+        return _brain_page(request, user, db, project_id, str(exc), **values)
+    return _brain_page(request, user, db, project_id, answer=answer, **values)
+
+
+@router.post("/brain/test")
+def brain_test(
+    request: Request, user: FormUser, db: DbDep, project_id: Text = "", target: Text = ""
+) -> Response:
+    try:
+        db.commit()
+        run_id = brain.test_connections(user, project_id, target)
+    except (AppError, lm.ModelUnavailable) as exc:
+        return _brain_page(request, user, db, project_id, str(exc), target=target)
+    return redirect(f"/runs/{run_id}")
+
+
+@router.post("/brain/connections/{fact_id}/delete")
+def brain_remove(fact_id: str, user: FormUser, db: DbDep) -> Response:
+    fact = brain.remove_fact(db, user, fact_id)
+    return redirect(f"/brain?project={fact.project_id}", "Removed the connection.")
 
 
 # --- Playground ---------------------------------------------------------------------------

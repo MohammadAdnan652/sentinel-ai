@@ -12,7 +12,7 @@
 <body>
 {% block body %}
 {% set sections = [
-  ("Overview", [("dashboard", "/", "Dashboard")]),
+  ("Overview", [("dashboard", "/", "Dashboard"), ("brain", "/brain", "Company Brain")]),
   ("Evaluation", [("lab", "/evaluate", "Evaluation Lab"), ("book", "/knowledge", "Knowledge Base"), ("chat", "/playground", "Playground"), ("compare", "/compare", "Model Comparison"), ("cases", "/test-cases", "Test Cases")]),
   ("Quality assurance", [("risk", "/risk", "Risk Analysis"), ("review", "/review", "Human Review"), ("report", "/runs", "Runs & Reports")] + ([("audit", "/audit", "Audit Log")] if user and can(user, Role.ADMIN) else [])),
   ("Configuration", [("method", "/methodology", "Methodology"), ("settings", "/settings", "Settings")]),

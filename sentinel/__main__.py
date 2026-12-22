@@ -94,6 +94,28 @@ def _benchmark() -> None:
     print(f"\nSaved to {RESULTS}")
 
 
+def _check_provider() -> None:
+    """One small real call to each configured model. "Configured" alone proves nothing."""
+    from sentinel.providers.base import ProviderError, Turn
+    from sentinel.providers.registry import available_targets, get_provider
+
+    if not (targets := available_targets()):
+        raise SystemExit("No model is configured. Add a provider to .env first.")
+    failed = False
+    for provider, _, model in targets:
+        try:
+            reply = get_provider(provider).complete(
+                model=model, turns=[Turn("user", "Reply with the single word: ready")]
+            )
+        except ProviderError as exc:
+            failed = True
+            print(f"FAILED  {provider}/{model}: {exc}")
+        else:
+            print(f"OK      {provider}/{model}: “{reply.text[:60]}” in {reply.latency_ms} ms")
+    if failed:
+        raise SystemExit(1)
+
+
 def _serve(host: str, port: int) -> None:
     import uvicorn
 
@@ -122,6 +144,7 @@ def main() -> None:
     demo = commands.add_parser("seed-demo", help="add the synthetic customer-support project")
     demo.add_argument("--no-reviews", action="store_true", help="leave out the scripted reviews")
     commands.add_parser("benchmark", help="measure the local evaluator on labelled examples")
+    commands.add_parser("check-provider", help="make one real call to each configured model")
     args = parser.parse_args()
     configure_logging(get_settings())
     try:
@@ -137,6 +160,8 @@ def main() -> None:
             _reset_password(args.email)
         elif args.command == "seed-demo":
             _seed_demo(not args.no_reviews)
+        elif args.command == "check-provider":
+            _check_provider()
         elif args.command == "benchmark":
             _benchmark()
     except AppError as exc:
