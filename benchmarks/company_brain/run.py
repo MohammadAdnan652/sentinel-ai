@@ -290,7 +290,11 @@ Reply with one JSON object and nothing else: {"right": {"1": true, "2": false}}"
 
 
 def results() -> dict[str, Json]:
-    return {p.stem: load(p) for p in sorted(RESULTS.glob("*.json")) if p.stem not in ("grades", "false_statements")}
+    return {
+        p.stem: load(p)
+        for p in sorted(RESULTS.glob("*.json"))
+        if p.stem not in ("grades", "false_statements")
+    }
 
 
 def grading() -> dict[str, tuple[str, str, list[str]]]:
