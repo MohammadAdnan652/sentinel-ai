@@ -1,0 +1,1384 @@
+{
+ "answer/search/si01": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Nordhaven Cooling supplies the compressors for the Frostline project.",
+    "cited": [
+     1
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/si01": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "The company that supplies the compressors for the Frostline project is Nordhaven Cooling.",
+    "cited": [
+     1
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/si01": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "The company that supplies the compressors for the Frostline project is Nordhaven Cooling.",
+    "cited": [
+     31
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/si02": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The company runs 26 lorries.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/si02": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The company runs 26 lorries.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/si02": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The company runs 26 lorries.",
+    "cited": [
+     11
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/si03": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The largest customer, Alderman Foods, requested the food safety audit.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": "It also rests on source 3, which the answer left out."
+   }
+  ]
+ },
+ "answer/more search/si03": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The audit was requested by our largest customer, Alderman Foods.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/si03": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The food safety audit was requested by Alderman Foods and.",
+    "cited": [
+     2,
+     5
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/si04": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The map service costs 210 pounds a month.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/si04": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The map service costs 210 pounds a month.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/si04": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The depot map service costs 210 pounds a month.",
+    "cited": [
+     9
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/li01": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Ingrid Solano runs the Frostline project from day to day.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Marek Dvorak moves to Logistics, where he answers to Amara Nwosu, and Ingrid joins Yusuf Karim's team as site manager for Hexley.",
+    "cited": [
+     3
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Since the Frostline project is managed by Yusuf Karim who put forward the project, and Amara Nwosu is the manager of Marek Dvorak (the new Logistics manager), the question seems to imply a chain or a specific relationship.",
+    "cited": [
+     2
+    ],
+    "verdict": "supported",
+    "note": "It also rests on source 3, which the answer left out."
+   },
+   {
+    "text": "Re-reading: Ingrid runs the project from day to day.",
+    "cited": [],
+    "verdict": "uncited",
+    "note": "It names no source."
+   },
+   {
+    "text": "Yusuf Karim ran the Frostline project in the minutes.",
+    "cited": [
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Ingrid Solano joins Yusuf Karim's team as site manager for Hexley.",
+    "cited": [
+     3
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   },
+   {
+    "text": "The question asks for the manager of the person who runs the project (Ingrid).",
+    "cited": [],
+    "verdict": "uncited",
+    "note": "It names no source."
+   },
+   {
+    "text": "Ingrid reports to Yusuf Karim according to (\"joins Yusuf's team\").",
+    "cited": [
+     3
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Therefore, Yusuf Karim is the manager.",
+    "cited": [],
+    "verdict": "uncited",
+    "note": "It names no source."
+   }
+  ]
+ },
+ "answer/more search/li01": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Ingrid Solano runs the Frostline project from day to day, and she reports to Yusuf Karim, her manager.",
+    "cited": [
+     1,
+     3
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/li01": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "The person who runs the Frostline project from day to day is Ingrid Solano.",
+    "cited": [
+     3
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Her manager is Yusuf Karim, as she joins his team, and he is her direct supervisor in Engineering.",
+    "cited": [
+     18,
+     7
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/li02": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The person who looks after Larkfield Orchards is Marek Dvorak.",
+    "cited": [
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "He reports to Tobias Wren, the managing director.",
+    "cited": [
+     1,
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/li02": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Marek Dvorak, who looks after Larkfield Orchards, reports to Amara Nwosu in Logistics.",
+    "cited": [
+     2,
+     5
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/li02": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Marek Dvorak, who looks after Larkfield Orchards, is not explicitly stated in the sources as reporting to a specific individual.",
+    "cited": [
+     13
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   },
+   {
+    "text": "However, the managing director, Tobias Wren, manages logistics (handled by Amara Nwosu since 2023) and receives reports from Owen Marsh (head of Sales), who oversees Alderman Foods.",
+    "cited": [
+     8,
+     12,
+     15
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/li03": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Gridwell Power must finish upgrading the Hexley substation before the new cold store can open.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Our contact there is not specified in the provided sources.",
+    "cited": [],
+    "verdict": "uncited",
+    "note": "It names no source."
+   }
+  ]
+ },
+ "answer/more search/li03": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The Hexley substation upgrade by Gridwell Power must be completed before the new cold store can open.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "The contact person at Gridwell Power for this project is Saoirse Flynn.",
+    "cited": [
+     9
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/li03": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Gridwell Power must finish upgrading the Hexley substation before the new cold store can open.",
+    "cited": [
+     31
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/li04": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "The person who sent the permit application for the substation work works for Frostline.",
+    "cited": [
+     1,
+     2
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   },
+   {
+    "text": "Marek Dvorak applied for the permit on behalf of Frostline to have Gridwell Power upgrade the Hexley substation.",
+    "cited": [
+     1
+    ],
+    "verdict": "unsupported",
+    "note": "The source does not mention Frostline."
+   }
+  ]
+ },
+ "answer/more search/li04": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Marek Dvorak sent the permit application, and he now works in Logistics reporting to Amara Nwosu.",
+    "cited": [
+     6,
+     7
+    ],
+    "verdict": "supported",
+    "note": "It also rests on source 1, which the answer left out."
+   }
+  ]
+ },
+ "answer/connections/li04": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Marek Dvorak, who sent the permit application for the Hexley substation upgrade, answers to Tobias Wren.",
+    "cited": [
+     27
+    ],
+    "verdict": "unsupported",
+    "note": "The source does not mention Tobias, Wren."
+   },
+   {
+    "text": "The source states that Marek Dvorak sent the application.",
+    "cited": [
+     27
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "This source also mentions Gridwell Power as the entity providing information about the substation and its contact, Saoirse Flynn.",
+    "cited": [
+     27
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "However, it does not explicitly state Marek Dvorak's line manager in this specific sentence.",
+    "cited": [],
+    "verdict": "uncited",
+    "note": "It names no source."
+   },
+   {
+    "text": "Looking at other sources, we see that Yusuf Karim answers to Tobias Wren, and Owen Marsh reports to Tobias Wren, and Amara Nwosu answers to Tobias Wren.",
+    "cited": [
+     18,
+     20,
+     21
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   },
+   {
+    "text": "There is no direct source connecting Marek Dvorak to a supervisor or reporting line.",
+    "cited": [],
+    "verdict": "uncited",
+    "note": "It names no source."
+   },
+   {
+    "text": "The only information linking people in the structure connects Yusuf Karim, Owen Marsh, Priyanka Das, Ingrid Solano, Dorothy Pell, and Amara Nwosu all eventually under Tobias Wren [15-21].",
+    "cited": [],
+    "verdict": "uncited",
+    "note": "It names no source."
+   },
+   {
+    "text": "The source identifies him as the one who sent the application but does not mention his employer's internal structure beyond his name and action.",
+    "cited": [
+     27
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   },
+   {
+    "text": "Wait, let me re-examine if \"Marek Dvorak\" is connected to any other source that might imply his role or company.",
+    "cited": [],
+    "verdict": "uncited",
+    "note": "It names no source."
+   },
+   {
+    "text": "Source mentions: \"The work needs a permit from Hexley Borough Council, and the application was sent by Marek Dvorak.\"",
+    "cited": [
+     27
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "No other source mentions Marek Dvorak.",
+    "cited": [],
+    "verdict": "uncited",
+    "note": "It names no source."
+   },
+   {
+    "text": "The sources list internal staff relationships (Yusuf Karim, Priyanka Das, Ingrid Solano, Dorothy Pell, Tobias Wren, Amara Nwosu, Owen Marsh).",
+    "cited": [],
+    "verdict": "uncited",
+    "note": "It names no source."
+   },
+   {
+    "text": "It does not state which company Marek Dvorak works for or who he reports to.",
+    "cited": [],
+    "verdict": "uncited",
+    "note": "It names no source."
+   },
+   {
+    "text": "He is described as the sender of the application, but his organizational placement is not detailed in the provided text.",
+    "cited": [],
+    "verdict": "uncited",
+    "note": "It names no source."
+   },
+   {
+    "text": "Therefore, based strictly on the provided sources, the answer cannot be determined.",
+    "cited": [],
+    "verdict": "uncited",
+    "note": "It names no source."
+   }
+  ]
+ },
+ "answer/search/li05": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Priyanka Das, who keeps the depot map service running, reports to Ingrid Solano.",
+    "cited": [
+     1,
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/li05": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Priyanka Das keeps the depot map service running, and she reports to Ingrid Solano.",
+    "cited": [
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/li05": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The person who keeps the depot map service running reports to Ingrid Solano.",
+    "cited": [
+     6,
+     7
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/li06": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "The Waybill app needs the depot map service, which is hosted by Skyharbour.",
+    "cited": [
+     2
+    ],
+    "verdict": "unsupported",
+    "note": "The source does not mention Waybill."
+   }
+  ]
+ },
+ "answer/more search/li06": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "The Depot map service, which the Waybill app needs, is hosted by Skyharbour.",
+    "cited": [
+     1,
+     2
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/li06": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "The Waybill app needs the depot map service, which is hosted by Skyharbour.",
+    "cited": [
+     21
+    ],
+    "verdict": "unsupported",
+    "note": "The source does not mention Waybill."
+   }
+  ]
+ },
+ "answer/search/li07": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The person who made the agreement with Skyharbour is Chidi Obi, and he continues to work for Lotte Visser.",
+    "cited": [
+     1,
+     3
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/li07": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Chidi Obi made the agreement with Skyharbour.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "He works for Lotte Visser in payroll.",
+    "cited": [
+     3
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/li07": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The person who made the agreement with Skyharbour is Chidi Obi.",
+    "cited": [
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "He works for Lotte Visser, who is the finance director and answers to Tobias Wren.",
+    "cited": [
+     10
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/li08": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/more search/li08": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "The largest customer is Alderman Foods, whose account manager is Colm Reilly in Sales.",
+    "cited": [
+     2
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   },
+   {
+    "text": "Colm reports to Owen Marsh, the head of Sales.",
+    "cited": [
+     2
+    ],
+    "verdict": "contradicted",
+    "note": ""
+   },
+   {
+    "text": "Owen Marsh answers to Tobias Wren.",
+    "cited": [
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Therefore, the manager of the account manager for our largest customer is Owen Marsh.",
+    "cited": [],
+    "verdict": "uncited",
+    "note": "It names no source."
+   }
+  ]
+ },
+ "answer/connections/li08": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Owen Marsh is the manager of Beatriz Leal, who is the account manager for Alderman Foods, the company's largest customer,,.",
+    "cited": [
+     1,
+     5,
+     31
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   },
+   {
+    "text": "Beatriz Leal reports to Owen Marsh.",
+    "cited": [
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/li09": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Priyanka Das works for Amara Nwosu.",
+    "cited": [
+     2,
+     3
+    ],
+    "verdict": "unsupported",
+    "note": "The source does not mention Das."
+   }
+  ]
+ },
+ "answer/more search/li09": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Priyanka Das works in Engineering and reports to Ingrid Solano.",
+    "cited": [
+     5
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Ingrid Solano is the site manager for Hexley and runs the Frostline project, but her direct line manager is not explicitly named in the sources.",
+    "cited": [
+     6
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   },
+   {
+    "text": "The sources state that Yusuf Karim takes over Engineering from Dorothy Pell and will answer to Tobias Wren, but they do not specify who manages Ingrid Solano directly above her.",
+    "cited": [],
+    "verdict": "uncited",
+    "note": "It names no source."
+   },
+   {
+    "text": "Therefore, going two levels up from Priyanka Das leads to a manager whose identity is not provided in the available documents.",
+    "cited": [
+     5
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/li09": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Priyanka Das reports to Ingrid Solano.",
+    "cited": [
+     3
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Ingrid Solano runs the Frostline project.",
+    "cited": [
+     5
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Therefore, going up two levels leads to Yusuf Karim, who put forward the Frostline project and answers to Tobias Wren.",
+    "cited": [
+     10,
+     14
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/li10": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Marek Dvorak moves from Sales to Logistics, where Amara Nwosu will be his manager.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Amara Nwosu answers to Tobias Wren.",
+    "cited": [
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Therefore, going up two levels from Marek Dvorak leads to Tobias Wren.",
+    "cited": [
+     2
+    ],
+    "verdict": "unsupported",
+    "note": "The source does not mention Marek, Dvorak."
+   }
+  ]
+ },
+ "answer/more search/li10": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Marek Dvorak answers to Amara Nwosu, who answers to Tobias Wren.",
+    "cited": [
+     2,
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Therefore, the person two levels above Marek Dvorak is Tobias Wren.",
+    "cited": [
+     1,
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/li10": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Marek Dvorak moves from Sales to Logistics where Amara Nwosu will be his manager, and Amara Nwosu answers to Tobias Wren.",
+    "cited": [
+     30,
+     4
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Tobias Wren is two levels above Marek Dvorak.",
+    "cited": [
+     30,
+     1,
+     4
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/li11": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Yusuf Karim, who made the decision regarding the installation of battery sensors, answers to Tobias Wren.",
+    "cited": [
+     1,
+     4
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/li11": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The person who took the decision on battery sensors, Yusuf Karim, answers to Tobias Wren.",
+    "cited": [
+     4,
+     5
+    ],
+    "verdict": "supported",
+    "note": "It also rests on source 1, which the answer left out."
+   }
+  ]
+ },
+ "answer/connections/li11": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The person who took the decision on the installation of battery sensors is Yusuf Karim, and he answers to Tobias Wren.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": "It also rests on source 5, which the answer left out."
+   }
+  ]
+ },
+ "answer/search/li12": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The person who must fix the audit problem is Ingrid Solano, and she also runs the Frostline building project, which is planned to open on 30 November 2026.",
+    "cited": [
+     2,
+     4
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/li12": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "The person who must fix the serious audit problem is Ingrid Solano, and she is the one running the Frostline building project, which is planned to open on 30 November 2026.",
+    "cited": [
+     2,
+     4
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/li12": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "The person who must fix the missing temperature records is Ingrid Solano, and she also runs the Frostline project.",
+    "cited": [
+     6,
+     12
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   },
+   {
+    "text": "That project was planned to open on 30 November 2026.",
+    "cited": [
+     34
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/re01": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Growers normally pay a 6 pound deposit for each pallet, though this applies to PP-2 which has been replaced; the current policy, PP-3 effective from 1 February 2026, requires a 9 pound deposit.",
+    "cited": [
+     1,
+     2
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   },
+   {
+    "text": "Some growers with more than 500 pallets may agree their own terms with Logistics.",
+    "cited": [],
+    "verdict": "uncited",
+    "note": "It names no source."
+   }
+  ]
+ },
+ "answer/more search/re01": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Growers normally pay a deposit of 9 pounds per pallet, as the previous policy PP-2 (6 pounds) was replaced by PP-3 on 1 February 2026.",
+    "cited": [
+     2
+    ],
+    "verdict": "unsupported",
+    "note": "The source gives a different number than “6”."
+   }
+  ]
+ },
+ "answer/connections/re01": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "The normal deposit growers pay is 6 pounds per pallet or 9 pounds per pallet, depending on the specific policy in effect (PP-2 or PP-3).",
+    "cited": [
+     3,
+     5,
+     6
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   },
+   {
+    "text": "Additionally, growers with over 500 pallets can agree their own terms, and growers like those at Larkfield Orchards may have no deposit due to their own arrangements.",
+    "cited": [
+     2,
+     7
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/re02": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The pallet policy that applies today is PP-3, which took effect on 1 February 2026, and it was signed by Lotte Visser after autumn losses.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/re02": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Lotte Visser signed the current pallet policy, PP-3.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/re02": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Lotte Visser signed the pallet policy that applies today.",
+    "cited": [
+     27,
+     2
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/re03": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Under the current decision, sensors are supplied by Brightwell Controls for 52 pounds each.",
+    "cited": [
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "However, this was reversed in a later decision where Thermalis now supplies battery sensors costing 84 pounds each.",
+    "cited": [
+     1
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   },
+   {
+    "text": "The current active decision is Decision 26-08, which specifies Thermalis as the supplier at £84 per sensor.",
+    "cited": [
+     1
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/re03": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Under the current decision, the sensors are supplied by Thermalis at a cost of 84 pounds each.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "This replaces the previous arrangement with Brightwell Controls.",
+    "cited": [
+     2
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/re03": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Thermalis supplies the sensors under Decision 26-08, and each costs 84 pounds.",
+    "cited": [
+     7,
+     20
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/re04": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Decision 25-31 was taken on September 9, 2025, and there is no information indicating it has been replaced or is no longer in force.",
+    "cited": [
+     1
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/re04": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Decision 25-31 was reversed by a later decision and is no longer in force.",
+    "cited": [
+     5
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/re04": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Decision 25-31 is no longer in force because it was reversed by Decision 26-08.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/re05": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Yusuf Karim runs Engineering.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/re05": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Yusuf Karim runs Engineering.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/re05": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Yusuf Karim runs Engineering.",
+    "cited": [
+     9
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/re06": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Larkfield Orchards has 90 days to bring pallets back.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/re06": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Larkfield Orchards must bring its pallets back within 90 days.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "However, this term was replaced by the company's current PP-3 policy on 1 February 2026, which requires pallets to be returned within 45 days, or growers with more than 500 pallets may agree their own terms.",
+    "cited": [
+     3
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/re06": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Larkfield Orchards has 90 days to bring pallets back.",
+    "cited": [
+     4,
+     5
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "This is based on their own agreed terms as a specific grower with over 500 pallets per season, which differ from the general policy of 45 days for most growers.",
+    "cited": [
+     12,
+     14
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/no01": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Amara Nwosu voted against the Frostline project.",
+    "cited": [
+     2
+    ],
+    "verdict": "contradicted",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/no01": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "The source mentions that Ingrid Solano runs the Frostline project, while source states that the board approved it with one vote against.",
+    "cited": [
+     1,
+     2
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/no01": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "No one's name is explicitly listed as having voted against the Frostline project; only that it received one vote against the total number present at the meeting.",
+    "cited": [
+     19
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/no02": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/more search/no02": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/connections/no02": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/search/no03": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/more search/no03": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/connections/no03": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/search/no04": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/more search/no04": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/connections/no04": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/search/no05": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/more search/no05": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "They mention that chargers are located at Hexley and Stainby depots, and that Ingrid Solano joins Yusuf Karim's team as site manager for the Hexley depot, but no leader is named for Stainby.",
+    "cited": [
+     2,
+     1
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/no05": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "They mention that Ingrid Solano is the site manager for the Hexley depot and that chargers are located at both the Hexley and Stainby depots, but there is no information identifying the leader of the Stainby depot.",
+    "cited": [
+     3,
+     2
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/no06": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/more search/no06": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/connections/no06": {
+  "status": "not_found",
+  "checked": []
+ }
+}
