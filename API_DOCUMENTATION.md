@@ -24,8 +24,43 @@ A token has the same role and project access as its owner.
 | `GET /runs?project_id=&synthetic=false&page=1` | List runs, newest first |
 | `GET /runs/{id}` | One run with all results, scores, evidence and flags |
 | `GET /search?project_id=&question=&top_k=4` | Passages retrieved for a question |
+| `GET /connections?project_id=&about=&hops=1` | Connections read from a project's documents, each with its quote. `about` starts from one name |
+| `POST /ask` | Ask a project a question. Returns the answer, its sources and a check of every sentence |
 
 `GET /healthz` and `GET /readyz` need no token. `readyz` returns `503` until the database answers and the local models are installed.
+
+## Ask the Company Brain
+
+```python
+answer = api.post(
+    "/ask",
+    json={
+        "project_id": project,
+        "question": "Who does the approver of Decision D-12 report to?",
+        "model": "compatible/gemma4:e4b",
+    },
+    timeout=120,
+).json()
+print(answer["status"], answer["text"])
+```
+
+`status` is `supported` when every sentence is backed by the sources it names, `not_found` when the documents do not say, and `check` for everything else. This call sends the question and the sources to the model you name.
+
+## Connect an AI agent (MCP)
+
+Claude Code, Cursor and other MCP clients can use the same knowledge at `/mcp`, with the same tokens:
+
+```
+claude mcp add --transport http sentinel http://127.0.0.1:8000/mcp --header "Authorization: Bearer <token>"
+```
+
+| Tool | What it returns |
+|---|---|
+| `list_projects` | Projects the token's owner can use |
+| `search_documents` | Passages closest to a question |
+| `get_connections` | Who decided, owns or depends on what, with quotes |
+| `ask_company` | A cited answer with every sentence checked |
+| `check_statement` | Whether the documents support a statement |
 
 ## Evaluate responses
 

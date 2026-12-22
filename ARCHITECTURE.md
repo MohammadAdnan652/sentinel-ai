@@ -32,6 +32,15 @@ Dependencies point one way: web → services → engine, providers, ingest and d
 
 If the server stops during a run, the next start marks that run as failed instead of leaving it "running" forever.
 
+## How the Company Brain works
+
+1. A model reads a document and lists the connections it states, such as "Decision D-12, approved by, Priya Raman", each with a quote.
+2. Code, not the model, decides what is kept. The passage must hold the quote word for word and name both ends. Everything else is dropped.
+3. A question starts from the names in it and follows up to three connections. The answer model gets up to 30 connections and the four closest passages, all numbered. Anything a newer decision replaced is marked as outdated.
+4. Every sentence of the answer is checked against the sources it names, by the local models. A sentence with no source, a source that does not exist or only an outdated source is never "supported".
+
+The connections are rows in SQLite, not a graph database. That is enough for one team, and a step is one pass over the list. The [benchmark](benchmarks/company_brain/RESULTS.md) compares this with ordinary search.
+
 ## Data model
 
 | Tables | Purpose |
@@ -39,6 +48,7 @@ If the server stops during a run, the next start marks that run as failed instea
 | `users`, `sessions`, `api_tokens`, `password_resets` | Accounts. Only hashes of passwords and tokens are stored |
 | `projects`, `project_members` | The boundary for access to data |
 | `documents`, `chunks` | Extracted text, passages and their embeddings |
+| `facts` | Connections between names, each with its quote, passage and document |
 | `test_cases` | Saved questions, references, rules and expected tools |
 | `runs`, `results`, `metric_scores`, `risk_flags` | Evaluations, with method and evidence for every score |
 | `reviews`, `audit_events` | Human decisions and activity. Database triggers refuse updates and deletions |
