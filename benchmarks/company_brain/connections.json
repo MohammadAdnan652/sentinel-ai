@@ -1,0 +1,177 @@
+[
+ {
+  "subject": "Rafael Ortega",
+  "relation": "reports to",
+  "object": "Ines Calder"
+ },
+ {
+  "subject": "Mei Lindqvist",
+  "relation": "reports to",
+  "object": "Ines Calder"
+ },
+ {
+  "subject": "Jonas Achterberg",
+  "relation": "leads",
+  "object": "Data team"
+ },
+ {
+  "subject": "Jonas Achterberg",
+  "relation": "reports to",
+  "object": "Rafael Ortega"
+ },
+ {
+  "subject": "Wanjiru Kamau",
+  "relation": "leads",
+  "object": "Security team"
+ },
+ {
+  "subject": "Wanjiru Kamau",
+  "relation": "reports to",
+  "object": "Rafael Ortega"
+ },
+ {
+  "subject": "Farah Siddiqui",
+  "relation": "leads",
+  "object": "Payments team"
+ },
+ {
+  "subject": "Farah Siddiqui",
+  "relation": "reports to",
+  "object": "Mei Lindqvist"
+ },
+ {
+  "subject": "Luke Penhallow",
+  "relation": "leads",
+  "object": "Support team"
+ },
+ {
+  "subject": "Luke Penhallow",
+  "relation": "reports to",
+  "object": "Mei Lindqvist"
+ },
+ {
+  "subject": "Petra Novak",
+  "relation": "reports to",
+  "object": "Ines Calder"
+ },
+ {
+  "subject": "Dev Malhotra",
+  "relation": "reports to",
+  "object": "Jonas Achterberg"
+ },
+ {
+  "subject": "Oona Fitzgerald",
+  "relation": "reports to",
+  "object": "Farah Siddiqui"
+ },
+ {
+  "subject": "Decision P-14",
+  "relation": "selects",
+  "object": "Corvid Pay"
+ },
+ {
+  "subject": "Decision P-14",
+  "relation": "approved by",
+  "object": "Rafael Ortega"
+ },
+ {
+  "subject": "Decision P-21",
+  "relation": "replaces",
+  "object": "Decision P-14"
+ },
+ {
+  "subject": "Decision P-21",
+  "relation": "approved by",
+  "object": "Mei Lindqvist"
+ },
+ {
+  "subject": "Harbour app",
+  "relation": "owned by",
+  "object": "Dev Malhotra"
+ },
+ {
+  "subject": "Harbour app",
+  "relation": "depends on",
+  "object": "Tide API"
+ },
+ {
+  "subject": "Tide API",
+  "relation": "maintained by",
+  "object": "Data team"
+ },
+ {
+  "subject": "Tide API",
+  "relation": "runs on",
+  "object": "Kestrel Hosting"
+ },
+ {
+  "subject": "Kestrel Hosting",
+  "relation": "contract managed by",
+  "object": "Wanjiru Kamau"
+ },
+ {
+  "subject": "Kestrel Hosting",
+  "relation": "renewal approved by",
+  "object": "Petra Novak"
+ },
+ {
+  "subject": "Refund policy R-3",
+  "relation": "written by",
+  "object": "Luke Penhallow"
+ },
+ {
+  "subject": "Refund policy R-5",
+  "relation": "replaces",
+  "object": "Refund policy R-3"
+ },
+ {
+  "subject": "Refund policy R-5",
+  "relation": "approved by",
+  "object": "Ines Calder"
+ },
+ {
+  "subject": "Lookout project",
+  "relation": "owned by",
+  "object": "Wanjiru Kamau"
+ },
+ {
+  "subject": "Skerry Lines",
+  "relation": "managed by",
+  "object": "Oona Fitzgerald"
+ },
+ {
+  "subject": "Decision L-2",
+  "relation": "pauses",
+  "object": "Compass scheme"
+ },
+ {
+  "subject": "Decision L-2",
+  "relation": "approved by",
+  "object": "Farah Siddiqui"
+ },
+ {
+  "subject": "Data rule D-4",
+  "relation": "approved by",
+  "object": "Jonas Achterberg"
+ },
+ {
+  "subject": "Data rule D-9",
+  "relation": "replaces",
+  "object": "Data rule D-4"
+ },
+ {
+  "subject": "Data rule D-9",
+  "relation": "approved by",
+  "object": "Petra Novak"
+ },
+ {
+  "subject": "Stellin",
+  "relation": "move run by",
+  "object": "Farah Siddiqui"
+ },
+ {
+  "subject": "Ashgrove Labs",
+  "relation": "test ordered by",
+  "object": "Wanjiru Kamau"
+ }
+]

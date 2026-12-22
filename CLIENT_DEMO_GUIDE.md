@@ -38,7 +38,8 @@ After the fixes, 11 of 12 pass. **Express delivery cost still fails on purpose:*
 - The second run uses rewritten answers. It is not evidence that the tool improves a client's AI.
 - Four reviews in the sample were made by a script, and are labelled as such.
 - The offline safety checks do not reliably detect harmful medical advice. High-stakes outputs require independent human or qualified specialist review.
-- Live model calls have not been tested yet. Do not promise them in the demo.
+- Live calls work with open models through Ollama. OpenAI and Anthropic have not been tested, so do not promise them.
+- The Company Brain's example is a made-up company. Following connections has not been shown to beat ordinary search.
 
 ## If something goes wrong
 

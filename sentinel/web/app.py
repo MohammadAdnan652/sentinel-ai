@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from starlette.exceptions import HTTPException
 from starlette.middleware.trustedhost import TrustedHostMiddleware
+from starlette.routing import Route
 
 from sentinel import __version__
 from sentinel.config import get_settings
@@ -29,13 +30,14 @@ logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
-async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     upgrade_database()
     with session_scope() as db:
         if closed := runs.fail_interrupted(db):
             logger.warning("interrupted_runs_closed", extra={"count": closed})
     logger.info("started", extra={"version": __version__, "local_models": installed_status()})
-    yield
+    async with app.state.mcp.running():
+        yield
     runs.shutdown()
 
 
@@ -60,9 +62,12 @@ def create_app() -> FastAPI:
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 
     from sentinel.web import api, pages
+    from sentinel.web.mcp import AgentDoor
 
     app.include_router(api.router)
     app.include_router(pages.router)
+    app.state.mcp = AgentDoor()
+    app.router.routes.append(Route("/mcp", app.state.mcp, methods=["GET", "POST", "DELETE"]))
 
     @app.get("/healthz", include_in_schema=False)
     def health() -> dict[str, str]:

@@ -139,6 +139,9 @@
     }),
   );
 
+  // On a phone the map is wider than the screen. Start at the chosen name, in the middle.
+  $$(".brain-map").forEach((map) => (map.scrollLeft = (map.scrollWidth - map.clientWidth) / 2));
+
   $$("[data-auto]").forEach((field) => field.addEventListener("change", () => field.form.requestSubmit()));
 
   $$("[data-toggle-all]").forEach((box) =>

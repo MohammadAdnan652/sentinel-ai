@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import math
 from typing import Any
+from urllib.parse import urlencode
 
 from markupsafe import Markup, escape
 
@@ -208,3 +210,57 @@ def ring(value: float | None, label: str) -> Markup:
         f'transform="rotate(-90 50 50)"/><text x="50" y="50" text-anchor="middle" '
         f'dominant-baseline="central">{text}</text></svg>'
     )
+
+
+def brain_map(name: str, links: list[tuple[Any, int]], old: set[str], project: str) -> Markup:
+    """The connections around one thing: direct ones on an inner ring, the next step outside."""
+    from sentinel.engine.connections import key
+
+    width, height, cx, cy = 760, 470, 380, 235
+    centre = key(name)
+    inner: dict[str, str] = {}
+    outer: dict[str, tuple[str, str]] = {}  # key: (name, key of the inner node it hangs on)
+    edges: list[tuple[str, str, str, bool]] = []
+    for fact, hop in links:
+        a, b = (key(fact.subject), fact.subject), (key(fact.object), fact.object)
+        near, far = (a, b) if a[0] == centre or (hop > 1 and a[0] in inner) else (b, a)
+        if hop == 1 and len(inner) < 8:
+            inner.setdefault(*far)
+        elif hop == 2 and far[0] not in inner and near[0] in inner and len(outer) < 10:
+            outer.setdefault(far[0], (far[1], near[0]))
+        edges.append((a[0], b[0], fact.relation, hop == 1))
+    at = {centre: (float(cx), float(cy))}
+    angles = {}
+    for i, k in enumerate(inner):
+        angles[k] = 2 * math.pi * i / len(inner) - math.pi / 2
+        at[k] = (cx + 175 * math.cos(angles[k]), cy + 110 * math.sin(angles[k]))
+    # Outer nodes share the outer ring evenly, in the order of the inner nodes they hang on.
+    order = sorted(outer, key=lambda k: angles[outer[k][1]])
+    for i, k in enumerate(order):
+        angle = 2 * math.pi * i / len(order) + (angles[outer[order[0]][1]] if order else 0)
+        at[k] = (cx + 315 * math.cos(angle), cy + 205 * math.sin(angle))
+    out, drawn = [], set[tuple[str, str]]()
+    for start, end, relation, direct in edges:
+        if start not in at or end not in at or (start, end) in drawn:
+            continue
+        drawn.add((start, end))
+        (x1, y1), (x2, y2) = at[start], at[end]
+        out.append(
+            f'<g data-tip="{escape(relation)}"><line class="link{" near" if direct else ""}" '
+            f'x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}"/></g>'
+        )
+    names = {centre: name} | inner | {k: v[0] for k, v in outer.items()}
+    for k, (x, y) in at.items():
+        shown = _short(names[k], 20)
+        half = 5 + 3.9 * len(shown)
+        kind = "focus" if k == centre else "old" if k in old else ""
+        url = "/brain?" + urlencode({"project": project, "entity": names[k]})
+        tip = names[k] + (". Replaced by something newer" if k in old else "")
+        out.append(
+            f'<a class="node {kind}" href="{escape(url)}" data-tip="{escape(tip)}">'
+            f'<rect x="{x - half:.1f}" y="{y - 14:.1f}" width="{2 * half:.1f}" height="28" '
+            'rx="14"/>'
+            f'<text x="{x:.1f}" y="{y + 4.5:.1f}" text-anchor="middle">{escape(shown)}</text></a>'
+        )
+    chart = _svg(width, height, f"Connections around {name}", "".join(out))
+    return Markup(str(chart).replace('role="img"', 'role="group"', 1))  # nosec B704 - as above

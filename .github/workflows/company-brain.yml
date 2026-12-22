@@ -1,0 +1,64 @@
+name: company brain benchmark
+# Runs open-weight models on the runner itself. No API key, and no text leaves the machine.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: gemma4-e4b, model: "gemma4:e4b" }
+          - { name: qwen3.5-4b, model: "qwen3.5:4b" }
+    env:
+      OLLAMA_CONTEXT_LENGTH: "16384"
+      OLLAMA_KEEP_ALIVE: 2h
+      COMPAT_BASE_URL: http://127.0.0.1:11434/v1
+      COMPAT_MODELS: ${{ matrix.model }}
+      COMPAT_REASONING_EFFORT: none
+      SENTINEL_PROVIDER_TIMEOUT_S: "600"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: models-${{ hashFiles('sentinel/engine/local_models.py') }}
+      - run: python -m sentinel download-models
+      - run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          sleep 5
+          ollama pull "$COMPAT_MODELS"
+          ollama --version
+      - name: Check the live connection
+        run: python -m sentinel check-provider
+      - name: Run the benchmark
+        # A crashed model server may be tried again. Saved replies are kept.
+        run: |
+          for i in 1 2 3; do
+            python -m benchmarks.company_brain.run answer "${{ matrix.name }}" --target "compatible/$COMPAT_MODELS" && exit 0
+            sleep 10
+          done
+          exit 1
+      - run: tail -40 /tmp/ollama.log
+        if: failure()
+      - name: Save the results on their own branch
+        if: always() && hashFiles('benchmarks/company_brain/results/*.json') != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "bench/company-brain-${{ matrix.name }}"
+          git add benchmarks/company_brain/results
+          git commit -m "Company Brain results: ${{ matrix.name }}"
+          git push --force origin HEAD

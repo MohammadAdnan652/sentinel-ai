@@ -84,6 +84,7 @@ _LABELS = {
     "reevaluate": "Re-evaluate",
     "reevaluation": "Re-evaluation",
     "rag": "RAG",
+    "connections": "Connection test",
     "api": "API",
     "pattern": "Rule",
     "model": "Semantic model",

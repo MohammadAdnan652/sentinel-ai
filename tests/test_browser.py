@@ -11,7 +11,7 @@ import pytest
 
 from tests.conftest import PASSWORD, link_token
 
-PAGES = ("/", "/evaluate", "/knowledge", "/playground", "/compare", "/test-cases", "/risk", "/review",
+PAGES = ("/", "/evaluate", "/knowledge", "/brain", "/playground", "/compare", "/test-cases", "/risk", "/review",
          "/runs", "/audit", "/methodology", "/settings")  # fmt: skip
 pytestmark = pytest.mark.browser
 sync_api = pytest.importorskip("playwright.sync_api")
