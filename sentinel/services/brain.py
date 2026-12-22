@@ -310,19 +310,20 @@ def ask(user: User, project_id: str, question: str, target: str) -> Answer:
 
 
 def status_of(answer: str, checked: list[Checked]) -> str:
-    if is_abstention(answer):
+    if is_abstention(cx.without_citations(answer)):
         return "not_found"
     good = bool(checked) and all(c.verdict == "supported" for c in checked)
     return "supported" if good else "check"
 
 
 def check(answer: str, sources: list[Source]) -> list[Checked]:
-    """Compare each statement with the sources it names, and only with those.
+    """Compare each statement with the sources it names, then with the others it was given.
 
     A statement that names no source, or a source that does not exist, is never "supported".
     """
     ready = lm.is_installed("nli") and lm.is_installed("embedder")
     out = []
+    before = ""
     for s in cx.statements(answer, len(sources)):
         if s.unknown:
             missing = ", ".join(map(str, s.unknown))
@@ -332,21 +333,63 @@ def check(answer: str, sources: list[Source]) -> list[Checked]:
         elif not ready:
             out.append(Checked(s.text, s.cited, "not_checked", "Local models are not installed."))
         else:
-            named = [sources[n - 1] for n in s.cited]
-            # A replaced fact is still written in its old document, so the text check would pass.
-            note = "It rests only on an outdated source." if all(n.outdated for n in named) else ""
-            texts = list(dict.fromkeys(n.passage for n in named))
-            # Steps are often combined in one sentence, so the texts are also read together.
-            joined = " ".join(dict.fromkeys(n.quote or n.passage for n in named))
-            texts += [joined] if len(named) > 1 and joined not in texts else []
-            result = check_claims([s.text], texts)
-            verdict: str = result[0].verdict if result else "unsupported"
-            if note and verdict == "supported":
-                verdict = "unsupported"
-            out.append(
-                Checked(s.text, s.cited, verdict, note or (result[0].note if result else ""))
-            )
+            verdict, note = _backed(s.text, before, s.cited, sources)
+            out.append(Checked(s.text, s.cited, verdict, note))
+        before = s.text
     return out
+
+
+def _backed(
+    statement: str, before: str, cited: list[int], sources: list[Source]
+) -> tuple[str, str]:
+    """Whether the sources back a statement, as a whole or fact by fact, and a note.
+
+    The named sources come first. If they do not hold a fact, the other sources that the model
+    was given are tried, and the note says which one the answer left out.
+    """
+    named = [sources[n - 1] for n in cited]
+    texts = list(dict.fromkeys(n.passage for n in named))
+    # Steps are often combined in one sentence, so the texts are also read together.
+    joined = " ".join(dict.fromkeys(n.quote or n.passage for n in named))
+    together = texts + ([joined] if len(named) > 1 and joined not in texts else [])
+    missing = cx.unknown_names(statement, " ".join(texts))
+    whole = check_claims([statement], together)[:1]
+    if missing or not whole or whole[0].verdict != "supported":
+        left_out = _fact_by_fact(cx.single_facts(statement, before), cited, sources)
+        if left_out is None:
+            if missing:
+                return "unsupported", f"The source does not mention {', '.join(missing)}."
+            return (whole[0].verdict, whole[0].note) if whole else ("unsupported", "")
+        if left_out:
+            numbers = ", ".join(map(str, left_out))
+            return "supported", f"It also rests on source {numbers}, which the answer left out."
+    # A replaced fact is still written in its old document, so the text check would pass.
+    if all(n.outdated for n in named):
+        return "unsupported", "It rests only on an outdated source."
+    return "supported", ""
+
+
+def _fact_by_fact(facts: list[str], cited: list[int], sources: list[Source]) -> list[int] | None:
+    """Sources that were needed but not named, or None when a fact is in no source.
+
+    A source counts only if it holds every name in the fact.
+    """
+    left_out: list[int] = []
+    for fact in facts:
+        holds = [s for s in sources if not cx.unknown_names(fact, s.passage)]
+        texts = list(dict.fromkeys(s.passage for s in holds if s.number in cited))
+        if texts and check_claims([fact], texts)[0].verdict == "supported":
+            continue
+        for other in holds:
+            if other.number in cited or other.outdated or other.passage in texts:
+                continue
+            texts.append(other.passage)
+            if check_claims([fact], [other.passage])[0].verdict == "supported":
+                left_out.append(other.number)
+                break
+        else:
+            return None
+    return list(dict.fromkeys(left_out))
 
 
 # --- Testing a model ----------------------------------------------------------------------

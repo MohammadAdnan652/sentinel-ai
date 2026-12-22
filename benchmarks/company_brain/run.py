@@ -27,7 +27,8 @@ from pathlib import Path
 from typing import Any
 
 HERE = Path(__file__).parent
-WORK, RESULTS = HERE / "work", HERE / "results"
+SET = HERE  # the second set is in `round2`
+WORK, RESULTS = SET / "work", SET / "results"
 ARMS = ("search", "more search", "connections")
 MISSING = re.compile(
     r"\b(?:(?:do|does|did)(?: not|n't) (?:\w+ ){0,2}?"
@@ -54,16 +55,16 @@ def save(path: Path, value: Any) -> None:
 
 
 def questions() -> list[Json]:
-    return load(HERE / "questions.json")
+    return load(SET / "questions.json")
 
 
 def documents() -> list[Path]:
-    return sorted((HERE / "documents").glob("*.md"))
+    return sorted((SET / "documents").glob("*.md"))
 
 
 def digest() -> str:
     """One checksum over the documents, questions and hand-listed connections."""
-    files = [*documents(), HERE / "questions.json", HERE / "connections.json"]
+    files = [*documents(), SET / "questions.json", SET / "connections.json"]
     return hashlib.sha256(b"\0".join(f.read_bytes() for f in files)).hexdigest()
 
 
@@ -87,7 +88,7 @@ class Pending(Exception):
 
 
 def answer(name: str, target: str | None) -> None:
-    if (HERE / "tidewell.sha256").read_text().strip() != digest():
+    if (SET / "locked.sha256").read_text().strip() != digest():
         sys.exit("The locked files have changed.")
     os.environ["SENTINEL_DATA_DIR"] = tempfile.mkdtemp()
     os.environ["SENTINEL_RATE_LIMIT_GENERATE"] = "100000"
@@ -139,7 +140,7 @@ def answer(name: str, target: str | None) -> None:
         user = User(email="bench@example.invalid", name="Bench", role=Role.ADMIN, password_hash="-")  # noqa: S106
         db.add(user)
         db.flush()
-        project_id = projects.create(db, user, "Tidewell", "").id
+        project_id = projects.create(db, user, "Benchmark", "").id
         user_id = user.id
     with session_scope() as db:
         user = db.get_one(User, user_id)
@@ -205,6 +206,64 @@ def answer(name: str, target: str | None) -> None:
     print(f"{len(calls)} calls, {len(pending)} waiting for a reply")
 
 
+def recheck(label: str) -> None:
+    """Check the recorded answers again with the current checker. The answers do not change."""
+    from sentinel.services import brain
+
+    for name, state in results().items():
+        out = {}
+        for k, entry in state["calls"].items():
+            if k.startswith("answer/"):
+                checked = brain.check(entry["reply"], [brain.Source(**s) for s in entry["sources"]])
+                out[k] = {
+                    "status": brain.status_of(entry["reply"], checked),
+                    "checked": [asdict(c) for c in checked],
+                }
+        save(RESULTS / f"{name}.{label}.checks", out)
+        print(name, Counter(v["status"] for v in out.values()))
+
+
+def compare(label: str) -> None:
+    """The checker's figures before and after, against both scores."""
+    grades = load(RESULTS / "grades.json", {})
+    false = set(load(RESULTS / "false_statements.json", []))
+    wanted = {q["id"]: q for q in questions()}
+    rows = []
+    for name, state in results().items():
+        after = load(RESULTS / f"{name}.{label}.checks")
+        before = load(RESULTS / f"{name}.old.checks") or state["calls"]
+        for k, new in after.items():
+            entry = state["calls"][k]
+            q = wanted[k.rsplit("/", 1)[1]]
+            fine = {"supported"} if q["must"] else {"supported", "not_found"}
+            by_rule, by_claude = is_right(q, entry["reply"]), grades.get(f"{name}|{k}")
+            rows.append(
+                (
+                    by_rule,
+                    by_claude,
+                    before[k]["status"] in fine,
+                    new["status"] in fine,
+                    f"{name}|{k}" in false,
+                )
+            )
+            if by_claude is not None and (not by_claude and new["status"] == "supported"):
+                print("WRONG BUT SUPPORTED:", name, k, "|", entry["reply"][:300])
+            if by_claude and new["status"] not in fine:
+                bad = [c for c in new["checked"] if c["verdict"] != "supported"]
+                print("held:", name, k, [(c["verdict"], c["text"][:160], c["note"]) for c in bad])
+    for version, passed in (("old", 2), ("new", 3)):
+        through = [r for r in rows if r[4] and r[passed]]
+        print(f"{version}: false answers passed {share(len(through), len(false))}")
+    for score, which in (("fixed rule", 0), ("Claude", 1)):
+        for version, passed in (("before", 2), ("after", 3)):
+            wrong = [r[passed] for r in rows if r[which] is False]
+            right = [r[passed] for r in rows if r[which]]
+            print(
+                f"{score}, {version}: wrong answers stopped {share(wrong.count(False), len(wrong))}"
+                f"; right answers held back {share(right.count(False), len(right))}"
+            )
+
+
 # --- Second score -------------------------------------------------------------------------
 
 GRADE_ANSWERS = """You check answers about a made-up company. You are given a question, the \
@@ -231,7 +290,11 @@ Reply with one JSON object and nothing else: {"right": {"1": true, "2": false}}"
 
 
 def results() -> dict[str, Json]:
-    return {p.stem: load(p) for p in sorted(RESULTS.glob("*.json")) if p.stem != "grades"}
+    return {
+        p.stem: load(p)
+        for p in sorted(RESULTS.glob("*.json"))
+        if p.stem not in ("grades", "false_statements")
+    }
 
 
 def grading() -> dict[str, tuple[str, str, list[str]]]:
@@ -248,6 +311,8 @@ def grading() -> dict[str, tuple[str, str, list[str]]]:
         body = "\n".join(f'<answer n="{i}">\n{t}\n</answer>' for i, (_, t) in enumerate(entries, 1))
         prompt = f"<question>{q['question']}</question>\n<expected>{q['answer']}</expected>\n{body}"
         out[f"question/{q['id']}"] = (GRADE_ANSWERS, prompt, [k for k, _ in entries])
+    if not load(SET / "connections.json"):
+        return out  # round 2 tests the checker, not the reading of connections
     for name, state in found.items():
         by_document: dict[str, list[tuple[str, Json]]] = {}
         for i, fact in enumerate(state["facts"]):
@@ -291,7 +356,7 @@ def report() -> None:
     from sentinel.engine.connections import key
 
     grades: dict[str, bool] = load(RESULTS / "grades.json", {})
-    qs, gold = questions(), load(HERE / "connections.json")
+    qs, gold = questions(), load(SET / "connections.json")
     types = list(dict.fromkeys(q["type"] for q in qs))
     same = total = 0
     for name, state in results().items():
@@ -338,14 +403,23 @@ def report() -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("step", choices=["answer", "grade", "report", "lock"])
+    parser.add_argument("step", choices=["answer", "recheck", "compare", "grade", "report", "lock"])
     parser.add_argument("name", nargs="?")
     parser.add_argument("--target")
+    parser.add_argument("--round2", action="store_true", help="use the second made-up company")
     args = parser.parse_args()
+    if args.round2:
+        global SET, WORK, RESULTS
+        SET = HERE / "round2"
+        WORK, RESULTS = SET / "work", SET / "results"
     if args.step == "answer":
         answer(args.name, args.target)
+    elif args.step == "recheck":
+        recheck(args.name)
+    elif args.step == "compare":
+        compare(args.name)
     elif args.step == "lock":
-        (HERE / "tidewell.sha256").write_text(digest() + "\n")
+        (SET / "locked.sha256").write_text(digest() + "\n")
     else:
         {"grade": grade, "report": report}[args.step]()
 

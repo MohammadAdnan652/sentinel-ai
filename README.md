@@ -56,7 +56,15 @@ The evaluator scores both versions when you add it: 1 of 12 flawed answers pass 
 
 Open **Company Brain** and choose **Add the example company**. The map works without a model. To ask questions, set up a model: `.env.example` shows how to use a free one on your own computer.
 
-A model proposes the connections, and code keeps only those whose quote and names are really in the text. In a test of 38 questions about a second made-up company, two free 4B-class models answered 95 to 97% correctly by a fixed rule, and 87 to 97% by Claude's stricter reading. **Following connections gave no clear gain over ordinary search on that small set**, and the checker held back more than a third of the right answers. The set was written with AI help and is easy. Read the [results and limits](benchmarks/company_brain/RESULTS.md) before relying on it.
+A model proposes the connections, and code keeps only those whose quote and names are really in the text. It was tested with two free 4B-class models on two other made-up companies. Right answers, by Claude's reading:
+
+| Sources given to the model | Round 1, easy (76 answers) | Round 2, harder (56 answers) |
+|---|---|---|
+| 4 passages from ordinary search | 89% | 70% |
+| Connections and 4 passages | 93% | 84% |
+| 10 passages from ordinary search | 95% | 91% |
+
+**Connections helped in the harder test, but simply giving the model more passages helped more.** The checker still holds back about one right answer in four, and an answer marked "supported" can leave out what was asked. The tests were written with AI help and checked by no person. Read the results and limits of [round 1](benchmarks/company_brain/RESULTS.md) and [round 2](benchmarks/company_brain/round2/RESULTS.md) before relying on it.
 
 ## How scoring works
 
@@ -89,7 +97,7 @@ Copy `.env.example` to `.env`. Every setting is optional. To generate answers or
 .venv\Scripts\python -m sentinel benchmark
 ```
 
-The suite has 502 tests. 499 pass, and 3 are expected failures that record [one unsolved example](FAILED_EXAMPLE_INVESTIGATION.md). They cover scoring, uploads, the database, permissions, security, accounts and password resets, complete workflows, the high-stakes safeguard, the faults found in the [final audit](FINAL_QA_AUDIT.md) and four journeys in a real browser. Provider tests use a local stand-in server. Live calls were verified on 22 December 2026 with two open models through the OpenAI-compatible connection. **No live OpenAI or Anthropic call has been verified yet.** The run of 12 December 2026 after the scoring change covered 93% of the code. An earlier run is described in [FINAL_ENGINEERING_REPORT.md](FINAL_ENGINEERING_REPORT.md).
+The suite has 513 tests. 510 pass, and 3 are expected failures that record [one unsolved example](FAILED_EXAMPLE_INVESTIGATION.md). They cover scoring, uploads, the database, permissions, security, accounts and password resets, complete workflows, the high-stakes safeguard, the faults found in the [final audit](FINAL_QA_AUDIT.md) and four journeys in a real browser. Provider tests use a local stand-in server. Live calls were verified on 22 December 2026 with two open models through the OpenAI-compatible connection. **No live OpenAI or Anthropic call has been verified yet.** The run of 12 December 2026 after the scoring change covered 93% of the code. An earlier run is described in [FINAL_ENGINEERING_REPORT.md](FINAL_ENGINEERING_REPORT.md).
 
 ## Security
 
