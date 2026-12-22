@@ -302,8 +302,8 @@ def _unfold(clause: str) -> list[str]:
         main, about, rest = m[1], m[2], m[3]
         if rest:  # "X, who does this, does that"
             return [f"{main} {about}", f"{main} {rest}"]
-        if name := _ENDS_WITH_NAME.search(main):  # "... to X, who does this"
-            return [main, f"{name[1]} {about}"]
+        if last := _ENDS_WITH_NAME.search(main):  # "... to X, who does this"
+            return [main, f"{last[1]} {about}"]
     elif m := _ASIDE.match(clause):
         first, second, rest = m[1], m[2], m[3]
         name, role = (second, first) if _DESCRIBES.match(first) else (first, second)
@@ -318,7 +318,7 @@ def single_facts(statement: str, before: str = "") -> list[str]:
     `before` is the sentence in front of it, which may say who "he" or "she" is.
     """
     text = _OPENING.sub("", statement.strip().rstrip("."))
-    text = re.sub(r"\b([A-Z][a-z]+ \d{1,2}), (\d{4}),?", r"\1 \2", text)  # "April 1, 2026,"
+    text = re.sub(r"\b([A-Z][a-z]+ \d{1,2}), (\d{4})", r"\1 \2", text)  # "April 1, 2026,"
     found: list[str] = []
     for clause in _JOINED.split(_named(text, before)):
         full = _named(clause, " ".join(found))

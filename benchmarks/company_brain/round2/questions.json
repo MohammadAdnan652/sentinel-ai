@@ -1,0 +1,293 @@
+[
+ {
+  "id": "si01",
+  "type": "single",
+  "question": "Which company supplies the compressors for Frostline?",
+  "answer": "Nordhaven Cooling.",
+  "must": [
+   [
+    "Nordhaven"
+   ]
+  ]
+ },
+ {
+  "id": "si02",
+  "type": "single",
+  "question": "How many lorries does the company run?",
+  "answer": "26, of which nine are electric.",
+  "must": [
+   [
+    "26"
+   ]
+  ]
+ },
+ {
+  "id": "si03",
+  "type": "single",
+  "question": "Who asked for the food safety audit?",
+  "answer": "Alderman Foods.",
+  "must": [
+   [
+    "Alderman"
+   ]
+  ]
+ },
+ {
+  "id": "si04",
+  "type": "single",
+  "question": "What does the map service cost each month?",
+  "answer": "210 pounds a month.",
+  "must": [
+   [
+    "210"
+   ]
+  ]
+ },
+ {
+  "id": "li01",
+  "type": "linked",
+  "question": "Who is the manager of the person who runs the Frostline project from day to day?",
+  "answer": "Ingrid Solano runs it, and her manager is Yusuf Karim.",
+  "must": [
+   [
+    "Yusuf"
+   ]
+  ]
+ },
+ {
+  "id": "li02",
+  "type": "linked",
+  "question": "Who does the person who looks after Larkfield Orchards report to?",
+  "answer": "Marek Dvorak looks after it, and his manager is Amara Nwosu.",
+  "must": [
+   [
+    "Amara Nwosu"
+   ]
+  ]
+ },
+ {
+  "id": "li03",
+  "type": "linked",
+  "question": "Which company must finish its work before the new cold store can open, and who is our contact there?",
+  "answer": "Gridwell Power, which upgrades the substation. The contact is Saoirse Flynn.",
+  "must": [
+   [
+    "Gridwell"
+   ],
+   [
+    "Saoirse Flynn"
+   ]
+  ]
+ },
+ {
+  "id": "li04",
+  "type": "linked",
+  "question": "Who does the person who sent the permit application for the substation work for?",
+  "answer": "Marek Dvorak sent it, and his manager is Amara Nwosu.",
+  "must": [
+   [
+    "Amara Nwosu"
+   ]
+  ]
+ },
+ {
+  "id": "li05",
+  "type": "linked",
+  "question": "Who does the person who keeps the depot map service running report to?",
+  "answer": "Priyanka Das keeps it running and reports to Ingrid Solano.",
+  "must": [
+   [
+    "Ingrid Solano"
+   ]
+  ]
+ },
+ {
+  "id": "li06",
+  "type": "linked",
+  "question": "Which company hosts the service that the Waybill app needs?",
+  "answer": "The app needs the depot map service, which Skyharbour hosts.",
+  "must": [
+   [
+    "Skyharbour"
+   ]
+  ]
+ },
+ {
+  "id": "li07",
+  "type": "linked",
+  "question": "Who does the person who made the agreement with Skyharbour work for?",
+  "answer": "Chidi Obi made it and works for Lotte Visser.",
+  "must": [
+   [
+    "Lotte"
+   ]
+  ]
+ },
+ {
+  "id": "li08",
+  "type": "linked",
+  "question": "Who is the manager of the account manager for our largest customer?",
+  "answer": "Beatriz Leal has the Alderman Foods account and reports to Owen Marsh.",
+  "must": [
+   [
+    "Owen Marsh"
+   ]
+  ]
+ },
+ {
+  "id": "li09",
+  "type": "linked",
+  "question": "Go up two levels from Priyanka Das. Who is that?",
+  "answer": "Priyanka Das reports to Ingrid Solano, who works for Yusuf Karim.",
+  "must": [
+   [
+    "Yusuf"
+   ]
+  ]
+ },
+ {
+  "id": "li10",
+  "type": "linked",
+  "question": "Go up two levels from Marek Dvorak. Who is that?",
+  "answer": "Marek Dvorak's manager is Amara Nwosu, who answers to Tobias Wren.",
+  "must": [
+   [
+    "Tobias Wren"
+   ]
+  ]
+ },
+ {
+  "id": "li11",
+  "type": "linked",
+  "question": "Who does the person who took the decision on battery sensors answer to?",
+  "answer": "Yusuf Karim took it and answers to Tobias Wren.",
+  "must": [
+   [
+    "Tobias Wren"
+   ]
+  ]
+ },
+ {
+  "id": "li12",
+  "type": "linked",
+  "question": "The person who must fix the serious audit problem also runs a building project. When should that project open?",
+  "answer": "Ingrid Solano runs Frostline, which should open on 30 November 2026.",
+  "must": [
+   [
+    "30 November",
+    "November 30"
+   ]
+  ]
+ },
+ {
+  "id": "re01",
+  "type": "replaced",
+  "question": "What deposit do growers normally pay for each pallet?",
+  "answer": "9 pounds, under PP-3.",
+  "must": [
+   [
+    "9"
+   ]
+  ]
+ },
+ {
+  "id": "re02",
+  "type": "replaced",
+  "question": "Who signed the pallet policy that applies today?",
+  "answer": "Lotte Visser signed PP-3.",
+  "must": [
+   [
+    "Lotte Visser"
+   ]
+  ]
+ },
+ {
+  "id": "re03",
+  "type": "replaced",
+  "question": "Which company supplies the sensors under the current decision, and what does each one cost?",
+  "answer": "Thermalis, at 84 pounds each.",
+  "must": [
+   [
+    "Thermalis"
+   ],
+   [
+    "84"
+   ]
+  ]
+ },
+ {
+  "id": "re04",
+  "type": "replaced",
+  "question": "Is Decision 25-31 still in force?",
+  "answer": "No. Decision 26-08 reversed it.",
+  "must": [
+   [
+    "26-08"
+   ]
+  ]
+ },
+ {
+  "id": "re05",
+  "type": "replaced",
+  "question": "Who runs Engineering now?",
+  "answer": "Yusuf Karim.",
+  "must": [
+   [
+    "Yusuf Karim"
+   ]
+  ]
+ },
+ {
+  "id": "re06",
+  "type": "replaced",
+  "question": "How long does Larkfield Orchards have to bring pallets back?",
+  "answer": "90 days, under its own terms.",
+  "must": [
+   [
+    "90"
+   ]
+  ]
+ },
+ {
+  "id": "no01",
+  "type": "not in the documents",
+  "question": "Who voted against the Frostline project?",
+  "answer": "The documents do not say.",
+  "must": []
+ },
+ {
+  "id": "no02",
+  "type": "not in the documents",
+  "question": "What does Harrow Fleet charge for each lorry?",
+  "answer": "The documents do not say.",
+  "must": []
+ },
+ {
+  "id": "no03",
+  "type": "not in the documents",
+  "question": "Who does Helena Brandt report to?",
+  "answer": "The documents do not say.",
+  "must": []
+ },
+ {
+  "id": "no04",
+  "type": "not in the documents",
+  "question": "What is the phone number of Bettina Roth?",
+  "answer": "The documents do not say.",
+  "must": []
+ },
+ {
+  "id": "no05",
+  "type": "not in the documents",
+  "question": "Who leads the Stainby depot?",
+  "answer": "The documents do not say.",
+  "must": []
+ },
+ {
+  "id": "no06",
+  "type": "not in the documents",
+  "question": "How much will the substation upgrade cost?",
+  "answer": "The documents do not say.",
+  "must": []
+ }
+]

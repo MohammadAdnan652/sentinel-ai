@@ -4,7 +4,7 @@ Written on 22 December 2026, before any model had answered a question from this 
 
 **Question.** Does following connections between people, decisions and projects help a model answer questions about a company, compared with only searching the text? And does SENTINEL AI notice when the answer is wrong?
 
-**Material.** Tidewell is a made-up company: 17 short documents, 38 questions and 35 hand-listed connections. It uses no real company's data. The other made-up company, Marlow & Finch, ships with the app and was used while the feature was built. No prompt or rule was tried on Tidewell. `tidewell.sha256` locks the files.
+**Material.** Tidewell is a made-up company: 17 short documents, 38 questions and 35 hand-listed connections. It uses no real company's data. The other made-up company, Marlow & Finch, ships with the app and was used while the feature was built. No prompt or rule was tried on Tidewell. `locked.sha256` locks the files.
 
 | Questions | Count | What they need |
 |---|---|---|

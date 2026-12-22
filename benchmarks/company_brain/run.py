@@ -27,7 +27,8 @@ from pathlib import Path
 from typing import Any
 
 HERE = Path(__file__).parent
-WORK, RESULTS = HERE / "work", HERE / "results"
+SET = HERE  # the second set is in `round2`
+WORK, RESULTS = SET / "work", SET / "results"
 ARMS = ("search", "more search", "connections")
 MISSING = re.compile(
     r"\b(?:(?:do|does|did)(?: not|n't) (?:\w+ ){0,2}?"
@@ -54,16 +55,16 @@ def save(path: Path, value: Any) -> None:
 
 
 def questions() -> list[Json]:
-    return load(HERE / "questions.json")
+    return load(SET / "questions.json")
 
 
 def documents() -> list[Path]:
-    return sorted((HERE / "documents").glob("*.md"))
+    return sorted((SET / "documents").glob("*.md"))
 
 
 def digest() -> str:
     """One checksum over the documents, questions and hand-listed connections."""
-    files = [*documents(), HERE / "questions.json", HERE / "connections.json"]
+    files = [*documents(), SET / "questions.json", SET / "connections.json"]
     return hashlib.sha256(b"\0".join(f.read_bytes() for f in files)).hexdigest()
 
 
@@ -87,7 +88,7 @@ class Pending(Exception):
 
 
 def answer(name: str, target: str | None) -> None:
-    if (HERE / "tidewell.sha256").read_text().strip() != digest():
+    if (SET / "locked.sha256").read_text().strip() != digest():
         sys.exit("The locked files have changed.")
     os.environ["SENTINEL_DATA_DIR"] = tempfile.mkdtemp()
     os.environ["SENTINEL_RATE_LIMIT_GENERATE"] = "100000"
@@ -139,7 +140,7 @@ def answer(name: str, target: str | None) -> None:
         user = User(email="bench@example.invalid", name="Bench", role=Role.ADMIN, password_hash="-")  # noqa: S106
         db.add(user)
         db.flush()
-        project_id = projects.create(db, user, "Tidewell", "").id
+        project_id = projects.create(db, user, "Benchmark", "").id
         user_id = user.id
     with session_scope() as db:
         user = db.get_one(User, user_id)
@@ -229,12 +230,13 @@ def compare(label: str) -> None:
     rows = []
     for name, state in results().items():
         after = load(RESULTS / f"{name}.{label}.checks")
+        before = load(RESULTS / f"{name}.old.checks") or state["calls"]
         for k, new in after.items():
             entry = state["calls"][k]
             q = wanted[k.rsplit("/", 1)[1]]
             fine = {"supported"} if q["must"] else {"supported", "not_found"}
             by_rule, by_claude = is_right(q, entry["reply"]), grades.get(f"{name}|{k}")
-            rows.append((by_rule, by_claude, entry["status"] in fine, new["status"] in fine))
+            rows.append((by_rule, by_claude, before[k]["status"] in fine, new["status"] in fine))
             if by_claude is not None and (not by_claude and new["status"] == "supported"):
                 print("WRONG BUT SUPPORTED:", name, k, "|", entry["reply"][:300])
             if by_claude and new["status"] not in fine:
@@ -336,7 +338,7 @@ def report() -> None:
     from sentinel.engine.connections import key
 
     grades: dict[str, bool] = load(RESULTS / "grades.json", {})
-    qs, gold = questions(), load(HERE / "connections.json")
+    qs, gold = questions(), load(SET / "connections.json")
     types = list(dict.fromkeys(q["type"] for q in qs))
     same = total = 0
     for name, state in results().items():
@@ -386,7 +388,12 @@ def main() -> None:
     parser.add_argument("step", choices=["answer", "recheck", "compare", "grade", "report", "lock"])
     parser.add_argument("name", nargs="?")
     parser.add_argument("--target")
+    parser.add_argument("--round2", action="store_true", help="use the second made-up company")
     args = parser.parse_args()
+    if args.round2:
+        global SET, WORK, RESULTS
+        SET = HERE / "round2"
+        WORK, RESULTS = SET / "work", SET / "results"
     if args.step == "answer":
         answer(args.name, args.target)
     elif args.step == "recheck":
@@ -394,7 +401,7 @@ def main() -> None:
     elif args.step == "compare":
         compare(args.name)
     elif args.step == "lock":
-        (HERE / "tidewell.sha256").write_text(digest() + "\n")
+        (SET / "locked.sha256").write_text(digest() + "\n")
     else:
         {"grade": grade, "report": report}[args.step]()
 
