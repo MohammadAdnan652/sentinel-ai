@@ -57,7 +57,7 @@ jobs:
       - run: tail -40 /tmp/ollama.log
         if: failure()
       - name: Save the results on their own branch
-        if: always()
+        if: always() && hashFiles('benchmarks/company_brain/results/*.json') != ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
