@@ -2,6 +2,8 @@
 
 Run on 22 December 2026 with the rules in [PROTOCOL.md](PROTOCOL.md), which were written and committed before the first run. Two open-weight models ran through Ollama on a standard GitHub runner, without a graphics card or an API key. No text left the machine. Every prompt, source and reply is in [`results/`](results).
 
+> The checker was changed after this run. [Round 2](round2/RESULTS.md) tests it on new, harder questions, where connections did help compared with the same number of passages.
+
 ## The short version
 
 - **Following connections gave no clear gain on this set.** The small models already answered almost everything from ordinary search.

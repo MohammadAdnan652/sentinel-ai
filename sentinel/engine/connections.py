@@ -264,3 +264,79 @@ def statements(answer: str, sources: int) -> list[Statement]:
         # A sentence too short to check still counts when it points to a source that is not there.
         found += [Statement(claim, real, wrong) for claim in claims(plain) or [plain] * bool(wrong)]
     return found
+
+
+# --- Sentences that join several facts ----------------------------------------------------
+# "Dev Malhotra, who owns the app, reports to Ines Calder" often rests on two documents. The
+# local model reads one text at a time and rarely accepts such a sentence as a whole. These are
+# word rules for common English patterns. A sentence they do not fit is checked as it stands.
+
+_OPENING = re.compile(r"^(?:Therefore|However|So|Thus|Also|In addition|Yes|No), ")
+_JOINED = re.compile(r"(?:, and|, but|;) (?=(?:he|she|the|this)\b|[A-Z])")
+_RUN = r"[A-Z][\w'-]*(?: [A-Z0-9][\w'-]*)*"
+_PERSON = re.compile(r"(?<![Tt]he )\b[A-Z][a-z'-]+(?: [A-Z][a-z'-]+)+\b")
+_ENDS_WITH_NAME = re.compile(rf"\b((?:[Tt]he )?{_RUN}(?: [a-z]+)?)$")
+_RELATIVE = re.compile(r"^(.+?), (?:who|which) (?!the\b|[A-Z])(.+?)(?:, (.+))?$")
+_ASIDE = re.compile(r"^([^,]{3,100}), ([^,]{3,100}), ([a-z][^,]*(?:,.*)?)$")
+_DESCRIBES = re.compile(r"^(?:the|our|a|an) ", re.I)
+
+
+def _person(text: str) -> str | None:
+    """The person a following "he" or "she" means: who the text starts with, or the only one."""
+    people = [m for m in _PERSON.finditer(text) if not m[0].startswith("The ")]
+    names = {m[0] for m in people}
+    if people and (people[0].start() == 0 or len(names) == 1):
+        return people[0][0]
+    return None
+
+
+def _named(text: str, before: str) -> str:
+    """The same text with a person's name in place of a leading "he" or "she"."""
+    if re.match(r"(?:he|she) ", text, re.I) and (person := _person(before)):
+        return f"{person} {text.split(' ', 1)[1]}"
+    return text
+
+
+def _unfold(clause: str) -> list[str]:
+    if m := _RELATIVE.match(clause):
+        main, about, rest = m[1], m[2], m[3]
+        if rest:  # "X, who does this, does that"
+            return [f"{main} {about}", f"{main} {rest}"]
+        if last := _ENDS_WITH_NAME.search(main):  # "... to X, who does this"
+            return [main, f"{last[1]} {about}"]
+    elif m := _ASIDE.match(clause):
+        first, second, rest = m[1], m[2], m[3]
+        name, role = (second, first) if _DESCRIBES.match(first) else (first, second)
+        if _DESCRIBES.match(role) and re.fullmatch(_RUN, name):  # "X, the owner of Y, does this"
+            return [f"{name} is {role[0].lower()}{role[1:]}", f"{name} {rest}"]
+    return [clause]
+
+
+def single_facts(statement: str, before: str = "") -> list[str]:
+    """The separate facts in a sentence, each as a sentence of its own.
+
+    `before` is the sentence in front of it, which may say who "he" or "she" is.
+    """
+    text = _OPENING.sub("", statement.strip().rstrip("."))
+    text = re.sub(r"\b([A-Z][a-z]+ \d{1,2}), (\d{4})", r"\1 \2", text)  # "April 1, 2026,"
+    found: list[str] = []
+    for clause in _JOINED.split(_named(text, before)):
+        full = _named(clause, " ".join(found))
+        found += _unfold(full)
+    return [f"{fact[0].upper()}{fact[1:]}." for fact in found if fact]
+
+
+def unknown_names(statement: str, sources: str) -> list[str]:
+    """Names in a statement that its sources do not hold.
+
+    The first word is skipped, because every sentence starts with a capital.
+    """
+    tokens = re.findall(r"[\w'-]+", statement.translate({0x2019: "'"}))[1:]
+    names = [re.sub(r"'s?$", "", t) for t in tokens if t[0].isupper()]
+    squashed = _squash(sources)
+    # Words in capitals only are often emphasis or an abbreviation of a name.
+    return [
+        n
+        for n in dict.fromkeys(names)
+        if len(n) > 1 and not (n.isalpha() and n.isupper()) and not contains(squashed, n)
+    ]
