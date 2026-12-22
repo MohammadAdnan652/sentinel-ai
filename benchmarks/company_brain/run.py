@@ -132,7 +132,8 @@ def answer(name: str, target: str | None) -> None:
         )  # fmt: skip
 
     brain._call = call
-    brain._target = lambda _: ("compatible", name)  # type: ignore[assignment]
+    model = target.partition("/")[2] if target else name
+    brain._target = lambda _: ("compatible", model)  # type: ignore[assignment]
     upgrade_database()
     with session_scope() as db:
         user = User(email="bench@example.invalid", name="Bench", role=Role.ADMIN, password_hash="-")  # noqa: S106
