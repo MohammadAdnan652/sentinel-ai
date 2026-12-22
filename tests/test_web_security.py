@@ -10,7 +10,7 @@ from sentinel.db.models import ApiToken, AuditEvent, Session, User
 from sentinel.db.session import session_scope
 from tests.conftest import PASSWORD
 
-PAGES = ["/", "/runs", "/evaluate", "/test-cases", "/compare", "/knowledge", "/playground",
+PAGES = ["/", "/runs", "/evaluate", "/test-cases", "/compare", "/knowledge", "/brain", "/playground",
          "/risk", "/review", "/audit", "/methodology", "/settings"]  # fmt: skip
 
 

@@ -5,6 +5,9 @@ from __future__ import annotations
 from markupsafe import Markup
 
 _ICONS = {
+    "brain": '<circle cx="12" cy="12" r="3"/><circle cx="5" cy="5.5" r="2"/><circle '
+    'cx="19" cy="6.5" r="2"/><circle cx="18" cy="19" r="2"/><circle cx="5.5" cy="18" r="2"/>'
+    '<path d="M6.5 7l3.3 3M17.3 7.7l-2.8 2.4M16.6 17.6l-2.4-3.3M7.1 16.8l2.7-2.7"/>',
     "dashboard": '<rect x="3.5" y="3.5" width="7" height="9" rx="1.5"/><rect x="13.5" y="3.5" '
     'width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/>'
     '<rect x="3.5" y="15.5" width="7" height="5" rx="1.5"/>',

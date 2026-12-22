@@ -161,6 +161,8 @@ class Document(Base):
     embedding_model: Mapped[str] = mapped_column(String(120))
     uploaded_by: Mapped[str] = mapped_column(ForeignKey("users.id"))
     created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=utcnow)
+    # Set once its connections have been read: "provider/model", or "by hand" for the example.
+    mapped_by: Mapped[str] = mapped_column(String(160), default="", server_default=text("''"))
     chunks: Mapped[list[Chunk]] = relationship(
         cascade="all, delete-orphan",
         order_by="Chunk.ordinal",
@@ -179,6 +181,27 @@ class Chunk(Base):
     text: Mapped[str] = mapped_column(Text)
     embedding: Mapped[bytes] = mapped_column(LargeBinary)
     document: Mapped[Document] = relationship(back_populates="chunks")
+
+
+class Fact(Base):
+    """One connection between two things, with the words in the document that state it."""
+
+    __tablename__ = "facts"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id"), index=True)
+    document_id: Mapped[str] = mapped_column(
+        ForeignKey("documents.id", ondelete="CASCADE"), index=True
+    )
+    chunk_id: Mapped[str] = mapped_column(ForeignKey("chunks.id", ondelete="CASCADE"), index=True)
+    subject: Mapped[str] = mapped_column(String(120))
+    subject_kind: Mapped[str] = mapped_column(String(20))
+    relation: Mapped[str] = mapped_column(String(60))
+    object: Mapped[str] = mapped_column(String(120))
+    object_kind: Mapped[str] = mapped_column(String(20))
+    quote: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=utcnow)
+    document: Mapped[Document] = relationship()
+    chunk: Mapped[Chunk] = relationship()
 
 
 class TestCase(Base):

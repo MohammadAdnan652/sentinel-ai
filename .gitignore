@@ -24,3 +24,4 @@ data/
 
 # Downloaded models (python -m sentinel download-models)
 models/
+benchmarks/company_brain/work/

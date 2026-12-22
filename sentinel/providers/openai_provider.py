@@ -20,6 +20,7 @@ class OpenAIProvider:
         max_tokens: int,
         base_url: str | None = None,
         name: str = "openai",
+        reasoning_effort: str = "",
     ) -> None:
         self.name = name
         self._client = openai.OpenAI(
@@ -27,6 +28,7 @@ class OpenAIProvider:
         )
         self._max_tokens = max_tokens
         # OpenAI replaced `max_tokens`; most compatible servers still expect the old name.
+        self._extra = {"reasoning_effort": reasoning_effort} if reasoning_effort else {}
         self._limit_name = "max_completion_tokens" if name == "openai" else "max_tokens"
 
     def complete(
@@ -34,7 +36,7 @@ class OpenAIProvider:
     ) -> Completion:
         messages: list[Any] = [{"role": "system", "content": system}] if system else []
         messages += [{"role": t.role, "content": t.content} for t in turns]
-        limit: dict[str, Any] = {self._limit_name: max_tokens or self._max_tokens}
+        limit: dict[str, Any] = {self._limit_name: max_tokens or self._max_tokens, **self._extra}
         started = time.perf_counter()
         try:
             response = self._client.chat.completions.create(model=model, messages=messages, **limit)

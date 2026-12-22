@@ -76,6 +76,8 @@ class Settings(BaseSettings):
     compat_api_key: SecretStr | None = Field(None, validation_alias="COMPAT_API_KEY")
     compat_models: str = Field("", validation_alias="COMPAT_MODELS")
     compat_label: str = Field("OpenAI-compatible", validation_alias="COMPAT_LABEL")
+    # Sent as is, for models that think before they answer. "none" turns it off in Ollama.
+    compat_reasoning_effort: str = Field("", validation_alias="COMPAT_REASONING_EFFORT")
 
     @field_validator("openai_api_key", "anthropic_api_key", "compat_api_key", mode="before")
     @classmethod

@@ -16,7 +16,9 @@ jobs:
       - run: ruff check sentinel tests && ruff format --check sentinel tests
       - run: mypy sentinel
       - run: bandit -q -r sentinel -c pyproject.toml
-      - run: pip-audit -r requirements.txt --no-deps --disable-pip
+      # CVE-2026-137940 has no fixed Pillow release yet. It needs ImageMath, which nothing here
+      # calls. Remove the exception when a fix is out.
+      - run: pip-audit -r requirements.txt --no-deps --disable-pip --ignore-vuln CVE-2026-137940
       - uses: actions/cache@v4
         with:
           path: models

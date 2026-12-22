@@ -1,0 +1,178 @@
+{
+ "decisions.md": [
+  {
+   "subject": "Decision D-07",
+   "subject_kind": "decision",
+   "relation": "set price of",
+   "object": "Lantern",
+   "object_kind": "product",
+   "quote": "Decision D-07 set the Lantern price at 49 dollars."
+  },
+  {
+   "subject": "Decision D-07",
+   "subject_kind": "decision",
+   "relation": "approved by",
+   "object": "Tom Okafor",
+   "object_kind": "person",
+   "quote": "Decision D-07 was approved by Tom Okafor on 3 February."
+  },
+  {
+   "subject": "Decision D-12",
+   "subject_kind": "decision",
+   "relation": "replaces",
+   "object": "Decision D-07",
+   "object_kind": "decision",
+   "quote": "Decision D-12 replaces Decision D-07."
+  },
+  {
+   "subject": "Decision D-12",
+   "subject_kind": "decision",
+   "relation": "set price of",
+   "object": "Lantern",
+   "object_kind": "product",
+   "quote": "Decision D-12 sets the Lantern price at 59 dollars."
+  },
+  {
+   "subject": "Decision D-12",
+   "subject_kind": "decision",
+   "relation": "approved by",
+   "object": "Priya Raman",
+   "object_kind": "person",
+   "quote": "Decision D-12 was approved by Priya Raman on 18 May."
+  },
+  {
+   "subject": "Decision D-12",
+   "subject_kind": "decision",
+   "relation": "caused by costs from",
+   "object": "Halden Cells",
+   "object_kind": "supplier",
+   "quote": "The reason for Decision D-12 was the higher cost of the battery from Halden Cells."
+  },
+  {
+   "subject": "Decision D-15",
+   "subject_kind": "decision",
+   "relation": "moves",
+   "object": "Lantern launch",
+   "object_kind": "project",
+   "quote": "Decision D-15 moves the Lantern launch from June to September."
+  },
+  {
+   "subject": "Decision D-15",
+   "subject_kind": "decision",
+   "relation": "approved by",
+   "object": "Elena Voss",
+   "object_kind": "person",
+   "quote": "Decision D-15 was approved by Elena Voss."
+  }
+ ],
+ "team.md": [
+  {
+   "subject": "Priya Raman",
+   "subject_kind": "person",
+   "relation": "leads",
+   "object": "Product team",
+   "object_kind": "team",
+   "quote": "Priya Raman leads the Product team."
+  },
+  {
+   "subject": "Priya Raman",
+   "subject_kind": "person",
+   "relation": "reports to",
+   "object": "Elena Voss",
+   "object_kind": "person",
+   "quote": "Priya Raman reports to Elena Voss."
+  },
+  {
+   "subject": "Tom Okafor",
+   "subject_kind": "person",
+   "relation": "leads",
+   "object": "Finance team",
+   "object_kind": "team",
+   "quote": "Tom Okafor leads the Finance team."
+  },
+  {
+   "subject": "Tom Okafor",
+   "subject_kind": "person",
+   "relation": "reports to",
+   "object": "Elena Voss",
+   "object_kind": "person",
+   "quote": "Tom Okafor reports to Elena Voss."
+  },
+  {
+   "subject": "Sam Whitlock",
+   "subject_kind": "person",
+   "relation": "leads",
+   "object": "Support team",
+   "object_kind": "team",
+   "quote": "Sam Whitlock leads the Support team."
+  },
+  {
+   "subject": "Sam Whitlock",
+   "subject_kind": "person",
+   "relation": "reports to",
+   "object": "Priya Raman",
+   "object_kind": "person",
+   "quote": "Sam Whitlock reports to Priya Raman."
+  }
+ ],
+ "lantern-launch.md": [
+  {
+   "subject": "Lantern launch",
+   "subject_kind": "project",
+   "relation": "owned by",
+   "object": "Sam Whitlock",
+   "object_kind": "person",
+   "quote": "The Lantern launch is owned by Sam Whitlock."
+  },
+  {
+   "subject": "Lantern launch",
+   "subject_kind": "project",
+   "relation": "depends on",
+   "object": "Harbour certification",
+   "object_kind": "project",
+   "quote": "The Lantern launch depends on the Harbour certification."
+  },
+  {
+   "subject": "Harbour certification",
+   "subject_kind": "project",
+   "relation": "handled by",
+   "object": "Nadia Brandt",
+   "object_kind": "person",
+   "quote": "The Harbour certification is handled by Nadia Brandt."
+  },
+  {
+   "subject": "Nadia Brandt",
+   "subject_kind": "person",
+   "relation": "reports to",
+   "object": "Tom Okafor",
+   "object_kind": "person",
+   "quote": "Nadia Brandt reports to Tom Okafor."
+  }
+ ],
+ "suppliers.md": [
+  {
+   "subject": "Halden Cells",
+   "subject_kind": "supplier",
+   "relation": "supplies battery for",
+   "object": "Lantern",
+   "object_kind": "product",
+   "quote": "Halden Cells supplies the battery for Lantern."
+  },
+  {
+   "subject": "Halden Cells",
+   "subject_kind": "supplier",
+   "relation": "contract managed by",
+   "object": "Nadia Brandt",
+   "object_kind": "person",
+   "quote": "The contract with Halden Cells is managed by Nadia Brandt."
+  },
+  {
+   "subject": "Halden Cells",
+   "subject_kind": "supplier",
+   "relation": "contract ends on",
+   "object": "30 November",
+   "object_kind": "date",
+   "quote": "The contract with Halden Cells ends on 30 November."
+  }
+ ]
+}
