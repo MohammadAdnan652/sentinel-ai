@@ -310,7 +310,7 @@ def ask(user: User, project_id: str, question: str, target: str) -> Answer:
 
 
 def status_of(answer: str, checked: list[Checked]) -> str:
-    if is_abstention(answer):
+    if is_abstention(cx.without_citations(answer)):
         return "not_found"
     good = bool(checked) and all(c.verdict == "supported" for c in checked)
     return "supported" if good else "check"

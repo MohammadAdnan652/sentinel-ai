@@ -340,3 +340,73 @@ def test_reasoning_effort_is_sent_only_when_it_is_set(compatible, settings, effo
     settings(COMPAT_REASONING_EFFORT=effort)
     get_provider("compatible").complete(model="small", turns=[Turn("user", "Hi")])
     assert compatible.requests[-1].get("reasoning_effort", "") == effort
+
+
+@pytest.mark.parametrize(
+    ("sentence", "facts"),
+    [
+        (
+            "Sam Lee owns the app, and he reports to Priya Raman.",
+            ["Sam Lee owns the app.", "Sam Lee reports to Priya Raman."],
+        ),
+        (
+            "Therefore, Sam Lee, the owner of the app, reports to Priya Raman.",
+            ["Sam Lee is the owner of the app.", "Sam Lee reports to Priya Raman."],
+        ),
+        (
+            "The owner of the app, Sam Lee, reports to Priya Raman.",
+            ["Sam Lee is the owner of the app.", "Sam Lee reports to Priya Raman."],
+        ),
+        (
+            "Sam Lee leads the Data team, which runs the app.",
+            ["Sam Lee leads the Data team.", "The Data team runs the app."],
+        ),
+        (
+            "Policy R-5, which replaces R-3 from April 1, 2026, was approved by Sam Lee.",
+            ["Policy R-5 replaces R-3 from April 1 2026.", "Policy R-5 was approved by Sam Lee."],
+        ),
+        ("The fee is 5 euros.", ["The fee is 5 euros."]),
+    ],
+)
+def test_joined_sentences_are_split_into_single_facts(sentence, facts):
+    assert cx.single_facts(sentence) == facts
+
+
+def test_he_or_she_is_replaced_only_when_it_is_clear_who_is_meant():
+    assert cx.single_facts("He reports to Priya.", "The owner is Sam Lee.") == [
+        "Sam Lee reports to Priya."
+    ]
+    assert cx.single_facts("He left.", "It names Sam Lee and Priya Raman.") == ["He left."]
+
+
+def test_names_that_a_source_does_not_hold_are_found():
+    source = "The Compass scheme waits for the move to Stellin."
+    assert cx.unknown_names("The Lookout project must finish first.", source) == ["Lookout"]
+    assert cx.unknown_names("Compass's work waits for Stellin.", source) == []
+
+
+def source(number, text, **changes):
+    return brain.Source(number, "passage", text, "", f"{number}.md", text, **changes)
+
+
+def test_a_fact_from_a_source_that_was_not_named_is_supported_and_says_so(light_models):
+    sources = [source(1, "Sam Lee owns Lantern."), source(2, "Sam Lee reports to Priya Raman.")]
+    [found] = brain.check("Sam Lee owns Lantern, and he reports to Priya Raman [1].", sources)
+    assert (found.verdict, found.note) == (
+        "supported",
+        "It also rests on source 2, which the answer left out.",
+    )
+
+
+def test_a_name_in_no_source_is_never_supported(light_models):
+    [found] = brain.check(
+        "Sam Lee owns Lantern and Orion [1].", [source(1, "Sam Lee owns Lantern.")]
+    )
+    assert (found.verdict, found.note) == ("unsupported", "The source does not mention Orion.")
+
+
+def test_an_outdated_source_does_not_fill_a_gap(light_models):
+    old = source(2, "Sam Lee reports to Priya Raman.", outdated=True)
+    text = "Sam Lee owns Lantern, and he reports to Priya Raman [1]."
+    [found] = brain.check(text, [source(1, "Sam Lee owns Lantern."), old])
+    assert found.verdict == "unsupported"
