@@ -30,6 +30,7 @@ All examples are invented. AI assistants wrote them or helped, and no expert has
 | [stakes_examples.json](sentinel/engine/stakes_examples.json) | 165 | Built into the detector |
 | [audit_scenarios.py](benchmarks/audit_scenarios.py) | 29 | Audit examples, including example 29 |
 | [company_brain](benchmarks/company_brain/RESULTS.md) | 38 | Company Brain on two live open models. Every prompt and reply is kept |
+| [company_brain/round2](benchmarks/company_brain/round2/RESULTS.md) | 28 | The checker before and after its change, on new answers |
 
 ## Test evidence
 

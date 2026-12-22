@@ -1,0 +1,1162 @@
+{
+ "answer/search/si01": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Nordhaven Cooling supplies the compressors for Frostline.",
+    "cited": [
+     1
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/si01": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Nordhaven Cooling supplies the compressors for Frostline.",
+    "cited": [
+     1
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/si01": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Nordhaven Cooling supplies the compressors for Frostline.",
+    "cited": [
+     2,
+     4
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/si02": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The company runs 26 lorries.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/si02": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The company runs 26 lorries, nine of which are electric.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/si02": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The company runs 26 lorries.",
+    "cited": [
+     5,
+     21
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/si03": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Alderman Foods requested the food safety audit.",
+    "cited": [
+     1
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/si03": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Alderman Foods requested the food safety audit.",
+    "cited": [
+     1,
+     3
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/si03": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Alderman Foods requested the audit.",
+    "cited": [
+     1,
+     14
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/si04": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The depot map service costs 210 pounds a month.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/si04": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The depot map service costs 210 pounds a month.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/si04": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The depot map service costs 210 pounds a month.",
+    "cited": [
+     13,
+     27
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/li01": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Ingrid Solano runs the Frostline project from day to day, and Ingrid Solano joins Yusuf Karim's team as site manager for Hexley.",
+    "cited": [
+     1,
+     3
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   },
+   {
+    "text": "Yusuf Karim answers to Tobias Wren, and Tobias Wren is the managing director.",
+    "cited": [
+     3,
+     2
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/li01": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Ingrid Solano runs the Frostline project from day to day, and she is on Yusuf Karim's team as site manager for Hexley.",
+    "cited": [
+     1,
+     3
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   },
+   {
+    "text": "Yusuf Karim answers to Tobias Wren.",
+    "cited": [
+     3
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/li01": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Ingrid Solano runs the Frostline project from day to day.",
+    "cited": [
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/li02": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/more search/li02": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Marek Dvorak looks after Larkfield Orchards, and Marek Dvorak moves from Sales to Logistics, where Amara Nwosu will be his manager.",
+    "cited": [
+     2,
+     5
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/li02": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Marek Dvorak looks after Larkfield Orchards.",
+    "cited": [
+     14
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/li03": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The Hexley substation must be upgraded before the new store can open, and this upgrade is managed by Gridwell Power.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/li03": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "The Hexley substation upgrade must be finished before the new cold store can open, and the contact person at Gridwell Power is Saoirse Flynn.",
+    "cited": [
+     1,
+     9
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/li03": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Gridwell Power must upgrade the Hexley substation before the new store can open.",
+    "cited": [
+     9,
+     10
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Saoirse Flynn is the contact for Gridwell Power.",
+    "cited": [
+     16
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/li04": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/more search/li04": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Marek Dvorak, who sent the permit application for the Hexley substation upgrade, moves from Sales to Logistics, where Amara Nwosu will be his manager.",
+    "cited": [
+     7
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/li04": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Marek Dvorak sent the application for the Hexley substation upgrade, and he moves from Sales.",
+    "cited": [
+     5,
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/li05": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Priyanka Das keeps the depot map service running, and she reports to Ingrid Solano.",
+    "cited": [
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/li05": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Priyanka Das keeps the depot map service running, and she reports to Ingrid Solano.",
+    "cited": [
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/li05": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Priyanka Das keeps the depot map service running, and Priyanka Das reports to Ingrid Solano.",
+    "cited": [
+     2,
+     10
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/li06": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Skyharbour hosts the depot map service that the Waybill app needs.",
+    "cited": [
+     2
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/li06": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "The Depot map service, which the Waybill app needs, is hosted by Skyharbour.",
+    "cited": [
+     1,
+     2
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/li06": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "The depot map service, which the Waybill app needs, is hosted by Skyharbour.",
+    "cited": [
+     4,
+     7
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/li07": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The person who made the agreement with Skyharbour is Chidi Obi, and Chidi Obi looks after payroll.",
+    "cited": [
+     1,
+     3
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/li07": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "The agreement with Skyharbour was made by Chidi Obi, and Chidi Obi works for Lotte.",
+    "cited": [
+     1,
+     3
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/li07": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Chidi Obi, who made the agreement with Skyharbour, continues to work for Lotte.",
+    "cited": [
+     8,
+     17
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/li08": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "The buyer for Alderman Foods, the largest customer, is Colm Reilly.",
+    "cited": [
+     2
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   },
+   {
+    "text": "Beatriz Leal handles the account with Alderman Foods in Sales, and Beatriz reports to Owen Marsh, the head of Sales.",
+    "cited": [
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/li08": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Beatriz Leal manages the account for Alderman Foods, and she reports to Owen Marsh, who is the head of Sales.",
+    "cited": [
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/li08": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Alderman Foods is the largest customer.",
+    "cited": [
+     6
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Beatriz Leal has the account with Alderman Foods.",
+    "cited": [
+     4
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Owen Marsh is the manager to whom Beatriz Leal reports.",
+    "cited": [
+     4
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/li09": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/more search/li09": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Priyanka Das reports to Ingrid Solano.",
+    "cited": [
+     5
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Ingrid Solano runs the Frostline project.",
+    "cited": [
+     6
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/li09": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Priyanka Das reports to Ingrid Solano, and Ingrid Solano runs the Frostline project.",
+    "cited": [
+     3,
+     7
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/li10": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Marek Dvorak moves from Sales to Logistics, and Amara Nwosu will be his manager in Logistics.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Amara Nwosu answers to Tobias Wren.",
+    "cited": [
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/li10": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Marek Dvorak moves from Sales to Logistics, where Amara Nwosu will be his manager.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Amara Nwosu answers to Tobias Wren.",
+    "cited": [
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/li10": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Marek Dvorak moves from Sales to Logistics, and Amara Nwosu will be his manager.",
+    "cited": [
+     1,
+     7,
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Amara Nwosu answers to Tobias Wren.",
+    "cited": [
+     4,
+     7,
+     8
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/li11": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Yusuf Karim took Decision 26-08 regarding battery sensors, and he answers to Tobias Wren.",
+    "cited": [
+     1,
+     4
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/li11": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Yusuf Karim, who took Decision 26-08 regarding battery sensors, answers to Tobias Wren.",
+    "cited": [
+     4
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/li11": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Yusuf Karim took Decision 26-08, which decides to fit battery sensors from Thermalis.",
+    "cited": [
+     13
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Yusuf Karim answers to Tobias Wren.",
+    "cited": [
+     10
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/li12": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Ingrid Solano must fix the serious audit problem by June 30, and she runs the Frostline project.",
+    "cited": [
+     2,
+     4
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   },
+   {
+    "text": "The planned opening for the new store is November 30, 2026.",
+    "cited": [
+     4
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/li12": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Ingrid Solano was asked to fix the serious problem found during the food safety audit by 30 June.",
+    "cited": [
+     2
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   },
+   {
+    "text": "Ingrid Solano runs the Frostline project, which replaces the cold store at Hexley.",
+    "cited": [
+     4
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "The planned opening for the new store is 30 November 2026.",
+    "cited": [
+     4
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/li12": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "Ingrid Solano was asked to fix the serious audit problem by June 30.",
+    "cited": [
+     6
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   },
+   {
+    "text": "Ingrid Solano also runs the Frostline project, which is replacing the cold store at Hexley, and the planned opening for this new store is November 30, 2026.",
+    "cited": [
+     8
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/re01": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "The deposit growers pay for each pallet depends on the policy in place.",
+    "cited": [
+     1,
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Under policy PP-2, effective from January 2024, the deposit was 6 pounds per pallet and was returned if the pallet was returned within 60 days.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Policy PP-3, which replaced PP-2 on February 1, 2026, states the deposit is 9 pounds per pallet and growers have 45 days to return it.",
+    "cited": [
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Larkfield Orchards has its own terms, which involve no deposit.",
+    "cited": [
+     3
+    ],
+    "verdict": "contradicted",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/re01": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The deposit growers pay for each pallet was 6 pounds starting from January 2024.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "After February 1, 2026, the deposit is 9 pounds per pallet.",
+    "cited": [
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/re01": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Under Pallet policy PP-2, growers pay a deposit of 6 pounds for each pallet.",
+    "cited": [
+     1,
+     3
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Under Pallet policy PP-3, the deposit is 9 pounds for each pallet.",
+    "cited": [
+     4
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/re02": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "PP-2 was signed by Dorothy Pell, and PP-3 was signed by Lotte Visser.",
+    "cited": [
+     1,
+     2
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/re02": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "PP-3 took the place of PP-2 on 1 February 2026, and Lotte Visser signed PP-3.",
+    "cited": [
+     2
+    ],
+    "verdict": "unsupported",
+    "note": "The source gives a different number than “2”."
+   }
+  ]
+ },
+ "answer/connections/re02": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "PP-3 replaced PP-2 on 1 February 2026, and Lotte Visser signed PP-3 after losses in the autumn.",
+    "cited": [
+     4,
+     14
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/re03": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The current decision, Decision 26-08, mandates that battery sensors from Thermalis will be fitted in every store room.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "These sensors cost 84 pounds each.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/re03": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The current decision, Decision 26-08, mandates fitting battery sensors from Thermalis, which cost 84 pounds each.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/re03": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Decision 26-08 decides to fit battery sensors from Thermalis in every store room.",
+    "cited": [
+     13,
+     28
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "These sensors cost 84 pounds each.",
+    "cited": [
+     28
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/re04": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/more search/re04": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Decision 25-31, which mandated that sensors in the store rooms run on mains power only, was reversed by Decision 26-08, which decided to fit battery sensors from Thermalis in every store room.",
+    "cited": [
+     1,
+     5
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/re04": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Decision 26-08 reverses Decision 25-31.",
+    "cited": [
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/re05": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Yusuf Karim took over Engineering in April 2026 from Dorothy Pell.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/re05": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Yusuf Karim took over Engineering from Dorothy Pell in April 2026.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/re05": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Yusuf Karim takes over Engineering.",
+    "cited": [
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/re06": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Larkfield Orchards has its own pallet terms, which include 90 days to bring pallets back.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "However, Pallet policy PP-3, which took effect on February 1, 2026, gives growers 45 days to return the pallet.",
+    "cited": [
+     3
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/re06": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Larkfield Orchards' current pallet terms state that growers have 90 days to bring pallets back.",
+    "cited": [
+     1
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "However, Pallet policy PP-3, which replaced PP-2 on February 1, 2026, sets the return period for growers at 45 days.",
+    "cited": [
+     3
+    ],
+    "verdict": "supported",
+    "note": ""
+   },
+   {
+    "text": "Growers with more than 500 pallets may agree to their own terms with Logistics.",
+    "cited": [
+     3
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/re06": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "Larkfield Orchards has 90 days to bring back pallets under its own pallet terms.",
+    "cited": [
+     13
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/no01": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "The sources mention that the board approved the Frostline project with one vote against.",
+    "cited": [
+     2
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/more search/no01": {
+  "status": "supported",
+  "checked": [
+   {
+    "text": "The sources state that the board approved the Frostline project with one vote against.",
+    "cited": [
+     2
+    ],
+    "verdict": "supported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/connections/no01": {
+  "status": "check",
+  "checked": [
+   {
+    "text": "The provided sources state that the Frostline project was approved with one vote against.",
+    "cited": [
+     9
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   },
+   {
+    "text": "However, they do not specify who cast that vote.",
+    "cited": [
+     9
+    ],
+    "verdict": "unsupported",
+    "note": ""
+   }
+  ]
+ },
+ "answer/search/no02": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/more search/no02": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/connections/no02": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/search/no03": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/more search/no03": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/connections/no03": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/search/no04": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/more search/no04": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/connections/no04": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/search/no05": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/more search/no05": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/connections/no05": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/search/no06": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/more search/no06": {
+  "status": "not_found",
+  "checked": []
+ },
+ "answer/connections/no06": {
+  "status": "not_found",
+  "checked": []
+ }
+}
