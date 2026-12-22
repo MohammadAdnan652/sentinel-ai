@@ -10,6 +10,7 @@ By Mohammad Adnan
 | Docker | The image built and started on GitHub on 12 December 2026. The app has not been used for real work in it |
 | GitHub Actions | First run on 12 December 2026: 475 tests passed, 3 expected failures and 1 failure. On phones, the Playground page was 5 pixels too wide with Linux fonts. A fix followed; see the Actions tab for the latest result |
 | Linux | The automatic tests run on it. Not tested as a server |
+| Open models through Ollama | Tested on 22 December 2026 on a GitHub runner with 4 processors and no graphics card. A Company Brain answer took about 11 seconds with Gemma 4 E4B and 35 with Qwen 3.5 4B |
 | Public server, HTTPS proxy | Not tested |
 | Password reset emails | Tested with a local mail server, including encrypted connections. **Not tested with a real email provider** |
 

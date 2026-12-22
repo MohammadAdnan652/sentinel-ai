@@ -79,7 +79,7 @@ The Company Brain sends a document's text to the model you choose when it looks 
 | Check | Result on 12 December 2026 |
 |---|---|
 | Bandit on `sentinel/` | No issues. Rule B107 is switched off: it flagged empty defaults on password form fields |
-| pip-audit on `requirements.txt` | No known vulnerabilities |
+| pip-audit on `requirements.txt` | No known vulnerabilities. On 22 December 2026: one in Pillow (CVE-2026-137940) with no fixed release yet. It needs a part of Pillow that nothing here calls, so the check skips it until a fix is out |
 | Search for keys and tokens in the source | Only the fake values used by tests |
 | Security tests in `tests/` | All passed |
 

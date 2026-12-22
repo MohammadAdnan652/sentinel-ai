@@ -2,9 +2,6 @@ name: company brain benchmark
 # Runs open-weight models on the runner itself. No API key, and no text leaves the machine.
 on:
   workflow_dispatch:
-  push:
-    branches: [company-brain]
-    paths: [.github/workflows/company-brain.yml]
 permissions:
   contents: write
 

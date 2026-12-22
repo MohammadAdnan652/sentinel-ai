@@ -127,6 +127,10 @@ Three of the 16 were too short to score and are not included in those figures.
 
 **Read these figures with care.** The examples and their labels were written for this project with the help of an AI assistant. They have not been labelled independently, they are in simple English and there are few of them. They show that the evaluator works as designed. They do not predict accuracy on your data. For client work, label a sample of the client's own answers and measure again.
 
+### Company Brain
+
+A separate test compares ordinary search with following connections, on live open models. Its rules were fixed first. See the [protocol](benchmarks/company_brain/PROTOCOL.md) and the [results](benchmarks/company_brain/RESULTS.md).
+
 ## Known mistakes
 
 - "The course lasts one year" was marked as contradicting "The course lasts 12 months".
