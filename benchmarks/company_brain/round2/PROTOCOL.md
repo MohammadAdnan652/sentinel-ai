@@ -6,7 +6,7 @@ Written on 22 December 2026, before any model had answered a question from this 
 
 **Material.** A made-up fruit storage and transport company: 15 short documents and 28 questions, with other names, topics and wording than round 1. `locked.sha256` locks the files.
 
-**How.** The same two open models answer all questions in the same three ways as in [round 1](../PROTOCOL.md), once. The checker from before the change (commit `7a99b29`) and the changed one then check exactly the same answers with the same sources.
+**How.** The same two open models answer all questions in the same three ways as in [round 1](../PROTOCOL.md), once. The checker from before the change (commit `49c609e`) and the changed one then check exactly the same answers with the same sources.
 
 **What is known from round 1.** On its answers, the changed checker holds back 15% of the right answers instead of 36%, by Claude's reading. It also stops fewer wrong ones: 11 of 17 instead of 14. The three extra ones, and most of the six that pass, are made of true sentences that do not answer the question. The old checker stopped them by accident, because it rejected almost every joined sentence. For that reason, false sentences are counted separately below.
 
