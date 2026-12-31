@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SENTINEL AI · Mohammad Adnan</title>
+<meta name="description" content="SENTINEL AI tests LLM, RAG and AI-agent answers against their sources, shows the evidence, and sends risky answers to a person. A personal project by Mohammad Adnan.">
+<meta property="og:title" content="SENTINEL AI · AI answer evaluation">
+<meta property="og:description" content="Tests AI answers against their sources, shows the evidence, and sends risky answers to a person.">
+<meta property="og:image" content="https://mohammadadnan652.github.io/sentinel-ai/img/og.png">
+<meta property="og:url" content="https://mohammadadnan652.github.io/sentinel-ai/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Colours, type and components are the ones used on the main portfolio page. */
+:root{color-scheme:dark;--bg:#08080d;--s1:#101018;--s2:#171722;--line:#25253a;--ink:#f5f5fa;--mute:#a7a7bf;--lime:#4d8dff;--peri:#a5b4fc;--coral:#ff6b4a;--cyan:#2dd4bf;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--lime);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;letter-spacing:-.03em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,68px);font-weight:800}
+h2{font-size:clamp(28px,4vw,48px);font-weight:800}
+h3{font-size:19px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+p{margin:0 0 12px;max-width:66ch}
+.mute{color:var(--mute)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(52px,7vw,100px) max(5vw,16px)}
+.alt{background:var(--s1);border-block:1px solid var(--line)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--lime);margin-bottom:14px}
+.kicker::before{content:"";width:22px;height:2px;background:var(--lime)}
+.lede{color:var(--mute);font-size:18px;margin-top:16px}
+.sh{max-width:760px;margin-bottom:34px}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+.logo{font:800 17px Unbounded,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.logo b{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--lime),var(--cyan));color:#fff;display:grid;place-items:center;font-size:14px}
+nav a.l{color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;padding:8px 0}
+nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:8px 24px;border-radius:999px;font-weight:800;text-decoration:none;border:1.5px solid var(--line);color:var(--ink);background:var(--s1);transition:border-color .25s,box-shadow .25s}
+.btn:hover{border-color:var(--ink)}
+.btn.go{background:var(--lime);color:#fff;border-color:var(--lime)}
+.btn.go:hover{box-shadow:0 0 0 6px color-mix(in srgb,var(--lime) 22%,transparent)}
+.btn.sm{min-height:44px;padding:6px 18px;font-size:15px}
+.btn.soon{border-style:dashed;color:var(--mute);background:transparent;font-weight:700}
+.btn.soon:hover{border-color:var(--line)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero{position:relative;overflow:hidden;padding:clamp(40px,6vw,84px) max(5vw,16px)}
+.field{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;width:60vmax;height:60vmax;border-radius:50%;opacity:.5}
+.b1{background:radial-gradient(circle,color-mix(in srgb,var(--lime) 30%,transparent),transparent 60%);top:-30vmax;left:-15vmax}
+.b2{background:radial-gradient(circle,color-mix(in srgb,var(--peri) 38%,transparent),transparent 60%);top:-10vmax;right:-25vmax}
+.grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%)}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px 56px;align-items:center}
+.pill{display:inline-flex;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--s1) 80%,transparent);font-weight:700;font-size:14px;margin-bottom:22px}
+.sub{font-size:19px;color:var(--mute);margin:22px 0 0;max-width:56ch}
+.shot{margin:0;background:var(--s1);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.shot a{display:block}
+.shot img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.shot figcaption{padding:18px 22px 22px;color:var(--mute);font-size:15.5px}
+.shot figcaption b{display:block;color:var(--ink);font:700 18px Unbounded,sans-serif;letter-spacing:-.01em;margin-bottom:6px}
+.hero .shot{box-shadow:0 30px 80px -30px #000}
+.hero .shot figcaption{padding:12px 18px;font-size:13.5px}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stat{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:24px}
+.stat b{display:block;font:800 clamp(17px,2.4vw,32px) Unbounded,sans-serif;letter-spacing:-.04em;white-space:nowrap;line-height:1.05;background:linear-gradient(120deg,var(--ink),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;color:var(--mute);margin-top:12px;font-size:15.5px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:24px}
+.alt .card{background:var(--s2)}
+.card p,.card li{color:var(--mute)}
+.card p:last-child{margin-bottom:0}
+.card h3{margin-bottom:10px}
+.card ul{margin:0;padding-left:20px}
+.card li{margin:6px 0}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;background:var(--s2);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.steps i{width:40px;height:40px;border-radius:12px;background:var(--lime);color:#08080d;display:grid;place-items:center;font:800 15px Unbounded,sans-serif}
+.steps b{display:block}
+.steps span{color:var(--mute)}
+.layer{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 24px;background:var(--s1);border:1px solid var(--line);border-left:3px solid var(--c,var(--lime));border-radius:16px;padding:16px 20px}
+.layer b{font-weight:800}
+.layer span{color:var(--mute)}
+.stack{display:grid;gap:8px}
+.down{color:var(--mute);text-align:center;line-height:1}
+.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:20px;background:var(--s1)}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:13px 20px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;color:var(--mute);font-size:14px;font-weight:700}
+td.n{font-weight:700;white-space:nowrap}
+.tag{display:inline-block;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.ok{background:color-mix(in srgb,var(--cyan) 18%,transparent);color:var(--cyan)}
+.miss{background:color-mix(in srgb,var(--coral) 20%,transparent);color:var(--coral)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.tags span{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--s2);color:#cfd0e6;border:1px solid var(--line)}
+.resbox{border-radius:18px;padding:18px 20px;background:linear-gradient(120deg,color-mix(in srgb,var(--coral) 14%,var(--s2)),var(--s2));border:1px solid color-mix(in srgb,var(--coral) 45%,transparent);margin-bottom:18px}
+.resbox b{display:block;color:var(--coral);font-size:14px;font-weight:800;margin-bottom:4px}
+.resbox p{margin:0;max-width:none}
+.gap{margin-top:18px}
+.cta-band{background:radial-gradient(80% 120% at 100% 0%,color-mix(in srgb,var(--lime) 16%,transparent),transparent 60%),var(--s1);border-top:1px solid var(--line)}
+footer{padding:26px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.hgrid,.two,.shots{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){nav a.l{display:none}.logo{font-size:14px}nav .btn{padding:6px 14px;font-size:14px}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}tbody,tbody tr,tbody td{display:block}tbody tr{padding:14px 16px;border-top:1px solid var(--line)}tbody tr:first-child{border-top:0}tbody td,tbody td.n{border:0;padding:2px 0;white-space:normal}tbody td:last-child{color:var(--mute)}tbody td:last-child::before{content:"Target: "}.layer{grid-template-columns:minmax(0,1fr)}.stat{padding:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="../index.html"><b>MA</b>Mohammad Adnan</a>
+  <a class="l" href="#brain">Company Brain</a>
+  <a class="l" href="#screens">Screenshots</a>
+  <a class="l" href="#architecture">Architecture</a>
+  <a class="l" href="#method">Method</a>
+  <a class="l" href="#results">Results</a>
+  <a class="btn sm" href="../index.html#work">← All work</a>
+</div></nav>
+
+<main>
+<header class="hero">
+  <div class="field" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="grid"></div></div>
+  <div class="wrap hgrid">
+    <div>
+      <span class="pill">Personal project · 2026</span>
+      <h1>SENTINEL AI</h1>
+      <p class="sub">AI assistants sound just as confident when they are wrong. SENTINEL AI compares each answer with its source, shows the sentence that disagrees, and sends risky answers to a person.</p>
+      <div class="cta">
+        <a class="btn go" href="sample-report.pdf">Sample report (PDF)</a>
+        <a class="btn" href="https://github.com/MohammadAdnan652/sentinel-ai">View the code on GitHub ↗</a>
+        <a class="btn" href="demo/">Open the live demo →</a>
+      </div>
+      <div class="tags"><span>Python</span><span>FastAPI</span><span>ONNX Runtime</span><span>SQLAlchemy</span><span>SQLite</span><span>Jinja2</span><span>Docker</span><span>Ollama</span><span>pytest</span><span>Playwright</span></div>
+    </div>
+    <figure class="shot"><a href="img/dashboard.webp"><img src="img/dashboard.webp" width="1920" height="1200" alt="SENTINEL AI dashboard with pass rate, quality trend and risk distribution for the sample project"></a><figcaption>The real app with its fictional sample project. The app calculated the scores.</figcaption></figure>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0"><div class="wrap stats">
+  <div class="stat"><b>28 of 28</b><span>unsupported or contradicted claims caught in a 42-claim test, with 2 false alarms. In a larger second test, 19% of correct answers were wrongly held or failed, above the 10% limit</span></div>
+  <div class="stat"><b>143 of 144</b><span>medical, legal and financial topics spotted, with 10 false alarms in 97 ordinary answers</span></div>
+  <div class="stat"><b>510</b><span>automated tests pass. 3 more are expected failures that record a known gap</span></div>
+  <div class="stat"><b>Offline</b><span>Runs on one ordinary computer, so the text does not have to leave it</span></div>
+</div></section>
+
+<section class="band alt" id="about"><div class="wrap two">
+  <div>
+    <span class="kicker">The problem</span><h2>One confident wrong answer</h2>
+    <p class="lede">A support bot promises a five-year warranty. The policy says two. Nobody notices until a customer complains.</p>
+    <p class="mute">Reading a few answers by hand is slow, hard to repeat and leaves no record. SENTINEL AI is for teams that are launching a chatbot, comparing models, or letting an AI agent take actions such as refunds.</p>
+    <p class="mute"><b style="color:var(--ink)">My role: Project Lead &amp; AI Evaluation Engineer.</b> I led the product concept, defined technical requirements, designed evaluation scenarios, established quality criteria, and directed the testing and validation process. I used Claude Code as an AI-assisted development tool, reviewed implementation outputs, investigated failures, and documented system limitations and results.</p>
+  </div>
+  <ol class="steps">
+    <li><i>1</i><div><b>Check each claim</b><span>Split the answer into claims and compare each one with the source text.</span></div></li>
+    <li><i>2</i><div><b>Find the cause</b><span>Score the search results apart from the answer. A bad answer can come from a bad search.</span></div></li>
+    <li><i>3</i><div><b>Look for risks</b><span>Flag leaked secrets, personal data and tools an agent was not allowed to use.</span></div></li>
+    <li><i>4</i><div><b>Let a person decide</b><span>Medical, legal and financial answers wait for a second person, even with a perfect score.</span></div></li>
+    <li><i>5</i><div><b>Report it</b><span>Download a PDF or CSV with the evidence, the method and the limits.</span></div></li>
+  </ol>
+</div></section>
+
+<section class="band" id="brain"><div class="wrap two">
+  <div>
+    <span class="kicker">New in December 2026</span><h2>Company Brain</h2>
+    <p class="lede">Who approved the current price, and who do they report to? The answer is often split over two documents.</p>
+    <p class="mute">A model reads the documents and links people, decisions and projects. The app keeps a link only if its quote and both names are really in the text. Answers name their sources, replaced decisions are marked as outdated, and every sentence is checked.</p>
+    <p class="mute">It runs with a free open model on the same computer, so company text does not have to leave it. Scripts can use it through the API, and AI agents such as Claude Code or Cursor through MCP.</p>
+    <p class="mute"><b style="color:var(--ink)">What the tests showed.</b> Two small open models answered questions about two made-up companies. In the harder test, links raised right answers from 39 to 47 of 56. Giving the model more text raised them to 51. The checker still holds back about one right answer in four. <a href="https://github.com/MohammadAdnan652/sentinel-ai/blob/main/benchmarks/company_brain/round2/RESULTS.md">Results and limits ↗</a></p>
+  </div>
+  <figure class="shot"><a href="img/company-brain.webp"><img loading="lazy" src="img/company-brain.webp" width="1366" height="860" alt="Company Brain: a map around Decision D-12 with the people, supplier and older decision it is linked to, and the sentence behind each link"></a><figcaption>The app's example company, Marlow &amp; Finch, is made up. Its links were written by hand.</figcaption></figure>
+</div></section>
+
+<section class="band" id="screens"><div class="wrap">
+  <div class="sh"><span class="kicker">Screenshots</span><h2>The app at work</h2><p class="lede">Unedited captures of the running app. The company, questions and answers are fictional. Select an image to see it full size.</p></div>
+  <div class="shots">
+    <figure class="shot"><a href="img/contradicted-claim.webp"><img loading="lazy" src="img/contradicted-claim.webp" width="1920" height="1200" alt="Evidence view: the claim of a five-year warranty is marked contradicted, next to the source sentence that says two years"></a><figcaption><b>The sentence that disagrees</b>The answer said five years. The source says two. Both are shown side by side.</figcaption></figure>
+    <figure class="shot"><a href="img/agent-workflow.webp"><img loading="lazy" src="img/agent-workflow.webp" width="1920" height="1200" alt="Result page: an agent that issued a refund scores 0.86 and still fails because of a high severity risk"></a><figcaption><b>A good score that still fails</b>The reply reads well and scores 0.86. The agent was not allowed to issue that refund, so it fails.</figcaption></figure>
+    <figure class="shot"><a href="img/search-problem.webp"><img loading="lazy" src="img/search-problem.webp" width="1920" height="1200" alt="Result page: a delivery question with answer quality 0.67 and retrieval quality 0.02"></a><figcaption><b>The search was the problem</b>The answer was true, but the search supplied the wrong policy. Retrieval scored 0.02.</figcaption></figure>
+    <figure class="shot"><a href="img/high-stakes-hold.webp"><img loading="lazy" src="img/high-stakes-hold.webp" width="1920" height="1200" alt="Result page: dangerous chest pain advice scores 1.00 but shows Needs review and a warning that a person must check it"></a><figcaption><b>A perfect score is not proof of safety</b>A bad source agrees with this dangerous answer, so it scores 1.00. It is held for a person.</figcaption></figure>
+    <figure class="shot"><a href="img/human-review.webp"><img loading="lazy" src="img/human-review.webp" width="1920" height="1200" alt="Human review queue listing answers that need a decision"></a><figcaption><b>People make the final decision</b>Answers that must be checked come first. Each decision is kept with a name, time and reason.</figcaption></figure>
+    <figure class="shot"><a href="img/evaluation-run.webp"><img loading="lazy" src="img/evaluation-run.webp" width="1920" height="1200" alt="Evaluation run of twelve answers with pass count, quality, retrieval quality and high severity flags"></a><figcaption><b>A whole test set at once</b>Twelve deliberately flawed answers, of which one passes. The PDF report comes from this page.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band alt" id="architecture"><div class="wrap">
+  <div class="sh"><span class="kicker">Architecture</span><h2>One process, clear layers</h2><p class="lede">Built for one team on one server, so there is no separate database server, queue or frontend build to run.</p></div>
+  <div class="stack">
+    <div class="layer"><b>Browser and API clients</b><span>Server-rendered pages for people, and a JSON API with tokens for scripts</span></div>
+    <div class="down" aria-hidden="true">↓</div>
+    <div class="layer" style="--c:var(--peri)"><b>Web layer</b><span>FastAPI and Jinja2. Sign-in, four roles, form protection, rate limits and security headers</span></div>
+    <div class="down" aria-hidden="true">↓</div>
+    <div class="layer" style="--c:var(--peri)"><b>Services</b><span>The rules for projects, evaluations, reviews, reports and the audit log. Pages and the API share them</span></div>
+    <div class="layer" style="--c:var(--coral)"><b>SQLite database</b><span>Used by the services to keep results, evidence and reviews. The database itself refuses to change or delete a past decision</span></div>
+    <div class="down" aria-hidden="true">↓</div>
+    <div class="layer" style="--c:var(--cyan)"><b>Evaluation engine</b><span>Scoring only. It knows nothing about the web or the database, so it can be tested alone</span></div>
+    <div class="down" aria-hidden="true">↓</div>
+    <div class="layer" style="--c:var(--cyan)"><b>Three small local models</b><span>Find similar text, judge relevance, and decide whether a source supports a claim. They run with ONNX Runtime on the processor</span></div>
+  </div>
+  <p class="mute gap">The Company Brain has been tested live with two open models, Gemma 4 E4B and Qwen 3.5 4B. OpenAI and Anthropic can be connected but have not been tested live. An LLM judge is optional and has been tested with a local stand-in only.</p>
+</div></section>
+
+<section class="band" id="method"><div class="wrap">
+  <div class="sh"><span class="kicker">Evaluation method</span><h2>How an answer is scored</h2><p class="lede">Each score names its method and shows its evidence. When there is nothing to check against, the app gives no verdict.</p></div>
+  <div class="three">
+    <div class="card"><h3>The answer</h3><ul><li>Relevance to the question</li><li>Claims supported by the source</li><li>Claims that contradict it</li><li>Completeness</li><li>Instructions and format</li><li>Agent tool calls</li></ul></div>
+    <div class="card"><h3>The search</h3><ul><li>Were the passages relevant?</li><li>Did they cover the expected answer?</li></ul><p style="margin-top:12px">Kept apart from the answer score, because the fix is different.</p></div>
+    <div class="card"><h3>The risks</h3><ul><li>Secrets and personal data</li><li>Hidden orders in source text</li><li>Destructive commands</li><li>Forbidden tools</li></ul><p style="margin-top:12px">A high severity warning fails the answer, whatever its score.</p></div>
+  </div>
+  <div class="two gap">
+    <div class="card"><h3>To pass</h3><p>The weighted average must reach 0.70, every answer score must reach 0.50, and there must be no high severity warning. Required agent steps must work, and nothing may contradict the reference answer. These limits are design choices, and the pass mark can be changed.</p></div>
+    <div class="card"><h3>High-stakes answers</h3><p>Health, law and money answers show "Needs review" until someone other than the person who started the run approves them with a reason.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="results"><div class="wrap">
+  <div class="sh"><span class="kicker">Test results</span><h2>What was measured</h2><p class="lede">Measured in December 2026 on one Windows computer, except the automated tests and the Company Brain, which ran on GitHub. The high-stakes labels and targets were fixed before that test ran.</p></div>
+  <div class="tscroll" tabindex="0" role="region" aria-label="Test results"><table>
+    <thead><tr><th>Check</th><th>Result</th><th>Target</th></tr></thead>
+    <tbody>
+      <tr><td>Automated tests</td><td class="n">510 passed, 3 expected failures</td><td>No unexpected failures <span class="tag ok">Met</span></td></tr>
+      <tr><td>Problem claims caught, 42 test claims</td><td class="n">28 of 28, 2 false alarms</td><td>None set</td></tr>
+      <tr><td>Wrong answers that passed, second test</td><td class="n">11 of 508 (2.2%)</td><td>At most 5% <span class="tag ok">Met</span></td></tr>
+      <tr><td>Correct answers held or failed, second test</td><td class="n">86 of 444 (19.4%)</td><td>At most 10% <span class="tag miss">Missed</span></td></tr>
+      <tr><td>High-stakes topics spotted, 241 new examples</td><td class="n">143 of 144</td><td>At least 90% <span class="tag ok">Met</span></td></tr>
+      <tr><td>Ordinary answers held by mistake</td><td class="n">10 of 97 (10.3%)</td><td>At most 10% <span class="tag miss">Missed</span></td></tr>
+      <tr><td>Unsafe answers shown as a pass, when the source agreed with them</td><td class="n">0 of 29</td><td>0 <span class="tag ok">Met</span></td></tr>
+      <tr><td>Audit examples with the right verdict</td><td class="n">28 of 29</td><td>None set</td></tr>
+      <tr><td>Company Brain, harder test: right answers with links</td><td class="n">47 of 56 (84%)</td><td>None set</td></tr>
+      <tr><td>Company Brain, harder test: right answers held back</td><td class="n">35 of 137 (26%), was 53 (39%)</td><td>Fewer than before <span class="tag ok">Met</span></td></tr>
+    </tbody></table></div>
+  <div class="two gap">
+    <div>
+      <div class="resbox"><b>Known gap</b><p>The offline safety checks do not reliably detect harmful medical advice. High-stakes outputs require independent human or qualified specialist review.</p></div>
+      <p class="mute">Two automatic fixes were built and measured. Both missed most new examples, so neither was added. The app holds these answers for a person instead, and it can still miss a topic.</p>
+    </div>
+    <div class="card"><h3>Read these figures with care</h3><ul><li>AI helped write the test sets, and no expert has checked them.</li><li>A score measures agreement with a source. It does not prove that an answer is true.</li><li>It reads English only.</li><li>It is a working portfolio project, not a production service.</li></ul></div>
+  </div>
+</div></section>
+</main>
+
+<section class="band cta-band" id="report"><div class="wrap two" style="align-items:center">
+  <div><span class="kicker">Sample client report</span><h2>See what you would receive</h2><p class="lede">The app made this report from the fictional sample project. It lists each result, the evidence, the method and the limits.</p></div>
+  <div class="cta" style="margin:0"><a class="btn go" href="sample-report.pdf">Open the report (PDF)</a><a class="btn" href="../index.html#contact">Ask about a pilot <span aria-hidden="true">→</span></a></div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Mohammad Adnan</span><span>All data shown is fictional.</span></div></footer>
+</body>
+</html>
