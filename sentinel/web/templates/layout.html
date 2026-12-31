@@ -48,6 +48,7 @@
       <div class="crumbs">{% for title, links in sections %}{% for _, url, text in links if url == here %}<span class="wide-only">{{ title }}</span><span class="wide-only">{{ icon("chevron") }}</span>{% if crumb %}<a class="wide-only" href="{{ url }}">{{ text }}</a><span class="wide-only">{{ icon("chevron") }}</span>{% endif %}<span>{{ crumb or text }}</span>{% endfor %}{% endfor %}</div>
       <button class="icon-btn" id="theme" type="button" aria-label="Use dark theme"><span class="only-light">{{ icon("moon") }}</span><span class="only-dark">{{ icon("sun") }}</span></button>
     </header>
+    {% if demo_mode() %}<div class="demo-banner" role="note">{{ icon("alert", "s") }}<span><strong>Public demo.</strong> Read-only, with made-up data. <a href="https://github.com/MohammadAdnan652/sentinel-ai">Run it on your own computer</a> to test your own AI answers.</span></div>{% endif %}
     <main class="main" id="content" tabindex="-1">
 {% block content %}{% endblock %}
     </main>

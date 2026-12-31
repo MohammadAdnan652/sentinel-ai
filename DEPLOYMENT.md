@@ -52,6 +52,28 @@ docker compose exec sentinel python -m sentinel create-admin
 
 The image holds the models, runs as an ordinary user with a read-only file system, and keeps its data in the `sentinel-data` volume. The health check calls `/readyz`.
 
+## Public read-only demo
+
+Demo mode turns SENTINEL into a read-only showcase. Every visitor is signed in as a shared **viewer** of the sample projects; sign-in, sign-up and every change (forms, the API, MCP) are refused. Sign out still works. No API keys are used.
+
+```powershell
+$env:SENTINEL_DEMO_MODE = "true"
+python -m sentinel demo-setup   # adds and evaluates the sample project and the example company
+python -m sentinel serve
+```
+
+`demo-setup` needs the local models, is safe to run on every start, and creates two accounts whose random passwords are never shown, so nobody can sign in as them.
+
+### As a free static site
+
+`export-demo` saves every page of the demo as a static website, with links rewritten to the saved files. Forms show a notice instead of submitting. It costs nothing to host and never sleeps.
+
+```powershell
+python -m sentinel export-demo --out site --base /sentinel-ai/
+```
+
+The [demo site workflow](.github/workflows/demo-site.yml) does all three steps on GitHub and publishes the result on GitHub Pages after every change. To turn it on once: **Settings, Pages, Source: GitHub Actions**, then run the workflow from the **Actions** tab.
+
 ## Accounts
 
 Open the app on the same computer and choose **Create account**. The first account is the administrator. Over a network, in Docker or behind a proxy, use `create-admin` instead.
