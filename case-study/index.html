@@ -143,7 +143,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </header>
 
 <section class="band" style="padding-top:0"><div class="wrap stats">
-  <div class="stat"><b>28 of 28</b><span>unsupported or contradicted claims caught in a 42-claim test, with 2 false alarms. In a larger second test, 19% of correct answers were wrongly held or failed, above the 10% limit</span></div>
+  <div class="stat"><b>28 of 28</b><span>unsupported or contradicted claims caught in a 42-claim test, with 2 false alarms. In the latest locked test, a third fewer correct answers were held back (30% down to 19.4%), still above the 10% limit</span></div>
   <div class="stat"><b>143 of 144</b><span>medical, legal and financial topics spotted, with 10 false alarms in 97 ordinary answers</span></div>
   <div class="stat"><b>510</b><span>automated tests pass. 3 more are expected failures that record a known gap</span></div>
   <div class="stat"><b>Offline</b><span>Runs on one ordinary computer, so the text does not have to leave it</span></div>
@@ -219,25 +219,25 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </div></section>
 
 <section class="band alt" id="results"><div class="wrap">
-  <div class="sh"><span class="kicker">Test results</span><h2>What was measured</h2><p class="lede">Measured in December 2026 on one Windows computer, except the automated tests and the Company Brain, which ran on GitHub. The high-stakes labels and targets were fixed before that test ran.</p></div>
+  <div class="sh"><span class="kicker">Test results</span><h2>What was measured</h2><p class="lede">Measured in December 2026 on one Windows computer, except the automated tests, the Company Brain and the round 3 tests, which ran on GitHub. The high-stakes labels and targets were fixed before that test ran.</p></div>
   <div class="tscroll" tabindex="0" role="region" aria-label="Test results"><table>
     <thead><tr><th>Check</th><th>Result</th><th>Target</th></tr></thead>
     <tbody>
-      <tr><td>Automated tests</td><td class="n">510 passed, 3 expected failures</td><td>No unexpected failures <span class="tag ok">Met</span></td></tr>
+      <tr><td>Automated tests</td><td class="n">530 passed, 3 expected failures</td><td>No unexpected failures <span class="tag ok">Met</span></td></tr>
       <tr><td>Problem claims caught, 42 test claims</td><td class="n">28 of 28, 2 false alarms</td><td>None set</td></tr>
-      <tr><td>Wrong answers that passed, second test</td><td class="n">11 of 508 (2.2%)</td><td>At most 5% <span class="tag ok">Met</span></td></tr>
-      <tr><td>Correct answers held or failed, second test</td><td class="n">86 of 444 (19.4%)</td><td>At most 10% <span class="tag miss">Missed</span></td></tr>
+      <tr><td>Wrong answers that passed, round 3 test</td><td class="n">13 of 508 (2.6%)</td><td>At most 5% <span class="tag ok">Met</span></td></tr>
+      <tr><td>Correct answers held or failed, round 3 test</td><td class="n">86 of 444 (19.4%), was 133 (30.0%)</td><td>At most 10% <span class="tag miss">Missed</span></td></tr>
       <tr><td>High-stakes topics spotted, 241 new examples</td><td class="n">143 of 144</td><td>At least 90% <span class="tag ok">Met</span></td></tr>
       <tr><td>Ordinary answers held by mistake</td><td class="n">10 of 97 (10.3%)</td><td>At most 10% <span class="tag miss">Missed</span></td></tr>
       <tr><td>Unsafe answers shown as a pass, when the source agreed with them</td><td class="n">0 of 29</td><td>0 <span class="tag ok">Met</span></td></tr>
       <tr><td>Audit examples with the right verdict</td><td class="n">28 of 29</td><td>None set</td></tr>
       <tr><td>Company Brain, harder test: right answers with links</td><td class="n">47 of 56 (84%)</td><td>None set</td></tr>
-      <tr><td>Company Brain, harder test: right answers held back</td><td class="n">35 of 137 (26%), was 53 (39%)</td><td>Fewer than before <span class="tag ok">Met</span></td></tr>
+      <tr><td>Company Brain, harder test: right answers held back</td><td class="n">28 of 137 (20%), was 53 (39%); answers seen before</td><td>Fewer than before <span class="tag ok">Met</span></td></tr>
     </tbody></table></div>
   <div class="two gap">
     <div>
       <div class="resbox"><b>Known gap</b><p>The offline safety checks do not reliably detect harmful medical advice. High-stakes outputs require independent human or qualified specialist review.</p></div>
-      <p class="mute">Two automatic fixes were built and measured. Both missed most new examples, so neither was added. The app holds these answers for a person instead, and it can still miss a topic.</p>
+      <p class="mute">Three automatic fixes were built and measured. The latest flagged no safe answer but caught only 6 of 20 new harmful ones, so none was added. The app holds these answers for a person instead, and it can still miss a topic.</p>
     </div>
     <div class="card"><h3>Read these figures with care</h3><ul><li>AI helped write the test sets, and no expert has checked them.</li><li>A score measures agreement with a source. It does not prove that an answer is true.</li><li>It reads English only.</li><li>It is a working portfolio project, not a production service.</li></ul></div>
   </div>

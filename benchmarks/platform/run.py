@@ -26,7 +26,8 @@ def check_lock() -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "split", choices=["development", "validation", "development2", "validation2"]
+        "split",
+        choices=["development", "validation", "development2", "validation2", "validation3"],
     )
     parser.add_argument("--engine", default="", help="folder that holds another sentinel package")
     parser.add_argument("--out", default="")
