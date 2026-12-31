@@ -72,7 +72,7 @@ python -m sentinel serve
 python -m sentinel export-demo --out site --base /sentinel-ai/
 ```
 
-The [demo site workflow](.github/workflows/demo-site.yml) does all three steps on GitHub and publishes the result on GitHub Pages after every change. To turn it on once: **Settings, Pages, Source: GitHub Actions**, then run the workflow from the **Actions** tab.
+The [demo site workflow](.github/workflows/demo-site.yml) does all three steps on GitHub and publishes it on GitHub Pages after every change, under `/sentinel-ai/demo/`, with the case study from `case-study/` at `/sentinel-ai/`. To turn it on once: **Settings, Pages, Source: GitHub Actions**, then run the workflow from the **Actions** tab.
 
 ## Accounts
 
