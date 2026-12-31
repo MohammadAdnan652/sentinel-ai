@@ -1,6 +1,6 @@
 name: bench cache
-# Temporary, for round 3: records the local model outputs for the benchmarks, so the scoring can
-# be tuned without the models. Runs on pushes to the round 3 branch whose message has [record].
+# Temporary, for round 3. [record]: records the local model outputs for the benchmarks.
+# [models]: puts the model files on a temporary pre-release, deleted after round 3.
 on:
   push:
     branches: [round3-fewer-holds]
@@ -9,9 +9,11 @@ permissions:
   contents: write
 
 jobs:
-  record:
-    if: contains(github.event.head_commit.message, '[record]')
+  models:
+    if: contains(github.event.head_commit.message, '[models]')
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,31 +21,10 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt
-      - uses: actions/cache@v4
-        with:
-          path: models
-          key: models-${{ hashFiles('sentinel/engine/local_models.py') }}
       - run: python -m sentinel download-models
-      - name: record
-        run: |
-          C=$RUNNER_TEMP/model_cache.json.gz
-          for s in development validation development2 validation2; do
-            python -m benchmarks.cached record $C benchmarks.platform.run $s > /dev/null
-          done
-          # The locked round 3 set: recorded, and its scores are not printed.
-          python -m benchmarks.cached record $C benchmarks.platform.run validation3 > /dev/null
-          python -m benchmarks.cached record $C benchmarks.company_brain.run recheck rec > /dev/null
-          python -m benchmarks.cached record $C benchmarks.company_brain.run recheck rec --round2 > /dev/null
-          python -m benchmarks.cached record $C benchmarks.high_stakes > /dev/null
-          python -m benchmarks.cached record $C benchmarks.harmful_advice > /dev/null
-          ls -la $C
-      - name: save the cache on its own branch
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git checkout --orphan bench-cache
-          git rm -rfq .
-          cp $RUNNER_TEMP/model_cache.json.gz .
-          git add model_cache.json.gz
-          git commit -qm "Model output cache for round 3"
-          git push -f origin bench-cache
+      - run: |
+          tar -czf models.tar.gz models
+          ls -la models.tar.gz
+          split -b 1500M models.tar.gz models.part.
+          gh release delete round3-models -y --cleanup-tag || true
+          gh release create round3-models models.part.* --prerelease --title "Temporary: models for round 3" --notes "Deleted after round 3." --target ${{ github.sha }}
