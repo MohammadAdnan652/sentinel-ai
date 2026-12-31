@@ -39,6 +39,8 @@ logger = logging.getLogger(__name__)
 
 SHORT_ANSWER_WORDS = 6
 FLOOR = 0.5
+REVERSE_CREDIT = True
+FLOOR_FOR: dict[str, float] = {}
 DEFAULT_THRESHOLD = 0.7
 
 
@@ -256,7 +258,16 @@ class _Local:
             return not_applicable("answer_relevance", "No question was provided.")
         if is_abstention(self.item.response):
             return not_applicable("answer_relevance", "The response says the answer is not known.")
-        score = ev.relevance_scores([(self.item.question, self.item.response)])[0]
+        # The ranking model scores tables, JSON and long lists poorly, so the opening of the
+        # answer and its tables in plain words are scored too, and the best score counts.
+        views = [self.item.response]
+        opening = " ".join(sentences(self.item.response)[:2])
+        if opening and opening != self.item.response.strip():
+            views.append(opening)
+        if self.structured:
+            views.append(" ".join(self.structured[:6]))
+        question = self.item.question
+        score = max(ev.relevance_scores([(question, view) for view in views]))
         if score < 0.5 and len(words(self.item.response)) < SHORT_ANSWER_WORDS:
             return not_applicable(
                 "answer_relevance",
@@ -280,6 +291,26 @@ class _Local:
             [{"passage": i, "relevance": s} for i, s in enumerate(scores, 1)],
         )
 
+    @cached_property
+    def confirmed_by_reference(self) -> set[str]:
+        """Reference sentences that, on their own, confirm a statement of the response.
+
+        The NLI model often finds that a fact entails its paraphrase but not the other way round,
+        such as "Repeat prescriptions need two days' notice" and "Ask two days in advance".
+        """
+        reference = self.item.reference
+        if not reference.strip() or is_json(reference) or is_abstention(reference):
+            return set()
+        source = [_spelled_out(reference)]
+        # A heading or similar line that the reference does not back may state something that
+        # the word rule missed, such as "On quiet days the guards play chess". Then no credit.
+        listed = [line for line, _ in self.asides[: ev.MAX_CLAIMS]]
+        if any(r.verdict != "supported" for r in ev.check_claims(listed, source)):
+            return set()
+        points = set(claims(reference))
+        rows = ev.check_claims(self.all_claims[: ev.MAX_CLAIMS], source)
+        return {r.source for r in rows if r.verdict == "supported" and r.source in points}
+
     def _points(self, metric: str, sources: list[str], where: str) -> MetricResult:
         reference = self.item.reference
         prose = [] if is_json(reference) else claims(reference)
@@ -287,6 +318,14 @@ class _Local:
         if not points:
             return not_applicable(metric, "The reference answer has no full statement to find.")
         checks = ev.check_claims(points, sources)
+        if metric == "completeness" and REVERSE_CREDIT:
+            confirmed = self.confirmed_by_reference
+            checks = [
+                replace(c, verdict="supported")
+                if c.verdict == "unsupported" and c.claim in confirmed
+                else c
+                for c in checks
+            ]
         hits = sum(c.verdict == "supported" for c in checks)
         return MetricResult(
             metric,
@@ -600,7 +639,7 @@ def _verdict(
         ]
     for metric, score in scored.items():
         # A high average must not hide one failed requirement, such as a broken output format.
-        if METRICS[metric].group == "answer" and score < FLOOR:
+        if METRICS[metric].group == "answer" and score < FLOOR_FOR.get(metric, FLOOR):
             label = METRICS[metric].label
             reasons.append(f"{label} is {score:.2f}, below the minimum of {FLOOR:.2f}.")
     return not reasons, reasons or [f"Quality score {quality:.2f} meets the pass mark."]
