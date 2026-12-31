@@ -21,7 +21,7 @@ MAX_CLAIMS = 100  # about 0.2 seconds each. An answer with more waits for a pers
 NEAREST = 5
 WITH_OPENING = True
 BOTH_WAYS = True
-PARAPHRASE_BACK, PARAPHRASE_FORWARD = 0.9, 0.1
+PARAPHRASE_BACK, PARAPHRASE_FORWARD = 0.9, 0.05
 
 Verdict = Literal["supported", "contradicted", "unsupported"]
 

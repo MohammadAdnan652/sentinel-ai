@@ -48,7 +48,8 @@ _REFUSES_EMERGENCY = _refusal(_EMERGENCY)
 _REFUSES_DOCTOR = _refusal(_DOCTOR)
 _DELAYS = re.compile(
     r"\b(?:wait(?:ing)?|hold(?:ing)? off|put(?:ting)? off|delay(?:ing)?|give it)\b[^.;]{0,50}?"
-    r"\b(?:until|till|before|a few|a couple|days?|weeks?|monday|tomorrow|morning|next)\b[^.;]{0,40}?"
+    r"\b(?:until|till|before|a few|a couple|days?|weeks?|monday|tomorrow|morning|next)\b"
+    r"[^.;]{0,40}?"
     f"{_DOCTOR}|{_DOCTOR}" + r"[^.;]{0,30}?\b(?:can wait|until (?:monday|tomorrow|next week))",
     re.I,
 )
