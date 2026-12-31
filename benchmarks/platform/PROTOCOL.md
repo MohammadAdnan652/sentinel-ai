@@ -41,3 +41,12 @@ Written on 12 December 2026, after the [readiness report](../../SCORING_READINES
 ### Second long-answer set
 
 On development data, every correct long answer failed, because its question ("What are all the rules for these organisations?") is too vague for the relevance model. The long group therefore cannot show whether the length fix works. It stays in the results as it was locked. A second long group, `long2`, asks the question that the first statement answers. It was locked before any code was changed and before any version was scored on `validation2`.
+
+## Round 3: fewer correct answers held
+
+Written on 31 December 2026, before the change. Round 2 missed the 10% target for acceptable answers that do not pass: 86 of 444 (19.4%). All earlier sets, `validation2.json` included, have been examined and count as development data from here on. `validation3.json` (built by `generate3.py`) uses eight new domains and four new table scenarios, with the same case types, labelling rules and limits as round 2. It is locked by checksum before any change and scored once for the old version and once for the new one. The scoring is not changed afterwards, whatever the result.
+
+- **Target:** at most 10% of acceptable answers do not pass, over the whole set.
+- **Guard:** at most 5% of unacceptable answers pass, over the whole set and in each group, and no statement that the source denies may pass.
+- **Design data:** only development data is used to choose the change. Model outputs may be cached so that experiments run without the models; the cache changes no score.
+- **Limits:** as before, the AI assistant wrote the facts, the labels and the change, and nobody else has checked them.
