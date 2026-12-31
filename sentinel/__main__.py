@@ -76,6 +76,26 @@ def _seed_demo(reviews: bool) -> None:
     print("Sample project created. Choose “Sample data” on the dashboard.")
 
 
+def _demo_setup() -> None:
+    from sentinel.services import demo
+
+    print("Preparing the public demo. Evaluating the sample answers takes up to a minute.")
+    done = demo.prepare()
+    if not done["sample"] and not done["example_company"]:
+        print("The demo was already prepared.")
+    else:
+        print("Demo prepared. Start it with SENTINEL_DEMO_MODE=true python -m sentinel serve")
+
+
+def _export_demo(out: str, base: str) -> None:
+    from pathlib import Path
+
+    from sentinel.services import static_demo
+
+    done = static_demo.export(Path(out), base)
+    print(f"Saved {done['pages']} pages to {out}, to be served at {base}")
+
+
 def _benchmark() -> None:
     from sentinel.engine.benchmark import RESULTS, run
 
@@ -143,6 +163,10 @@ def main() -> None:
     reset.add_argument("--email", default="")
     demo = commands.add_parser("seed-demo", help="add the synthetic customer-support project")
     demo.add_argument("--no-reviews", action="store_true", help="leave out the scripted reviews")
+    commands.add_parser("demo-setup", help="prepare the public read-only demo")
+    export = commands.add_parser("export-demo", help="save the demo as a static website")
+    export.add_argument("--out", default="site")
+    export.add_argument("--base", default="/", help="where the site is served, e.g. /sentinel-ai/")
     commands.add_parser("benchmark", help="measure the local evaluator on labelled examples")
     commands.add_parser("check-provider", help="make one real call to each configured model")
     args = parser.parse_args()
@@ -160,6 +184,10 @@ def main() -> None:
             _reset_password(args.email)
         elif args.command == "seed-demo":
             _seed_demo(not args.no_reviews)
+        elif args.command == "demo-setup":
+            _demo_setup()
+        elif args.command == "export-demo":
+            _export_demo(args.out, args.base)
         elif args.command == "check-provider":
             _check_provider()
         elif args.command == "benchmark":

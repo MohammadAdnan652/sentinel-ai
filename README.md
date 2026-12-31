@@ -46,6 +46,8 @@ Open <http://127.0.0.1:8000>, choose **Create account**, then **Add sample data*
 
 ## The demo
 
+**Try it live:** [mohammadadnan652.github.io/sentinel-ai](https://mohammadadnan652.github.io/sentinel-ai/) is a read-only copy of the demo with the sample project evaluated by the real evaluator. It needs no account, and it is rebuilt by [a GitHub workflow](.github/workflows/demo-site.yml) on every change. See [Public demo](DEPLOYMENT.md#public-read-only-demo).
+
 **Add sample data** (or the `seed-demo` command) adds a fictional smart-home shop with four policy documents and 12 customer questions. Each question has two scripted answers: a flawed first version and a corrected one. They cover a correct answer, wrong facts, invented claims, a retrieval failure, an irrelevant answer, a missing answer, a self-contradiction, leaked personal data, a wrong format and an agent that issues a refund it must not issue.
 
 The evaluator scores both versions when you add it: 1 of 12 flawed answers pass and 11 of 12 corrected ones do. The answers were written to show the checks at work, so this is **not** a measured improvement of any AI system. The [demo guide](CLIENT_DEMO_GUIDE.md) has a five-minute walkthrough.

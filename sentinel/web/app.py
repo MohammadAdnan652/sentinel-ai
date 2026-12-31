@@ -24,7 +24,7 @@ from sentinel.errors import AppError
 from sentinel.logs import configure_logging
 from sentinel.services import runs
 from sentinel.web.deps import HERE, LoginRequired, render
-from sentinel.web.middleware import GuardMiddleware
+from sentinel.web.middleware import DemoGuard, GuardMiddleware
 
 logger = logging.getLogger(__name__)
 
@@ -53,6 +53,8 @@ def create_app() -> FastAPI:
         redoc_url=None,
         openapi_url="/api/v1/openapi.json",
     )
+    if settings.demo_mode:
+        app.add_middleware(DemoGuard)
     app.add_middleware(
         GuardMiddleware,
         max_body=(settings.max_upload_mb + 1) * 1_000_000,
@@ -68,6 +70,21 @@ def create_app() -> FastAPI:
     app.include_router(pages.router)
     app.state.mcp = AgentDoor()
     app.router.routes.append(Route("/mcp", app.state.mcp, methods=["GET", "POST", "DELETE"]))
+
+    @app.get("/demo", include_in_schema=False)
+    def demo_entry() -> Response:
+        """Sign the visitor in as the demo viewer. Exists only in demo mode."""
+        if not get_settings().demo_mode:
+            raise HTTPException(404)
+        from sentinel.services import demo
+        from sentinel.web.deps import redirect
+        from sentinel.web.pages import _signed_in
+
+        with session_scope() as db:
+            guest = demo.visitor(db)
+            if guest is None:
+                raise AppError("The demo is not prepared yet. Run: python -m sentinel demo-setup")
+            return _signed_in(db, guest, redirect("/"))
 
     @app.get("/healthz", include_in_schema=False)
     def health() -> dict[str, str]:
@@ -99,7 +116,7 @@ def _add_error_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(LoginRequired)
     async def login_required(_request: Request, _exc: LoginRequired) -> Response:
-        return RedirectResponse("/login", status_code=303)
+        return RedirectResponse("/demo" if get_settings().demo_mode else "/login", status_code=303)
 
     @app.exception_handler(AppError)
     async def app_error(request: Request, exc: AppError) -> Response:

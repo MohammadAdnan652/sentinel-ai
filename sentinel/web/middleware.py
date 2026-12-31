@@ -8,7 +8,7 @@ import uuid
 from urllib.parse import urlsplit
 
 from starlette.datastructures import Headers, MutableHeaders
-from starlette.responses import PlainTextResponse
+from starlette.responses import PlainTextResponse, Response
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 logger = logging.getLogger("sentinel.http")
@@ -98,3 +98,46 @@ def _same_origin(headers: Headers) -> bool:
     """Browsers send Origin on every cross-site POST. Scripts using API tokens send none."""
     origin = headers.get("origin")
     return origin is None or urlsplit(origin).netloc == headers.get("host")
+
+
+class DemoGuard:
+    """Demo mode: refuse every change, and send sign-in pages to the demo entrance."""
+
+    _ENTRANCES = frozenset({"/login", "/signup", "/forgot-password"})
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        from starlette.responses import JSONResponse, RedirectResponse
+
+        from sentinel.services import demo
+
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        method, path = scope["method"], scope["path"]
+        if method in demo.SAFE_METHODS and path in self._ENTRANCES:
+            await RedirectResponse("/demo", status_code=303)(scope, receive, send)
+        elif demo.blocks(method, path):
+            if path.startswith(("/api/", "/mcp")):
+                response: Response = JSONResponse({"error": demo.READ_ONLY}, status_code=403)
+            else:
+                response = _back_with_notice(scope, demo.READ_ONLY)
+            await response(scope, receive, send)
+        else:
+            await self.app(scope, receive, send)
+
+
+def _back_with_notice(scope: Scope, message: str) -> Response:
+    """Return to the page the form was on, with the read-only notice shown as a message."""
+    from sentinel.web.deps import redirect
+
+    referer = Headers(scope=scope).get("referer", "")
+    parts = urlsplit(referer)
+    back = parts.path or "/"
+    if parts.query:
+        back += f"?{parts.query}"
+    if not back.startswith("/") or back.startswith("//"):
+        back = "/"
+    return redirect(back, message, kind="bad")

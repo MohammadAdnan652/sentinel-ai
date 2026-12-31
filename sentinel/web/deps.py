@@ -162,6 +162,7 @@ env.globals.update(
     DOMAINS=DOMAINS,
     LIMITATION=LIMITATION,
     version=__version__,
+    demo_mode=lambda: get_settings().demo_mode,
 )
 env.trim_blocks = True
 env.lstrip_blocks = True

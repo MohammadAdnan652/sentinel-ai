@@ -37,6 +37,9 @@ class Settings(BaseSettings):
     session_hours: int = Field(12, ge=1, le=24 * 30)
     # Lets people ask for an account. An administrator still has to approve each one.
     allow_signup: bool = True
+    # A public, read-only demo: visitors are signed in as a viewer of the sample projects
+    # and every change is refused. Run `demo-setup` once before `serve`.
+    demo_mode: bool = False
 
     max_upload_mb: int = Field(10, ge=1, le=100)
     max_document_chars: int = Field(2_000_000, ge=1_000)
