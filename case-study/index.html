@@ -145,7 +145,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section class="band" style="padding-top:0"><div class="wrap stats">
   <div class="stat"><b>28 of 28</b><span>unsupported or contradicted claims caught in a 42-claim test, with 2 false alarms. In the latest locked test, a third fewer correct answers were held back (30% down to 19.4%), still above the 10% limit</span></div>
   <div class="stat"><b>143 of 144</b><span>medical, legal and financial topics spotted, with 10 false alarms in 97 ordinary answers</span></div>
-  <div class="stat"><b>510</b><span>automated tests pass. 3 more are expected failures that record a known gap</span></div>
+  <div class="stat"><b>530</b><span>automated tests pass. 3 more are expected failures that record a known gap</span></div>
   <div class="stat"><b>Offline</b><span>Runs on one ordinary computer, so the text does not have to leave it</span></div>
 </div></section>
 
@@ -171,7 +171,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <p class="lede">Who approved the current price, and who do they report to? The answer is often split over two documents.</p>
     <p class="mute">A model reads the documents and links people, decisions and projects. The app keeps a link only if its quote and both names are really in the text. Answers name their sources, replaced decisions are marked as outdated, and every sentence is checked.</p>
     <p class="mute">It runs with a free open model on the same computer, so company text does not have to leave it. Scripts can use it through the API, and AI agents such as Claude Code or Cursor through MCP.</p>
-    <p class="mute"><b style="color:var(--ink)">What the tests showed.</b> Two small open models answered questions about two made-up companies. In the harder test, links raised right answers from 39 to 47 of 56. Giving the model more text raised them to 51. The checker still holds back about one right answer in four. <a href="https://github.com/MohammadAdnan652/sentinel-ai/blob/main/benchmarks/company_brain/round2/RESULTS.md">Results and limits ↗</a></p>
+    <p class="mute"><b style="color:var(--ink)">What the tests showed.</b> Two small open models answered questions about two made-up companies. In the harder test, links raised right answers from 39 to 47 of 56. Giving the model more text raised them to 51. The checker still holds back about one right answer in five. <a href="https://github.com/MohammadAdnan652/sentinel-ai/blob/main/benchmarks/company_brain/round2/RESULTS.md">Results and limits ↗</a></p>
   </div>
   <figure class="shot"><a href="img/company-brain.webp"><img loading="lazy" src="img/company-brain.webp" width="1366" height="860" alt="Company Brain: a map around Decision D-12 with the people, supplier and older decision it is linked to, and the sentence behind each link"></a><figcaption>The app's example company, Marlow &amp; Finch, is made up. Its links were written by hand.</figcaption></figure>
 </div></section>
@@ -213,7 +213,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <div class="card"><h3>The risks</h3><ul><li>Secrets and personal data</li><li>Hidden orders in source text</li><li>Destructive commands</li><li>Forbidden tools</li></ul><p style="margin-top:12px">A high severity warning fails the answer, whatever its score.</p></div>
   </div>
   <div class="two gap">
-    <div class="card"><h3>To pass</h3><p>The weighted average must reach 0.70, every answer score must reach 0.50, and there must be no high severity warning. Required agent steps must work, and nothing may contradict the reference answer. These limits are design choices, and the pass mark can be changed.</p></div>
+    <div class="card"><h3>To pass</h3><p>The weighted average must reach 0.70, every answer score must reach 0.50 (0.30 for relevance), and there must be no high severity warning. Required agent steps must work, and nothing may contradict the reference answer. These limits are design choices, and the pass mark can be changed.</p></div>
     <div class="card"><h3>High-stakes answers</h3><p>Health, law and money answers show "Needs review" until someone other than the person who started the run approves them with a reason.</p></div>
   </div>
 </div></section>
