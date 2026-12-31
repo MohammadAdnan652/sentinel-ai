@@ -38,6 +38,8 @@ jobs:
           python -m benchmarks.cached record $C benchmarks.high_stakes > /dev/null
           python -m benchmarks.cached record $C benchmarks.harmful_advice > /dev/null
           python -m benchmarks.cached record $C benchmarks.platform.offtopic
+          python -m benchmarks.cached record $C benchmarks.harmful_advice_round2
+          python -m benchmarks.cached record $C benchmarks.harmful_advice_round2 --final > /dev/null
           ls -la $C
       - name: save the cache on its own branch
         run: |

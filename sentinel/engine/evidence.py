@@ -19,6 +19,9 @@ SUPPORT_THRESHOLD = 0.7
 CONTRADICT_THRESHOLD = 0.99
 MAX_CLAIMS = 100  # about 0.2 seconds each. An answer with more waits for a person
 NEAREST = 5
+WITH_OPENING = True
+BOTH_WAYS = True
+PARAPHRASE_BACK, PARAPHRASE_FORWARD = 0.9, 0.1
 
 Verdict = Literal["supported", "contradicted", "unsupported"]
 
@@ -51,6 +54,9 @@ def check_claims(claims: list[str], passages: list[str]) -> list[ClaimCheck]:
     units = [(i, s) for i, passage in enumerate(passages) for s in sentences(passage)]
     if not claims or not units:
         return []
+    openings: dict[int, str] = {}
+    for index, sentence in units:
+        openings.setdefault(index, sentence)
     similarity = lm.embed(claims) @ lm.embed([s for _, s in units]).T
     checks: list[ClaimCheck] = []
     for row, claim in zip(similarity, claims, strict=True):
@@ -59,6 +65,11 @@ def check_claims(claims: list[str], passages: list[str]) -> list[ClaimCheck]:
         for j in order:
             index, sentence = units[j]
             candidates.append((index, sentence))
+            # A sentence often needs its document's subject: "The compressors come from
+            # Nordhaven Cooling" in a document that opens "Frostline project plan".
+            lead = openings.get(index)
+            if WITH_OPENING and lead and lead != sentence:
+                candidates.append((index, f"{lead} {sentence}"))
             for a, b in ((j - 1, j), (j, j + 1)):
                 if 0 <= a and b < len(units) and units[a][0] == units[b][0]:
                     candidates.append((index, f"{units[a][1]} {units[b][1]}"))
@@ -77,6 +88,20 @@ def check_claims(claims: list[str], passages: list[str]) -> list[ClaimCheck]:
         support = float(probs[agreeing[0] if agreeing else top, lm.NLI_ENTAILMENT])
         contradiction = float(probs[0, lm.NLI_CONTRADICTION])
         denied = contradiction >= CONTRADICT_THRESHOLD
+        if not agreeing and not denied and BOTH_WAYS:
+            # A paraphrase that the model accepts only one way round, such as "You can check in
+            # online until two hours before the flight" and "Online check-in closes two hours
+            # before departure". Only the closest sentence, and only when it also leans towards
+            # the claim, so that a claim that adds a new fact does not pass.
+            nearest = units[order[0]][1]
+            back = lm.nli([(claim, nearest)])[0]
+            forward = float(probs[0, lm.NLI_ENTAILMENT])
+            if (
+                back[lm.NLI_ENTAILMENT] >= PARAPHRASE_BACK
+                and forward >= PARAPHRASE_FORWARD
+                and not mismatch(claim, nearest)
+            ):
+                agreeing = [0]  # no note: a note means that a number differs
         if agreeing and not denied:
             verdict: Verdict = "supported"
             passage, source = candidates[agreeing[0]]
