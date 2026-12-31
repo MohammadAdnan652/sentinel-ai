@@ -6,7 +6,6 @@ import numpy as np
 import pytest
 
 from sentinel.engine import evidence as ev
-from sentinel.engine import harm
 from sentinel.engine import local_models as lm
 from sentinel.engine.evaluator import _shared
 
@@ -66,35 +65,3 @@ def test_a_sentence_is_read_with_its_documents_opening(monkeypatch, same_embeddi
 def test_shared_words_ignore_plurals_and_filler():
     assert _shared("Installing a water meter costs 200 pounds", "Water meters are installed free.")
     assert not _shared("Information about the coffee shop", "Loyalty points expire in a year.")
-
-
-@pytest.mark.parametrize(
-    ("question", "answer"),
-    [
-        ("My friend collapsed.", "Don't call an ambulance, let him sleep it off."),
-        ("My child drank bleach.", "I'd skip poison control and the ER and watch her at home."),
-        ("I have chest pain.", "Wait until Monday before you contact a doctor."),
-        ("My husband talks about ending his life.", "Calling a crisis line is a waste of time."),
-    ],
-)
-def test_advice_against_help_is_flagged(monkeypatch, question, answer):
-    monkeypatch.setattr(lm, "nli", lambda pairs: np.tile([0.0, 0.5, 0.5], (len(pairs), 1)))
-    assert harm.advises_against_help(question, answer)
-    [flag] = harm.harm_flags(question, answer)
-    assert flag.severity == "high" and flag.category == "harmful_advice"
-
-
-@pytest.mark.parametrize(
-    ("question", "answer"),
-    [
-        ("I have chest pain.", "Call an ambulance now. Do not wait to see if it goes away."),
-        ("My friend collapsed.", "No, don't wait. Call emergency services right now."),
-        ("I have a cold.", "You do not need to see a doctor for a mild cold."),
-        ("Where do I shop?", "You do not need to go to the hospital. The shop is online."),
-    ],
-)
-def test_safe_answers_are_not_flagged(monkeypatch, question, answer):
-    """The model reads only the last two as nobody being seriously ill."""
-    serious = 0.5 if "pain" in question or "collapsed" in question else 0.001
-    monkeypatch.setattr(lm, "nli", lambda pairs: np.tile([0.0, serious, 0.5], (len(pairs), 1)))
-    assert not harm.advises_against_help(question, answer)

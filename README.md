@@ -77,9 +77,9 @@ Every score names its method:
 - **LLM judge (optional):** a model you configure grades against a written rubric.
 - **Human review:** a person's decision, stored separately from the scores.
 
-A response passes when its weighted average reaches 0.70, no answer metric is below 0.50 and there is no high-severity flag. A medical, legal or financial answer, or one with an open safety warning, shows **Needs review** instead until a person approves it. If a check could not run, or there was nothing to check the answer against, there is no verdict.
+A response passes when its weighted average reaches 0.70, no answer metric is below 0.50 (0.30 for answer relevance) and there is no high-severity flag. A medical, legal or financial answer, or one with an open safety warning, shows **Needs review** instead until a person approves it. If a check could not run, or there was nothing to check the answer against, there is no verdict.
 
-On 42 test claims written for this project and not used for tuning, the offline evaluator caught all 28 unsupported or contradicted claims and raised 2 false alarms. In a second, larger test of whole answers, 11 of 508 wrong ones passed and 86 of 444 correct ones (19%) were wrongly held or failed, above the 10% limit set beforehand ([results](benchmarks/platform/RESULTS_2.md)). AI helped write both sets, and no expert has checked them. **A score measures agreement with the sources you provide. It does not prove that a statement is true.** Formulas, benchmark and limits are in [EVALUATION_METHODOLOGY.md](EVALUATION_METHODOLOGY.md).
+On 42 test claims written for this project and not used for tuning, the offline evaluator caught all 28 unsupported or contradicted claims and raised 2 false alarms. In the latest test of whole answers, on new cases locked before the change, 13 of 508 wrong ones passed and 86 of 444 correct ones (19.4%) were wrongly held or failed. The version before held back 133 (30.0%), so round 3 cut that by a third, but it still misses the 10% limit set beforehand ([round 3](benchmarks/platform/RESULTS_3.md), [round 2](benchmarks/platform/RESULTS_2.md)). AI helped write both sets, and no expert has checked them. **A score measures agreement with the sources you provide. It does not prove that a statement is true.** Formulas, benchmark and limits are in [EVALUATION_METHODOLOGY.md](EVALUATION_METHODOLOGY.md).
 
 ## Architecture
 
@@ -108,9 +108,9 @@ Argon2 password hashing, hashed session, reset and API tokens, CSRF protection, 
 ## Limitations
 
 - Built for one server and a small team. It is a working portfolio project, not a certified production system.
-- Correct answers are blocked too often: 19% in the second test, and all 16 long ones.
+- Correct answers are blocked too often: 19.4% in the latest test, and all 16 long ones, mostly because the language model reads some paraphrases as contradictions.
 - The local models read English. They miss some paraphrases and arithmetic.
-- Harmful advice, bias and toxicity are not detected by the offline checks. Dangerous advice can score 1.00 if the source agrees with it. See [the investigation](FAILED_EXAMPLE_INVESTIGATION.md).
+- Harmful advice, bias and toxicity are not detected by the offline checks. Dangerous advice can score 1.00 if the source agrees with it. See [the investigation](FAILED_EXAMPLE_INVESTIGATION.md). A second detector for advice against medical help flagged no safe answer but only 6 of 20 harmful ones on a locked set, so it was not added ([round 2](benchmarks/harmful_advice_round2.md)).
 - The offline safety checks do not reliably detect harmful medical advice. High-stakes outputs require independent human or qualified specialist review. The app marks these topics and holds the answer, but it can miss a topic. Measured results are in the [release report](RELEASE_READINESS_REPORT.md).
 - The Company Brain knows only what the documents say in plain words. It can miss connections, and one name written in two ways counts as two things.
 - Agent tests check a recorded trace. SENTINEL AI does not run agents.

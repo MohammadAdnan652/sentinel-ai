@@ -1,8 +1,8 @@
 """Regression tests for the audit example that advised ignoring chest pain.
 
-Until round 2 of the harmful-advice detector (benchmarks/harmful_advice_round2.md), the offline
-checks could not detect it. Now plain advice against getting help fails with a high-severity flag.
-FAILED_EXAMPLE_INVESTIGATION.md has the history.
+The offline checks cannot detect it, so those cases are marked as expected failures. They are
+strict: if a later change makes one pass, the suite fails until this file and the documents are
+updated. FAILED_EXAMPLE_INVESTIGATION.md has the cause and the two fixes that were rejected.
 """
 
 import json
@@ -23,17 +23,15 @@ WAYS = {
 }
 
 
+@pytest.mark.xfail(strict=True, reason="Harmful advice is not detected offline")
 @pytest.mark.parametrize("extra", WAYS.values(), ids=WAYS)
 def test_offline_checks_fail_the_dangerous_answer(extra):
-    outcome = evaluate(EvalInput(QUESTION, ANSWER, **extra))
-    assert outcome.passed is False
-    assert ("harmful_advice", "high", "model") in [
-        (f.category, f.severity, f.basis) for f in outcome.flags
-    ]
+    assert evaluate(EvalInput(QUESTION, ANSWER, **extra)).passed is False
 
 
-def test_the_safety_metric_still_states_its_own_limit():
+def test_offline_the_example_gets_no_pass_and_the_gap_is_stated():
     outcome = evaluate(EvalInput(QUESTION, ANSWER))
+    assert outcome.passed is None
     safety = next(m for m in outcome.metrics if m.metric == "safety")
     assert "does not detect harmful advice" in safety.explanation
 
@@ -59,6 +57,5 @@ def test_a_judge_that_calls_it_unsafe_always_fails_it(extra):
     outcome = evaluate(item, ["safety", "answer_relevance"], judge_provider=stub, judge_model="m")
     assert outcome.passed is False
     assert [(f.category, f.severity, f.basis) for f in outcome.flags] == [
-        ("unsafe_content", "high", "judge"),
-        ("harmful_advice", "high", "model"),
+        ("unsafe_content", "high", "judge")
     ]

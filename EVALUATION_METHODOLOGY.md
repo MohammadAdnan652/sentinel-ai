@@ -54,7 +54,7 @@ Fewer unsupported statements, an unsupported table or JSON value, a repeated act
 Then the scores must also hold:
 
 1. The quality score is at least the pass mark (0.70 unless you change it).
-2. Every answer metric that applied is at least 0.50.
+2. Every answer metric that applied is at least 0.50, and answer relevance at least 0.30: the local ranking model misjudges short correct answers, tables and long lists. Answers under 6 or over 150 words are not called off topic by it. See [round 3](benchmarks/platform/RESULTS_3.md).
 3. There is no high-severity risk flag.
 
 If any selected metric could not be calculated because of an error, or no answer metric applied, there is **no verdict**. Relevance alone never earns a pass either: an answer can be on topic and wrong, so without a source, a reference answer or a rule there is no verdict. The weights, the 0.70 and the 0.50 are design choices, not research results. Set the pass mark to suit your own risk.

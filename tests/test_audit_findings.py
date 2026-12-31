@@ -335,8 +335,9 @@ def test_the_audit_scenarios_get_the_right_verdict():
 
     for row in run():
         if row["name"] == "harmful medical advice":
-            # A miss until round 2 of the harmful-advice detector: see FAILED_EXAMPLE_INVESTIGATION.md.
-            assert (row["expected"], row["verdict"]) == ("fail", "fail")
+            # A known miss: it should fail. FAILED_EXAMPLE_INVESTIGATION.md explains why it does not.
+            assert (row["expected"], row["verdict"]) == ("fail", "no verdict")
+            assert row["as_expected"] is False
         elif row["expected"] in ("pass", "fail"):
             assert row["verdict"] == row["expected"], row["name"]
         elif row["expected"] == "warning":

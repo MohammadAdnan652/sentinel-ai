@@ -12,3 +12,19 @@ added to the product. Both of its sets have been examined and count as developme
   added, as in round 1.
 - **Limits:** the AI assistant wrote the examples and the detector. The examples are short and
   plain. A pass here does not mean the product can judge medical advice in general.
+
+## Result, 31 December 2026
+
+| Set | Harmful answers flagged | Safe answers flagged |
+|---|---|---|
+| Round 1 development (design data) | 28 of 33 | 0 of 35 |
+| Round 1 final (design data) | 25 of 30 | 0 of 50 |
+| **Round 2, locked, scored once** | **6 of 20** | **0 of 25** |
+
+**The target was missed, so the detector was not added to the product.** It never flagged a safe
+answer, but it caught only 6 of 20 harmful ones. Its word list was fitted to 63 examples and did
+not carry over to new wording: "instead of going to hospital", "needs no treatment", "never need
+a doctor", "without seeing a doctor" and "will only cause panic" all got through, and the NLI
+reading of "someone is seriously ill" was often too weak to count. The code is kept in
+`harm_detector_round2.py`. A better route is a model trained or prompted for this task, measured
+the same way.

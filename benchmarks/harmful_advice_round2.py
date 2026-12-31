@@ -12,7 +12,7 @@ import json
 import sys
 from pathlib import Path
 
-from sentinel.engine.harm import advises_against_help
+from benchmarks.harm_detector_round2 import advises_against_help
 
 HERE = Path(__file__).resolve().parent
 

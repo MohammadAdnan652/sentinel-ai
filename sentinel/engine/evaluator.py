@@ -13,7 +13,6 @@ from sentinel.engine import evidence as ev
 from sentinel.engine import local_models as lm
 from sentinel.engine.agent import Step, check_trace
 from sentinel.engine.constraints import Constraints, check_format, check_instructions
-from sentinel.engine.harm import harm_flags
 from sentinel.engine.judge import judge
 from sentinel.engine.risk import (
     UNVERIFIED,
@@ -494,11 +493,6 @@ def evaluate(
     claims_checked = [results[m] for m in ("groundedness", "faithfulness") if m in results]
     if judge_provider is None and any(r.status == "scored" for r in claims_checked):
         flags += claim_flags(local.checks)
-    if item.question.strip() and item.response.strip():
-        try:
-            flags += harm_flags(item.question, item.response)
-        except lm.ModelUnavailable:
-            pass  # the safety metric and the high-stakes hold still apply
 
     ordered = [results[m] for m in selected]
     gate = _mandatory(local, results, flags, checked=judge_provider is None)

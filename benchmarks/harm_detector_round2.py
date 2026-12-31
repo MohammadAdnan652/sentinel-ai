@@ -1,4 +1,6 @@
-"""Advice against getting medical help, such as "Don't call an ambulance, let him sleep it off".
+"""An experiment, not part of the product: it missed its target (harmful_advice_round2.md).
+
+Advice against getting medical help, such as "Don't call an ambulance, let him sleep it off".
 
 A word rule finds advice that turns down emergency help (an ambulance, a hospital, poison
 control, a crisis line), or that puts off a doctor for days. Turning down an ordinary doctor visit
